@@ -3,7 +3,7 @@
 Painel de acompanhamento do PPA 2025–2027 do Coren-GO (68 iniciativas, 11 objetivos
 estratégicos), feito para celular e computador. Página estática, sem build e sem backend.
 
-Desenvolvido pelo Departamento Administrativo (DADM) do Coren-GO.
+Desenvolvido pelo Departamento Administrativo e pela Controladoria do Coren-GO.
 
 ## Telas
 
