@@ -1,57 +1,49 @@
-// Service worker do PPA Coren Goiás.
-// Só funciona quando o app está hospedado em HTTPS real (GitHub Pages, Netlify etc.);
-// dentro do preview do artifact ele não é registrado (o navegador ignora silenciosamente).
-const CACHE_NAME = "ppa-coren-go-v1";
-const CORE_ASSETS = [
-  "./",
-  "./index.html",
-  "./data.json",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
-];
+// Service worker do painel do PPA Coren-GO (versão 2).
+// Página e planilha: busca primeiro na internet (dados sempre novos);
+// sem internet, usa a última cópia guardada no aparelho.
+const CACHE_NAME = "ppa-coren-go-v2";
+const CORE_ASSETS = ["./", "./index.html", "./BASE_PPA.xlsx", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png"];
+const LEITOR = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.allSettled([cache.addAll(CORE_ASSETS), cache.add(new Request(LEITOR, { mode: "cors" }))]))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
-// data.json: tenta a rede primeiro (dados mais novos); se falhar, usa o cache (offline).
-// Demais arquivos: cache primeiro, com atualização em segundo plano.
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith("data.json")) {
+  if (url.href === LEITOR) {
     event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, res.clone()));
-          return res;
-        })
-        .catch(() => caches.match(event.request))
+      caches.match(LEITOR).then((cached) => cached || fetch(event.request).then((res) => {
+        const copia = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(LEITOR, copia));
+        return res;
+      }))
     );
     return;
   }
 
+  if (url.origin !== self.location.origin) return;
+  const chave = url.origin + url.pathname;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const network = fetch(event.request)
-        .then((res) => {
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, res.clone()));
-          return res;
-        })
-        .catch(() => cached);
-      return cached || network;
-    })
+    fetch(event.request)
+      .then((res) => {
+        if (res.ok) { const copia = res.clone(); caches.open(CACHE_NAME).then((cache) => cache.put(chave, copia)); }
+        return res;
+      })
+      .catch(() => caches.match(chave).then((c) => c || caches.match("./index.html")))
   );
 });

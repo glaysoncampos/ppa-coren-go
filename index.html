@@ -1,1150 +1,357 @@
-<!doctype html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PPA Coren Goiás</title>
+<meta name="theme-color" content="#0B1F3A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PPA 2025–2027 · Coren-GO</title>
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="theme-color" content="#0a0a0a">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F3A'/%3E%3Crect x='14' y='34' width='8' height='16' rx='2' fill='%234A90E2'/%3E%3Crect x='28' y='24' width='8' height='26' rx='2' fill='%234A90E2'/%3E%3Crect x='42' y='14' width='8' height='36' rx='2' fill='%231D9E75'/%3E%3C/svg%3E">
 <style>
-  :root{
-    color-scheme: dark;
-    --bg:#0a0a0a;
-    --surface:#141414;
-    --surface-2:#1c1c1e;
-    --surface-3:#232326;
-    --border:#2a2a2d;
-    --text-primary:#ffffff;
-    --text-secondary:#b8bcc4;
-    --text-muted:#7d828c;
-    --accent:#4a90e2;
-    --accent-deep:#003366;
-    --light-surface:#f5f7fa;
-    --light-text:#333333;
-    --good:#0ca30c;
-    --warning:#fab219;
-    --critical:#d03b3b;
-    --todo:#5b6470;
-    --s1:#4a90e2; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --s8:#e66767;
-    --radius:14px;
-    --font-display:'Manrope',system-ui,sans-serif;
-    --font-body:'IBM Plex Sans',system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;}
-  body{
-    background:var(--bg);
-    color:var(--text-primary);
-    font-family:var(--font-body);
-    margin:0;
-    padding-inline:0;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3,.display{font-family:var(--font-display);text-wrap:balance;}
-  .tabular{font-variant-numeric:tabular-nums;}
-  button{font-family:inherit;}
-  a{color:var(--accent);}
-
-  /* ---------- layout shell ---------- */
-  .app{max-width:1180px;margin:0 auto;padding-inline:16px;}
-  header.topbar{
-    position:sticky; top:env(safe-area-inset-top,0px); z-index:30;
-    background:rgba(10,10,10,.92); backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--border);
-  }
-  .topbar-inner{max-width:1180px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
-  .brand{display:flex;align-items:center;gap:10px;min-width:0;}
-  .brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(155deg,var(--accent),var(--accent-deep));flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:14px;color:#fff;}
-  .brand-text{min-width:0;}
-  .brand-text .name{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .brand-text .period{font-size:12px;color:var(--text-muted);}
-  .sync-pill{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted);white-space:nowrap;flex:none;}
-  .sync-dot{width:7px;height:7px;border-radius:50%;background:var(--good);flex:none;}
-  .sync-dot.offline{background:var(--warning);}
-  .sync-dot.error{background:var(--critical);}
-
-  nav.tabs{display:flex;gap:4px;max-width:1180px;margin:0 auto;padding:0 16px;overflow-x:auto;}
-  nav.tabs button{
-    appearance:none;border:none;background:none;color:var(--text-secondary);
-    font-size:14px;font-weight:600;padding:12px 14px;min-height:44px;
-    border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;
-  }
-  nav.tabs button.active{color:var(--text-primary);border-bottom-color:var(--accent);}
-  nav.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
-
-  main{padding-block:20px 48px;}
-  section.tabpanel{display:flex;flex-direction:column;gap:22px;}
-  [hidden]{display:none!important;}
-
-  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:0 0 6px;}
-  .section-title{font-size:17px;font-weight:700;margin:0;}
-  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-  .note{font-size:12.5px;color:var(--text-muted);line-height:1.5;}
-
-  /* ---------- KPI cards ---------- */
-  .progress-card{
-    background:linear-gradient(160deg,var(--surface),var(--surface-2));
-    border:1px solid var(--border);border-radius:var(--radius);
-    padding:20px 18px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
-  }
-  .progress-ring{position:relative;width:132px;height:132px;flex:none;margin-inline:auto;}
-  .progress-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
-  .progress-ring .track{fill:none;stroke:var(--surface-3);stroke-width:12;}
-  .progress-ring .fill{fill:none;stroke:var(--accent);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .6s ease;}
-  .progress-ring .ring-label{
-    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  }
-  .progress-ring .ring-pct{font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1;}
-  .progress-ring .ring-sub{font-size:10.5px;color:var(--text-muted);margin-top:3px;text-align:center;}
-  .progress-stats{flex:1 1 200px;min-width:200px;display:flex;flex-direction:column;gap:10px;}
-  .progress-stats .p-headline{font-family:var(--font-display);font-size:16px;font-weight:700;}
-  .progress-stats .p-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--text-secondary);gap:10px;}
-  .progress-stats .p-row b{color:var(--text-primary);font-variant-numeric:tabular-nums;}
-  @media(max-width:520px){
-    .progress-card{flex-direction:column;text-align:center;padding:22px 16px;}
-    .progress-stats{width:100%;}
-    .progress-stats .p-row{justify-content:space-between;}
-  }
-
-  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  @media(min-width:640px){.kpi-grid{grid-template-columns:repeat(3,1fr);}}
-  @media(min-width:900px){.kpi-grid{grid-template-columns:repeat(5,1fr);}}
-  .kpi{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0;
-  }
-  .kpi .k-label{font-size:11.5px;color:var(--text-muted);font-weight:600;letter-spacing:.02em;}
-  .kpi .k-value{font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1;}
-  .kpi .k-sub{font-size:12px;color:var(--text-secondary);}
-  .kpi.accentline{border-top:3px solid var(--accent);}
-  .kpi.goodline{border-top:3px solid var(--good);}
-  .kpi.warnline{border-top:3px solid var(--warning);}
-  .kpi.toline{border-top:3px solid var(--todo);}
-  .kpi.critline{border-top:3px solid var(--critical);}
-
-  .callout{
-    background:linear-gradient(180deg,rgba(74,144,226,.09),rgba(74,144,226,.02));
-    border:1px solid rgba(74,144,226,.28); border-radius:var(--radius);
-    padding:13px 15px; font-size:13px; color:var(--text-secondary); line-height:1.55;
-  }
-  .callout strong{color:var(--text-primary);}
-
-  /* ---------- charts (stacked bars) ---------- */
-  .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;}
-  .chart-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
-  .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-secondary);}
-  .legend-swatch{width:10px;height:10px;border-radius:3px;flex:none;}
-
-  .stackbar-single{display:flex;width:100%;height:28px;border-radius:8px;overflow:hidden;background:var(--surface-3);}
-  .stackbar-single .seg{position:relative;min-width:0;}
-  .stackbar-single .seg + .seg{border-left:2px solid var(--surface);}
-
-  .barlist{display:flex;flex-direction:column;gap:11px;}
-  .barlist-row{display:grid;grid-template-columns:120px 1fr 42px;align-items:center;gap:10px;}
-  @media(max-width:560px){.barlist-row{grid-template-columns:88px 1fr 34px;}}
-  .barlist-row .rlabel{font-size:12.5px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .barlist-row .rtotal{font-size:12.5px;color:var(--text-muted);text-align:right;}
-  .rtrack{position:relative;height:20px;background:var(--surface-3);border-radius:6px;overflow:hidden;display:flex;}
-  .rtrack .seg{height:100%;position:relative;}
-  .rtrack .seg + .seg{border-left:2px solid var(--surface);}
-
-  .seg[data-tip]{cursor:pointer;}
-  .tooltip{
-    position:fixed;z-index:100;background:#000;border:1px solid var(--border);
-    border-radius:8px;padding:7px 10px;font-size:12px;color:var(--text-primary);
-    pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap;
-  }
-  .tooltip .tt-title{color:var(--text-secondary);font-size:11px;margin-bottom:2px;}
-
-  /* ---------- filters ---------- */
-  .filter-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-  .search-input{
-    flex:1 1 200px;min-width:0;background:var(--surface);border:1px solid var(--border);
-    color:var(--text-primary);border-radius:10px;padding:11px 13px;font-size:14px;min-height:44px;
-  }
-  .search-input:focus-visible{outline:2px solid var(--accent);}
-  .btn{
-    appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text-primary);
-    border-radius:10px;padding:11px 14px;font-size:13.5px;font-weight:600;cursor:pointer;
-    min-height:44px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
-  }
-  .btn:focus-visible{outline:2px solid var(--accent);}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
-  .btn.ghost{background:transparent;}
-  .btn.small{min-height:36px;padding:7px 11px;font-size:12.5px;}
-  .badge{background:var(--accent);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:1px 7px;line-height:1.5;}
-
-  .filter-panel{
-    display:none;flex-direction:column;gap:12px;background:var(--surface);
-    border:1px solid var(--border);border-radius:var(--radius);padding:16px;
-  }
-  .filter-panel.open{display:flex;}
-  .filter-field label{display:block;font-size:11.5px;color:var(--text-muted);font-weight:600;margin-bottom:5px;}
-  select{
-    width:100%;background:var(--surface-2);border:1px solid var(--border);color:var(--text-primary);
-    border-radius:9px;padding:10px 11px;font-size:13.5px;min-height:44px;
-  }
-  .filter-grid{display:grid;grid-template-columns:1fr;gap:12px;}
-  @media(min-width:640px){.filter-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(min-width:960px){.filter-panel{flex-direction:row;flex-wrap:wrap;}.filter-grid{display:contents;}.filter-field{flex:1 1 170px;}}
-
-  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
-  .results-count{font-size:12.5px;color:var(--text-muted);}
-
-  /* ---------- initiative list ---------- */
-  .card-list{display:flex;flex-direction:column;gap:10px;}
-  .init-card{
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    padding:14px 15px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;width:100%;
-  }
-  .init-card:focus-visible{outline:2px solid var(--accent);}
-  .init-card:hover{border-color:#3a3a3d;}
-  .init-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-  .init-id{font-family:var(--font-display);font-weight:800;color:var(--accent);font-size:12.5px;flex:none;}
-  .init-title{font-size:14px;font-weight:600;line-height:1.35;}
-  .init-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--text-muted);}
-  .chip{background:var(--surface-2);border:1px solid var(--border);border-radius:99px;padding:3px 9px;white-space:nowrap;}
-  .status-pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;flex:none;}
-  .status-pill .dot{width:7px;height:7px;border-radius:50%;}
-  .status-FEITO{background:rgba(12,163,12,.15);color:#3ddb3d;}
-  .status-FEITO .dot{background:var(--good);}
-  .status-FAZENDO{background:rgba(250,178,25,.15);color:#ffcf5c;}
-  .status-FAZENDO .dot{background:var(--warning);}
-  .status-CANCEL{background:rgba(208,59,59,.15);color:#ff8a8a;}
-  .status-CANCEL .dot{background:var(--critical);}
-  .prio-ALTA{color:#ff8a8a;}
-  .prio-MEDIA{color:#ffcf5c;}
-  .prio-BAIXA{color:var(--text-muted);}
-
-  .table-wrap{display:none;border:1px solid var(--border);border-radius:var(--radius);overflow:auto;}
-  table.init-table{width:100%;border-collapse:collapse;font-size:13px;min-width:840px;}
-  .init-table thead th{
-    position:sticky;top:0;background:var(--surface-2);text-align:left;padding:11px 12px;
-    font-size:11.5px;color:var(--text-muted);font-weight:700;letter-spacing:.02em;
-    border-bottom:1px solid var(--border);cursor:pointer;user-select:none;white-space:nowrap;
-  }
-  .init-table thead th:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
-  .init-table thead th .arrow{opacity:.5;font-size:10px;margin-left:3px;}
-  .init-table tbody tr{cursor:pointer;border-bottom:1px solid var(--border);}
-  .init-table tbody tr:hover{background:var(--surface-2);}
-  .init-table tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
-  .init-table td{padding:10px 12px;vertical-align:top;background:var(--surface);}
-  .init-table tbody tr:hover td{background:var(--surface-2);}
-  .init-table td.tcell-title{max-width:320px;}
-  @media(min-width:860px){
-    .table-wrap{display:block;}
-    .card-list{display:none;}
-  }
-
-  .empty-state{
-    display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
-    padding:48px 20px;color:var(--text-muted);
-  }
-  .empty-state .big{font-size:32px;}
-
-  /* ---------- detail overlay ---------- */
-  .overlay{
-    position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;
-    display:flex;justify-content:flex-end;
-  }
-  .overlay[hidden]{display:none;}
-  .detail-panel{
-    background:var(--bg);width:100%;max-width:460px;height:100%;overflow-y:auto;
-    border-left:1px solid var(--border);padding:20px 18px calc(28px + env(safe-area-inset-bottom,0px));
-    display:flex;flex-direction:column;gap:16px;
-  }
-  @media(max-width:640px){.detail-panel{max-width:100%;}}
-  .detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
-  .detail-close{
-    appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text-primary);
-    width:36px;height:36px;border-radius:9px;font-size:16px;cursor:pointer;flex:none;
-  }
-  .detail-close:focus-visible{outline:2px solid var(--accent);}
-  .dfield{display:flex;flex-direction:column;gap:4px;}
-  .dfield .dlabel{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-muted);}
-  .dfield .dvalue{font-size:14px;line-height:1.5;}
-  .divider{height:1px;background:var(--border);border:none;margin:2px 0;}
-
-  /* ---------- light block (used for a printable summary card) ---------- */
-  .light-block{background:var(--light-surface);color:var(--light-text);border-radius:var(--radius);padding:14px 16px;}
-  .light-block .k-label{color:#5a5f66;}
-
-  /* toast */
-  #toast{
-    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);
-    background:var(--accent);color:#fff;padding:11px 18px;border-radius:99px;font-size:13.5px;font-weight:600;
-    box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200;
-  }
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-  /* import banner */
-  .banner{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-    background:rgba(250,178,25,.1);border:1px solid rgba(250,178,25,.35);border-radius:12px;
-    padding:11px 14px;font-size:12.5px;color:#ffcf5c;
-  }
-  .banner[hidden]{display:none;}
-
-  footer.appfoot{padding:26px 16px 40px;text-align:center;color:var(--text-muted);font-size:11.5px;line-height:1.6;}
-
-  /* print */
-  @media print{
-    header.topbar,nav.tabs,.filter-panel,.toolbar .btn,#toast,.overlay{display:none!important;}
-    body{background:#fff;color:#111;}
-    .app{max-width:none;}
-    .print-only{display:block!important;}
-    .init-card,.chart-card,.kpi{border-color:#ccc;background:#fff;color:#111;}
-  }
-  .print-only{display:none;}
+:root{--bg:#0B1F3A;--card:#102B4E;--line:#1E3A5F;--line2:#16345C;--azul:#4A90E2;--verde:#1D9E75;--cinza:#888780;--ambar:#F0B24A;--t1:#F4F7FB;--t2:#A9BCD3;--t3:#7F93AD}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+.topo{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) max(16px, calc((100% - 1180px)/2 + 12px)) 10px}
+.topo h1{margin:0;font-size:18px;font-weight:600}
+.topo p{margin:2px 0 0;font-size:12px;color:var(--t3)}
+main{max-width:1180px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.tela{display:none}.tela.ativa{display:block}
+.secao{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.secao h2{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--t2)}
+.secao .sub{margin:0 0 12px;font-size:12px;color:var(--t3)}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--azul);padding:10px 12px;border-radius:6px}
+.kpi.largo{grid-column:1/-1}
+.kpi .r{font-size:12px;color:var(--t2)}.kpi .v{font-size:30px;font-weight:600;line-height:1.2}.kpi .s{font-size:12px;color:var(--t3)}
+.oe{margin-bottom:12px}
+.oe .l{display:flex;justify-content:space-between;font-size:13px;color:var(--t2);margin-bottom:4px;gap:8px}
+.oe .l b{color:var(--t1);font-weight:600}
+.trilho{position:relative;height:12px;background:var(--bg);border-radius:2px}
+.trilho .b{height:12px;background:var(--azul);border-radius:2px}
+.trilho .m{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ambar)}
+.legenda-t{font-size:12px;color:var(--t3);margin-top:4px}
+.legenda-t span{border-left:2px dashed var(--ambar);padding-left:6px}
+.rosca{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rosca svg{width:170px;height:170px;flex:none}
+.leg div{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--t2);margin:6px 0}
+.leg i{width:12px;height:12px;display:inline-block;border-radius:2px}
+.dest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dest div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.dest b{display:block;font-size:24px;color:var(--azul);font-weight:600;line-height:1.2}
+.dest span{display:block;font-size:13px;color:var(--t2);margin-top:4px;line-height:1.35}
+.dest small{display:block;font-size:11px;color:var(--t3);margin-top:4px}
+.filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.filtros label{font-size:12px;color:var(--t3);display:block}
+.filtros select,.busca{width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 8px;font-size:14px;color:var(--t1)}
+.acoes{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.btn{background:transparent;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13px;color:var(--t2);cursor:pointer}
+.btn:active{transform:scale(.98)}
+.ger{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.ger button{all:unset;cursor:pointer;display:block}
+.ger .l{display:flex;justify-content:space-between;font-size:13px;color:var(--t2);margin-bottom:4px;gap:8px}
+.ger .l b{color:var(--t1);font-weight:600;white-space:nowrap}
+.ger .on .l{color:var(--t1)}.ger .off{opacity:.45}
+.lista{display:flex;flex-direction:column;gap:8px}
+.item{all:unset;cursor:pointer;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.item .n{font-size:13px;color:var(--t3);text-align:center}
+.item .t{font-size:14px;line-height:1.3}
+.item .g{font-size:12px;color:var(--t3);margin-top:2px}
+.item .p{text-align:right;font-size:14px;font-weight:600}
+.item .trilho{grid-column:2/4;height:5px}.item .trilho .b{height:5px}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:400;margin-top:3px;white-space:nowrap}
+.st-c{background:#0F4B3B;color:#9FE1CB}.st-a{background:#153E6B;color:#B5D4F4}.st-s{background:#3A3A38;color:#D3D1C7}
+.fnav{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.fnav select{flex:1;min-width:0;background:var(--card);border:1px solid var(--azul);border-radius:6px;padding:9px 8px;font-size:14px;color:var(--t1)}
+.fnav .btn{padding:8px 10px}
+.ft{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--azul);padding:14px;margin-bottom:12px}
+.ft .a{font-size:12px;color:var(--t3)}.ft h2{margin:4px 0;font-size:21px;font-weight:600;color:var(--t1)}.ft p{margin:0;font-size:14px;color:var(--t2);line-height:1.45}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.fgrid .secao{margin:0}
+.fcol{display:flex;flex-direction:column;gap:12px}
+.pct{font-size:42px;font-weight:600;margin:10px 0 6px;line-height:1}
+.rot{font-size:12px;color:var(--t3);margin:0 0 2px}.val{font-size:15px;color:var(--t1);margin:0 0 12px;line-height:1.45}
+.chave{border-top:4px solid var(--azul);border-radius:0 0 10px 10px}
+.chave .val{font-size:18px;font-weight:600;color:var(--azul)}
+.rodape{font-size:12px;color:var(--t3);line-height:1.6;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.rodape b{color:var(--t2);font-weight:600}
+.rodape details{margin-top:6px}.rodape summary{cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#081830;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--t3);padding:4px 0}
+.nav svg{width:22px;height:22px}
+.nav button.ativo{color:var(--azul)}
+.vazio{color:var(--t2);text-align:center;padding:30px 10px;font-size:15px}
+.carregando{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--t2);font-size:15px;z-index:9}
+@media (min-width:760px){
+ .kpis{grid-template-columns:repeat(5,minmax(0,1fr))}.kpi.largo{grid-column:auto}
+ .dest{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .duas{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px}.duas .secao{margin-bottom:12px}
+ .filtros{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:12px;align-items:start}
+ .fgrid{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+}
+@media (min-width:1100px){.dest{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
-
-<div class="app">
-  <div id="toast"></div>
-</div>
-
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <div class="brand-mark">PPA</div>
-      <div class="brand-text">
-        <div class="name">PPA Coren Goiás</div>
-        <div class="period">Gestão Estratégica · 2025–2027</div>
-      </div>
-    </div>
-    <div class="sync-pill" id="syncPill">
-      <span class="sync-dot" id="syncDot"></span>
-      <span id="syncText">carregando…</span>
-    </div>
-  </div>
-  <nav class="tabs" role="tablist" aria-label="Seções do painel">
-    <button data-tab="overview" class="active" role="tab" aria-selected="true">Visão Geral</button>
-    <button data-tab="iniciativas" role="tab" aria-selected="false">Iniciativas</button>
-    <button data-tab="indicadores" role="tab" aria-selected="false">Indicadores</button>
-  </nav>
+</head>
+<body>
+<div class="carregando" id="carregando">Carregando dados do PPA…</div>
+<header class="topo">
+  <h1 id="titulo">PPA 2025–2027 · Visão estratégica</h1>
+  <p id="posicao">Coren-GO</p>
 </header>
-
-<main class="app">
-
-  <div class="banner" id="importBanner" hidden>
-    <span id="importBannerText"></span>
-    <button class="btn small ghost" id="restoreOfficialBtn">Restaurar dados oficiais</button>
-  </div>
-
-  <!-- ================= OVERVIEW ================= -->
-  <section class="tabpanel" id="panel-overview">
-    <div class="print-only light-block">
-      <strong>PPA Coren Goiás — Gestão Estratégica (2025–2027)</strong><br>
-      Relatório gerado em <span id="printDate"></span> · Filtros aplicados: <span id="printFilters"></span>
-    </div>
-
-    <div>
-      <p class="eyebrow">Painel de acompanhamento</p>
-      <h1 class="section-title" style="font-size:20px;">Execução do PPA 2025–2027</h1>
-    </div>
-
-    <div class="progress-card" id="progressCard"></div>
-
-    <div class="kpi-grid" id="kpiGrid"></div>
-
-    <div class="callout" id="calcNote"></div>
-
-    <div class="chart-card">
-      <div class="section-head">
-        <h2 class="section-title">Status geral das iniciativas</h2>
+<main>
+  <section class="tela ativa" id="tela-estrategico" aria-label="Visão estratégica">
+    <div class="kpis" id="kpis-e"></div>
+    <div class="duas">
+      <div class="secao">
+        <h2>Execução média por objetivo estratégico</h2>
+        <p class="sub">Todas as iniciativas, sem filtro</p>
+        <div id="oes"></div>
+        <div class="legenda-t"><span>tempo decorrido do triênio</span></div>
       </div>
-      <div id="statusStackChart" style="margin-top:14px;"></div>
-      <div class="chart-legend" id="statusLegend"></div>
-    </div>
-
-    <div class="chart-card">
-      <div class="section-head">
-        <h2 class="section-title">Avanço por Objetivo Estratégico</h2>
-        <span class="note">contagem absoluta de iniciativas</span>
-      </div>
-      <div class="barlist" id="oeChart" style="margin-top:14px;"></div>
-      <div class="chart-legend" id="oeLegend"></div>
-    </div>
-
-    <div class="callout" id="oeCallout"></div>
-  </section>
-
-  <!-- ================= INICIATIVAS ================= -->
-  <section class="tabpanel" id="panel-iniciativas" hidden>
-    <div class="filter-bar">
-      <input type="search" class="search-input" id="searchInput" placeholder="Buscar por número ou título…" aria-label="Buscar iniciativa">
-      <button class="btn" id="filterToggleBtn" aria-expanded="false" aria-controls="filterPanel">
-        Filtros <span class="badge" id="filterCount" hidden>0</span>
-      </button>
-      <select id="sortSelect" aria-label="Ordenar por" style="width:auto;min-height:44px;">
-        <option value="id">Nº</option>
-        <option value="oe">Objetivo Estratégico</option>
-        <option value="prioridade">Prioridade</option>
-        <option value="status">Status</option>
-      </select>
-    </div>
-
-    <div class="filter-panel" id="filterPanel">
-      <div class="filter-grid">
-        <div class="filter-field">
-          <label for="fOe">Objetivo Estratégico</label>
-          <select id="fOe"><option value="">Todos</option></select>
-        </div>
-        <div class="filter-field">
-          <label for="fTipo">Tipo de Programa</label>
-          <select id="fTipo"><option value="">Todos</option></select>
-        </div>
-        <div class="filter-field">
-          <label for="fClass">Classificação</label>
-          <select id="fClass"><option value="">Todas</option></select>
-        </div>
-        <div class="filter-field">
-          <label for="fGerente">Gerente do Programa</label>
-          <select id="fGerente"><option value="">Todos</option></select>
-        </div>
-        <div class="filter-field">
-          <label for="fBsc">Perspectiva BSC</label>
-          <select id="fBsc"><option value="">Todas</option></select>
-        </div>
-        <div class="filter-field">
-          <label for="fPrio">Prioridade</label>
-          <select id="fPrio"><option value="">Todas</option></select>
-        </div>
-        <div class="filter-field">
-          <label for="fStatus">Status</label>
-          <select id="fStatus"><option value="">Todos</option></select>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;">
-        <button class="btn ghost small" id="clearFiltersBtn">Limpar filtros</button>
+      <div class="secao">
+        <h2>Status das iniciativas</h2>
+        <p class="sub" id="sub-rosca"></p>
+        <div class="rosca" id="rosca"></div>
       </div>
     </div>
-
-    <div class="toolbar">
-      <span class="results-count" id="resultsCount"></span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn small" id="copyCsvBtn">Copiar CSV</button>
-        <button class="btn small" id="printBtn">Imprimir / salvar PDF</button>
-        <label class="btn small" for="importFile" style="margin:0;">Importar JSON</label>
-        <input type="file" id="importFile" accept="application/json" hidden>
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table class="init-table">
-        <thead>
-          <tr>
-            <th data-sort="id" tabindex="0">Nº<span class="arrow"></span></th>
-            <th>Título</th>
-            <th data-sort="oe" tabindex="0">OE<span class="arrow"></span></th>
-            <th>Responsável</th>
-            <th data-sort="prioridade" tabindex="0">Prioridade<span class="arrow"></span></th>
-            <th data-sort="status" tabindex="0">Status<span class="arrow"></span></th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-
-    <div class="card-list" id="cardList"></div>
-
-    <div class="empty-state" id="emptyState" hidden>
-      <div class="big">🔎</div>
-      <div><strong>Nenhuma iniciativa encontrada</strong></div>
-      <div class="note">Ajuste a busca ou os filtros aplicados.</div>
-      <button class="btn small" id="emptyClearBtn">Limpar filtros</button>
+    <div class="secao">
+      <h2>Números que contam a história</h2>
+      <p class="sub">Resultados registrados no relatório de acompanhamento</p>
+      <div class="dest" id="destaques"></div>
     </div>
   </section>
 
-  <!-- ================= INDICADORES ================= -->
-  <section class="tabpanel" id="panel-indicadores" hidden>
-    <div>
-      <p class="eyebrow">Leitura estratégica</p>
-      <h1 class="section-title" style="font-size:20px;">Indicadores por dimensão</h1>
-      <p class="note" style="margin-top:6px;">Indicadores de meta física, prazos e evidências ainda não constam na base do PPA — quando forem incluídos na planilha, entram aqui automaticamente. Por ora, este painel cruza o que a base já tem: objetivo, tipo de programa, responsável, perspectiva BSC, prioridade e status.</p>
+  <section class="tela" id="tela-tatico" aria-label="Visão tática">
+    <div class="secao">
+      <div class="filtros">
+        <label>Gerente do programa<select id="f-gprog"></select></label>
+        <label>Gerente do projeto<select id="f-gproj"></select></label>
+        <label>Objetivo (OE)<select id="f-oe"></select></label>
+        <label>Status<select id="f-st"></select></label>
+      </div>
+      <div class="acoes"><span class="sub" id="f-resumo" style="margin:0"></span><button class="btn" id="f-limpar" type="button">Limpar filtros</button></div>
     </div>
-
-    <div class="chart-card">
-      <h2 class="section-title">Por Perspectiva BSC</h2>
-      <div class="barlist" id="bscChart" style="margin-top:14px;"></div>
-      <div class="chart-legend" id="bscLegend"></div>
-    </div>
-
-    <div class="chart-card">
-      <h2 class="section-title">Por responsável (Gerente do Programa)</h2>
-      <div class="barlist" id="gerenteChart" style="margin-top:14px;"></div>
-      <div class="chart-legend" id="gerenteLegend"></div>
-    </div>
-
-    <div class="chart-card">
-      <h2 class="section-title">Por Tipo de Programa</h2>
-      <div class="barlist" id="tipoChart" style="margin-top:14px;"></div>
-    </div>
-
-    <div class="chart-card">
-      <h2 class="section-title">Por Prioridade</h2>
-      <div class="barlist" id="prioChart" style="margin-top:14px;"></div>
-      <div class="chart-legend" id="prioLegend"></div>
+    <div class="kpis" id="kpis-t"></div>
+    <div class="tat">
+      <div class="secao">
+        <h2>Iniciativas por gerente do programa</h2>
+        <p class="sub">Toque num gerente para filtrar · nº de iniciativas · execução média</p>
+        <div class="ger" id="gerentes"></div>
+      </div>
+      <div class="secao">
+        <h2>Iniciativas</h2>
+        <p class="sub">Toque numa iniciativa para abrir a ficha</p>
+        <input class="busca" id="busca" type="search" placeholder="Buscar por nome ou número" aria-label="Buscar iniciativa" style="margin:0 0 10px">
+        <div class="lista" id="lista"></div>
+      </div>
     </div>
   </section>
 
+  <section class="tela" id="tela-ficha" aria-label="Ficha da iniciativa">
+    <div class="fnav">
+      <button class="btn" id="fx-voltar" type="button" aria-label="Voltar">‹ Voltar</button>
+      <button class="btn" id="fx-ant" type="button" aria-label="Iniciativa anterior">‹</button>
+      <select id="fx-sel" aria-label="Escolher iniciativa"></select>
+      <button class="btn" id="fx-prox" type="button" aria-label="Próxima iniciativa">›</button>
+    </div>
+    <div id="ficha"></div>
+  </section>
+
+  <footer class="rodape" id="rodape"></footer>
 </main>
 
-<!-- ============ DETAIL OVERLAY ============ -->
-<div class="overlay" id="detailOverlay" hidden>
-  <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" id="detailPanel"></div>
-</div>
+<nav class="nav" aria-label="Navegação">
+  <button type="button" data-tela="estrategico" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estratégico</button>
+  <button type="button" data-tela="tatico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Tático</button>
+  <button type="button" data-tela="ficha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Ficha</button>
+</nav>
 
-<footer class="appfoot">
-  Base: BASE_PPA2527_POE (68 iniciativas · 11 objetivos estratégicos). Painel de consulta — atualizado quando uma nova planilha é publicada.<br>
-  Versão hospedada aqui como artifact: funciona como app web em qualquer navegador. O código já vem preparado como PWA (manifest + service worker) — ícone na tela inicial e cache offline completo passam a funcionar quando publicado em hospedagem própria com HTTPS (ex.: GitHub Pages).
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-(function(){
-  "use strict";
+const ARQUIVO = 'BASE_PPA.xlsx';
+const DADOS_EMBUTIDOS = {"ppa": [{"Nº": 1, "OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Iniciativa": "Mapear e padronizar os processos de trabalho e propor soluçõeS", "Nome Curto": "Mapeamento e padronização de processos", "Tipo de Programa": "Gestão Administrativa", "Classificação": "Processo", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Divisão de Protocolo e Arquivo", "Equipe Responsável": "Departamento Administrativo, Divisão de Protocolo e Arquivo e Departamento de Registro e Cadastro", "Prioridade": "Baixa", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Entregues ferramentas para desenhar fluxos de trabalho e um aplicativo educacional que ensina a diferença entre projeto e processo.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 2, "OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Iniciativa": "Implementar programa de reuniões mensais com os coordenadores", "Nome Curto": "Equipe integrada: reuniões de alinhamento", "Tipo de Programa": "Gestão Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Controladoria-Geral", "Gerente do Projeto": "Departamento Administrativo", "Equipe Responsável": "Controladoria e Departamento Administrativo", "Prioridade": "Média", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 1, "O que foi feito": "Reuniões mensais de alinhamento, quando necessário, para identificar gargalos, corrigir fluxos e treinar as equipes.", "Número-chave": "Meta: no mínimo 1 reunião a cada 2 meses até o fim de 2027", "Observação": "Ação contínua até 2027.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 3, "OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Iniciativa": "Divulgar formas de acesso e aumentar a visibilidade no site da ouvidoria", "Nome Curto": "Acesso fácil à Ouvidoria", "Tipo de Programa": "Comunicação Institucional", "Classificação": "Projeto", "Gerente do Programa": "Ouvidoria-Geral", "Gerente do Projeto": "Ouvidoria-Geral", "Equipe Responsável": "Ouvidoria, Assessoria de Comunicação e TI", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Ícone de acesso direto à Ouvidoria colocado em destaque no portal: a manifestação fica a um clique.", "Número-chave": "Ícone implantado e visível no portal", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 4, "OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Iniciativa": "Melhorar comunicação interna da autarquia", "Nome Curto": "Comunicação interna: equipe conectada", "Tipo de Programa": "Comunicação Institucional", "Classificação": "Projeto", "Gerente do Programa": "Assessoria de Comunicação", "Gerente do Projeto": "Assessoria de Comunicação", "Equipe Responsável": "Assessoria de Comunicação e Gestão de Pessoas", "Prioridade": "Baixa", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 1, "O que foi feito": "Canais oficiais estruturados (e-mails, murais e intranet) para a equipe receber primeiro as novidades e decisões do Conselho.", "Número-chave": null, "Observação": "Ação contínua até o fim de 2027 (100% do período).", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 5, "OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Iniciativa": "Aperfeiçoar o relacionamento com os funcionários das subseções", "Nome Curto": "Guia de Serviços das Subseções", "Tipo de Programa": "Gestão Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Coordenação das Subseções", "Gerente do Projeto": "Assessoria de Comunicação", "Equipe Responsável": "Coordenação das Subseções e Assessoria de Comunicação", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Criado e publicado o Guia de Serviços das Subseções, manual passo a passo para os atendentes do interior.", "Número-chave": "Guia publicado; procedimentos de atendimento unificados no estado", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 6, "OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Iniciativa": "Implantar ações para melhoria do clima organizacional", "Nome Curto": "Clima organizacional", "Tipo de Programa": "Gestão Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Departamento Administrativo", "Equipe Responsável": "Departamento Administrativo, Controladoria e Assessoria de Comunicação", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Realizada a 1ª Pesquisa de Clima Organizacional do ciclo; a nota de satisfação subiu.", "Número-chave": "Nota de satisfação 2025: 8,59 (1 de 3 pesquisas)", "Observação": "Em andamento, no prazo.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 7, "OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Iniciativa": "Realizar o Seminário administrativo do Coren-Goiás em 2025, 2026, 2027", "Nome Curto": "Seminário do Centro-Oeste (Seminário Administrativo)", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Assessoria de Comunicação", "Equipe Responsável": "Chefia de Gabinete, Assessoria de Comunicação e Cerimonial", "Prioridade": "Alta", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Concluído", "% Execução": 1, "O que foi feito": "O Seminário Administrativo do Coren-GO foi incorporado ao Seminário do Centro-Oeste, com mais troca de experiências e melhor uso da verba.", "Número-chave": null, "Observação": "Mudança de escopo: de evento estadual para evento regional (Centro-Oeste).", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 8, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Realizar congresso administrativo dos conselhos da região Centro-Oeste", "Nome Curto": "Seminário Centro-Oeste", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Assessoria de Comunicação", "Equipe Responsável": "Presidência e Conselhos da Região Centro-Oeste", "Prioridade": "Baixa", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Seminário realizado em parceria com os Conselhos de GO, DF, MT e MS para fortalecer a gestão e trocar experiências.", "Número-chave": "4 Conselhos parceiros (GO, DF, MT e MS)", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 9, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Realizar e apoiar seminários, encontros, congressos, conferências dentre outros de interesse da enfermagem", "Nome Curto": "Educação e atualização: eventos para você", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "DGEP", "Equipe Responsável": "Chefia de Gabinete e DGEP", "Prioridade": "Média", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 1, "O que foi feito": "Semana da Enfermagem 2026, 7º Enaten (com o 1º Prêmio Profissional Destaque para técnicos e auxiliares), 1º EnfPICs, Workshop Carreira em Foco, Acelera Enfermagem (5º encontro) e Encontros de RTs no interior.", "Número-chave": "Mais de 12 ações técnico-científicas", "Observação": "Agenda de 2025 cumprida; planejamento de 2026 em andamento. Atividade contínua.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 10, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Manter o projeto Coren junto com você nos municípios", "Nome Curto": "Coren itinerante: serviço na sua cidade", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Inscrição, Registro e Cadastro", "Equipe Responsável": "DGEP (Fiscalização) e Divisão de Registro e Cadastro", "Prioridade": "Alta", "Perspectiva BSC": "Enfermagem e Sociedade", "Sigla BSC": "ES", "Status": "Em andamento", "% Execução": 0.55, "O que foi feito": "Coren-GO Móvel em Águas Lindas de Goiás, com atendimento administrativo, 2 capacitações gratuitas e visita a 4 unidades de saúde.", "Número-chave": "2 capacitações e 4 unidades de saúde visitadas", "Observação": "Progresso medido pela meta de cobertura.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 11, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Realizar o encontro de auxiliares e técnicos de enfermagem", "Nome Curto": "ENATEN: valorização de quem faz a enfermagem", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Gabinete da Presidência", "Equipe Responsável": "Chefia de Gabinete, DGEP, Fiscalização, Eventos e Assessoria de Comunicação", "Prioridade": "Média", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 0.66, "O que foi feito": "7º ENATEN em junho/2026 no Sesc Cidadania (Goiânia), com palestras técnicas e mesa sobre direitos profissionais. Estreou o 1º Prêmio Profissional Destaque para técnicos e auxiliares de enfermagem.", "Número-chave": "Cerca de 1.000 participantes esperados; 10 profissionais premiados", "Observação": "2ª de 3 edições do ciclo; próxima em 2027.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 12, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Participação no congresso brasileiro dos conselhos de enfermagem – CBCENF", "Nome Curto": "Coren-GO no CBCENF", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Processo", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Gabinete da Presidência", "Equipe Responsável": "Gabinete da Presidência e Comissão Organizadora", "Prioridade": "Baixa", "Perspectiva BSC": "Relações Institucionais", "Sigla BSC": "RI", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Participação ativa no CBCENF, com delegação apresentando trabalhos e estande do Coren-GO.", "Número-chave": "30 delegados e 2.210 interações no estande (2025)", "Observação": "Executado em 2025; 2026 e 2027 a realizar.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 13, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Realizar a semana de enfermagem.", "Nome Curto": "Semana de Enfermagem", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "GT da Semana da Enfermagem", "Equipe Responsável": "Gabinete, DGEP, Assessoria de Comunicação, Planejamento e GT da Semana da Enfermagem", "Prioridade": "Alta", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 0.66, "O que foi feito": "Edição 2026 no Sesc Cidadania (Goiânia), 2 dias de imersão técnico-científica e ações no interior do estado.", "Número-chave": "72 trabalhos acadêmicos apresentados", "Observação": "Edições de 2025 e 2026 realizadas.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 14, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Realizar o encontro de enfermeiros responsáveis técnicos das Instituições de Saúde do Estado de Goiás", "Nome Curto": "Encontro de Responsáveis Técnicos", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "DGEP", "Equipe Responsável": "DGEP, Setor de RT, Assessoria de Comunicação, Cerimonial e Planejamento", "Prioridade": "Média", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 0.66, "O que foi feito": "Ciclo 2026 passou por Caldas Novas, Goiânia, Rio Verde, Luziânia e Iporá (encerrado em 27/08/2026).", "Número-chave": "5 encontros regionais em 2026", "Observação": "Ciclos de 2025 e 2026 executados; resta 2027.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 15, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Participação nos seminários e congressos de fiscalização do sistema COFEN/COREN", "Nome Curto": "Seminários e congressos de fiscalização Cofen/Coren", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Baixa", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Suspenso", "% Execução": 0, "O que foi feito": "Não há seminários e congressos de fiscalização do Sistema além do SENAFIS; por isso o item foi cancelado.", "Número-chave": null, "Observação": "Foco absorvido pelo SENAFIS (item 17).", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 16, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Participação no capacita fiscalização do COREN - GOIÁS", "Nome Curto": "Fiscalização: treinamento para servir melhor", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "DGEP", "Equipe Responsável": "Divisão de Fiscalização", "Prioridade": "Média", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 0.66, "O que foi feito": "A fiscalização recebeu 7 capacitações entre janeiro e maio de 2026; em agosto, toda a equipe participou do 16º SENAFIS.", "Número-chave": "7 capacitações (jan a mai/2026)", "Observação": "Término previsto para dezembro de 2027.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 17, "OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Iniciativa": "Participação no seminário nacional de fiscalização – SENAFIS", "Nome Curto": "Inteligência em fiscalização: SENAFIS", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "Divisão de Fiscalização", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Baixa", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 0.66, "O que foi feito": "16º SENAFIS de 4 a 7/08/2026 em Alexânia (GO), com apoio do Coren-GO; temas: IA, governança e modernização do SIGEN.", "Número-chave": "Participação nas edições de 2025 e 2026", "Observação": "Atividade anual.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 18, "OE": "OE.03", "OE Resumido": "Manter registro de profissionais e empresas", "Iniciativa": "Afastar das atividades de enfermagem pessoas que não possuem inscrição no COREN-GO", "Nome Curto": "Combate ao exercício ilegal da profissão", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.56, "O que foi feito": "Notificações e verificação da situação dos profissionais; não houve afastamento de pessoa física sem inscrição no período.", "Número-chave": "205 notificações; 7.773 profissionais verificados", "Observação": "Ação contínua (2025 a 2027).", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 19, "OE": "OE.03", "OE Resumido": "Manter registro de profissionais e empresas", "Iniciativa": "Padronizar as informações sobre profissionais de enfermagem no SIGEN", "Nome Curto": "Padronização do cadastro no SIGEN", "Tipo de Programa": "Melhoria da Gestão", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Inscrição, Registro e Cadastro", "Equipe Responsável": "DGEP e Divisão de Registro e Cadastro", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Reuniões e treinamentos da equipe de registro para uso correto do SIGEN.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 20, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Elaborar relatórios de fiscalização das instituições fiscalizadas", "Nome Curto": "Relatórios de fiscalização", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.56, "O que foi feito": "Emissão de relatórios técnicos das instituições inspecionadas em Goiás.", "Número-chave": "137 relatórios; 348 falhas apontadas; 15 casos de exercício ilegal", "Observação": "Ação contínua.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 21, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Fiscalizar os serviços de saúde quando convocados pela FORÇA NACIONAL/COFEN", "Nome Curto": "Força Nacional de Fiscalização", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Baixa", "Perspectiva BSC": "Relações Institucionais", "Sigla BSC": "RI", "Status": "Suspenso", "% Execução": 0, "O que foi feito": "Sem convocação da Força Nacional/Cofen no período.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 22, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Notificar pessoas jurídicas e/ou físicas conforme disposto no manual de fiscalização do COFEN", "Nome Curto": "Notificações (defesa das condições de trabalho)", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.56, "O que foi feito": "Notificações emitidas exigindo a correção de irregularidades encontradas pelos fiscais.", "Número-chave": "205 notificações a pessoas jurídicas; 0 a pessoas físicas", "Observação": "Ação contínua.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 23, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Planejar e fiscalizar os serviços de saúde pública e privado do estado de Goiás que possuem atividades de enfermagem", "Nome Curto": "Inspeções nas unidades de saúde", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.56, "O que foi feito": "Fiscais percorreram o estado verificando condições de trabalho e qualidade da assistência.", "Número-chave": "292 unidades inspecionadas; 225 fiscalizações proativas e 92 reativas", "Observação": "Ação contínua.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 24, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Ampliar e fortalecer a presença do conselho nas unidades de saúde, por meio da formação das comissões de ética", "Nome Curto": "Comissões de Ética (o Coren no seu hospital)", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Câmara de Instrumentalização das Comissões de Ética", "Equipe Responsável": "DGEP e Câmara Técnica de Comissões de Ética", "Prioridade": "Alta", "Perspectiva BSC": "Relações Institucionais", "Sigla BSC": "RI", "Status": "Em andamento", "% Execução": 0.55, "O que foi feito": "Criada a Comissão de Ética no Hospital e Maternidade Dona Íris (HMDI); visitas e posses mantidas.", "Número-chave": "1 nova comissão de ética (HMDI)", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 25, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Identificar infrações éticas, orientar e/ou notificar para possíveis correções", "Nome Curto": "Apuração de infrações éticas", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Processos Éticos", "Equipe Responsável": "DGEP e Setor de Processos Éticos", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.56, "O que foi feito": "Recebimento e andamento das denúncias éticas, com trabalho mensal.", "Número-chave": "46 novas denúncias; 76 em admissibilidade, 34 em instrução, 17 em julgamento; 10 arquivamentos", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 26, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Elaborar e enviar o Relatório Trimestral da Fiscalização ao Cofen - 1º, 2º,3º,4º Trimestre dos anos de 2025.2026,2027", "Nome Curto": "Relatório trimestral da fiscalização", "Tipo de Programa": "Transparência e Prestação de Contas", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.5, "O que foi feito": "Relatórios trimestrais enviados ao Cofen; ciclo de 2025 completo e 1º e 2º trimestres de 2026 entregues.", "Número-chave": "6 de 12 relatórios do triênio", "Observação": "Em dia com o envio.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 27, "OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Iniciativa": "Elaborar e enviar o Relatório Trimestral dos Processos Éticos ao Cofen - 1º, 2º,3º,4º Trimestre dos anos de 2025.2026,2027", "Nome Curto": "Relatório trimestral dos processos éticos", "Tipo de Programa": "Transparência e Prestação de Contas", "Classificação": "Processo", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Processos Éticos", "Equipe Responsável": "DGEP e Divisão de Processos Éticos", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.5, "O que foi feito": "Relatórios enviados ao Cofen e publicados no Portal da Transparência; ciclo de 2025 completo e 1º e 2º de 2026 entregues.", "Número-chave": "6 de 12 relatórios do triênio", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 28, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Adquirir scanners de mesa", "Nome Curto": "Digitalização de arquivos (scanners)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Departamento de TI", "Equipe Responsável": "Departamento de TI, Planejamento e Divisão de Materiais e Serviços", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Scanners de mesa instalados em vários setores para digitalizar processos físicos e documentos externos no SEI.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 29, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Implementar capacitação para novos recursos tecnológicos e de outras habilidades para os fiscais quando necessário", "Nome Curto": "Atualização da equipe (Capacita Fiscalização)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Baixa", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Em andamento", "% Execução": 0.66, "O que foi feito": "Capacita Fiscalização 2025 realizado; em 2026 a capacitação ocorreu no 16º SENAFIS, com toda a equipe.", "Número-chave": "Ciclos de 2025 e 2026 executados", "Observação": "Resta o ciclo de 2027.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 30, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Criar sistema de gestão de indicadores para todos os setores do Coren-Go", "Nome Curto": "Gestão Inteligente da Aplicação Finalística (SIGAF)", "Tipo de Programa": "Gestão Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Departamento Administrativo", "Equipe Responsável": "Departamento Administrativo, Controladoria e Contabilidade", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Painel em Power BI que acompanha a aplicação dos recursos nas atividades finalísticas exigidas pela Resolução Cofen nº 798/2025.", "Número-chave": null, "Observação": "Substituiu o projeto MEPI, que dependia de dados não automatizados.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 31, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Dar continuidade no sistema AVAT de Avaliação no setor de negociação", "Nome Curto": "Avaliação do atendimento (Sistema AVAT)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "DGEP", "Equipe Responsável": "Departamento de TI, DGEP, Departamento Administrativo e Setor de Atendimento", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Formulários de papel substituídos por avaliação digital no celular ou no balcão.", "Número-chave": "Implantado em todos os guichês", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 32, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Manter o contrato para fornecimento ou aquisição de veículos para viabilização das atividades de fiscalização", "Nome Curto": "Frota da fiscalização (mobilidade)", "Tipo de Programa": "Logística e Infraestrutura", "Classificação": "Processo", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Comissão Permanente de Licitação", "Equipe Responsável": "DGEP, Planejamento e Assessoria de Eventos", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Processo concluído, contrato de locação assinado e carros novos em operação com a Fiscalização.", "Número-chave": null, "Observação": "Contrato em execução.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 33, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Implantar política de gestão de documentos e tabela de temporalidade no conselho", "Nome Curto": "Guarda segura de documentos (memória institucional)", "Tipo de Programa": "Modernização Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Divisão de Protocolo e Arquivo", "Equipe Responsável": "Departamento Administrativo, Divisão de Protocolo e Arquivo, Divisão de Materiais e Serviços e TI", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.1, "O que foi feito": "Fase de estudos e definição de regras para o repositório arquivístico digital (RDC-Arq).", "Número-chave": null, "Observação": "Fase inicial de levantamento e normas.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 34, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Reorganizar a geografia das subseções", "Nome Curto": "Identificação profissional nas subseções", "Tipo de Programa": "Melhoria do Atendimento", "Classificação": "Projeto", "Gerente do Programa": "Divisão de Inscrição, Registro e Cadastro", "Gerente do Projeto": "Divisão de Materiais e Serviços", "Equipe Responsável": "Divisão de Inscrição e Divisão de Materiais e Serviços", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Revisão dos equipamentos de biometria e foto nas subseções do interior para emitir a CIP perto de casa.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 35, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Implantar intranet", "Nome Curto": "Intranet", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Assessoria de Comunicação", "Equipe Responsável": "Departamento de TI e Assessoria de Comunicação", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Criada e implantada a Intranet, portal exclusivo para funcionários e conselheiros.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 36, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Implantar o GLPI", "Nome Curto": "Suporte técnico ágil (GLPI)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Departamento de TI", "Equipe Responsável": "Departamento de TI", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "GLPI implantado para gerenciar os chamados de TI e o inventário de equipamentos.", "Número-chave": null, "Observação": "Resultado relatado: redução no tempo de resposta a problemas técnicos.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 37, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Adquirir recurso tecnológico para gestão estratégica orientada para resultados (GEOR) da DFEP", "Nome Curto": "Gestão inteligente da fiscalização (GEOR/Sigen)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "DGEP", "Equipe Responsável": "Divisão de Fiscalização", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Aquisição de notebooks, tablets e celulares e implantação do Sigen para a gestão orientada a resultados.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 38, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Adquirir de 30 licenças do adobe creative cloud", "Nome Curto": "Licenças Adobe Creative Cloud", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Departamento de TI", "Equipe Responsável": "Departamento de TI", "Prioridade": "Baixa", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Suspenso", "% Execução": 0, "O que foi feito": "Aquisição suspensa.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 39, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Adquirir notebooks para os fiscais em substituição aos antigos equipamentos", "Nome Curto": "Renovação tecnológica (notebooks dos fiscais)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Departamento de TI", "Equipe Responsável": "Departamento de TI e Planejamento", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Novos notebooks comprados e entregues a todos os fiscais, substituindo as máquinas antigas.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 40, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Adquirir equipamento de informática (áudio e vídeo) para participação das audiências com outros órgãos e profissionais", "Nome Curto": "Videoconferência e audiências online", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Divisão de Materiais e Serviços", "Equipe Responsável": "Departamento de TI, Divisão de Materiais e Serviços e Planejamento", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Compra de notebooks e kits de áudio e vídeo para audiências online com Justiça, MP e profissionais.", "Número-chave": "Sala equipada para conexões remotas", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 41, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Adquirir 30 licenças do Microsoft office", "Nome Curto": "Licenças Microsoft Office", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Comissão Permanente de Licitação", "Equipe Responsável": "Departamento de TI e Comissão de Licitação", "Prioridade": "Baixa", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.5, "O que foi feito": "Adesão à ata do Cofen; a empresa vencedora desistiu do contrato e o Cofen faz nova licitação.", "Número-chave": null, "Observação": "Em ajuste: aguardando nova licitação do Cofen.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 42, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Criar e estruturar (física e digitalmente) o departamento de protocolo e arquivo geral", "Nome Curto": "Nova Central de Protocolo e Arquivo", "Tipo de Programa": "Modernização Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Divisão de Protocolo e Arquivo", "Equipe Responsável": "Departamento Administrativo, Divisão de Protocolo e Arquivo, Registro e Cadastro e Fiscalização", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Divisão estruturada na nova sede e integrada ao SEI; todo documento recebido entra pelo Protocolo.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 43, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Criar e estruturar escritório de gerenciamento de projetos para o COREN – GOIÁS", "Nome Curto": "Escritório de Gestão de Projetos (PMO)", "Tipo de Programa": "Modernização Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Departamento Administrativo", "Equipe Responsável": "CCDI, DGEP e Departamento Administrativo", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Fluxo de TAP com etapas, responsáveis e prazos, e agente de IA para apoiar a elaboração dos documentos.", "Número-chave": null, "Observação": "Escopo reavaliado: foco em eventos e ações de capacitação.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 44, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Elaborar projeto para aquisição de novas tecnologias para subsídios das ações de fiscalização", "Nome Curto": "Tecnologia na fiscalização (equipamentos)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "Departamento de TI, Divisão de Fiscalização e Planejamento", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Notebooks e celulares corporativos para os fiscais e treinamento da equipe no SEI.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 45, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Implantar novo sistema de gestão de estoque", "Nome Curto": "Gestão de estoque", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Divisão de Materiais e Serviços", "Equipe Responsável": "Departamento Administrativo, TI, Planejamento e Divisão de Materiais e Serviços", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Novo sistema de gestão de estoque implantado e em uso pela equipe.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 46, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Implantar o SEI", "Nome Curto": "Implantação do SEI", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Divisão de Protocolo e Arquivo", "Equipe Responsável": "Departamento de TI e Divisão de Protocolo e Arquivo", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Usuários e grupos integrados ao ambiente do Cofen, organograma validado e unidades capacitadas.", "Número-chave": "100% dos processos administrativos tramitam digitalmente", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 47, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Criar o setor de Responsabilidade Técnica", "Nome Curto": "Novo Setor de Responsabilidade Técnica", "Tipo de Programa": "Melhoria da Gestão", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "DGEP e Divisão de Fiscalização", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Criado um setor para atender e orientar os Enfermeiros Responsáveis Técnicos.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 48, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Criar sistema de BUSINESS INTELLIGENCE (BI) para análise de dados do conselho regional", "Nome Curto": "Inteligência de dados (BI)", "Tipo de Programa": "Modernização Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Departamento Administrativo", "Gerente do Projeto": "Departamento Administrativo", "Equipe Responsável": "Departamento Administrativo e Controladoria", "Prioridade": "Baixa", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Estrutura de BI com planilhas padronizadas para apoiar decisões; principal entrega: o SIGAF.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 49, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Incentivar à digitalização dos processos de enfermagem pelo COREN-GO", "Nome Curto": "Digitalização de processos (acervo digital)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Divisão de Protocolo e Arquivo", "Equipe Responsável": "DGEP, Divisão de Protocolo e Arquivo, TI e Divisão de Registro", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Processos físicos em trâmite digitalizados; todo processo novo já nasce digital no SEI ou no SIGEN.", "Número-chave": "Nenhum processo em papel em trâmite", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 50, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Levantar recursos tecnológicos disponíveis e as necessidades de fiscalização", "Nome Curto": "Diagnóstico tecnológico da fiscalização", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "Departamento de TI e Divisão de Fiscalização", "Prioridade": "Média", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Levantamento das necessidades dos fiscais, atendidas nos itens 37 e 44.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 51, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Implantar o sistema de diárias e passagens", "Nome Curto": "Sistema de diárias e passagens", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Processo", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Departamento de TI", "Equipe Responsável": "Departamento de TI", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.5, "O que foi feito": "Sistema implementado e em fase de testes antes da liberação geral.", "Número-chave": null, "Observação": "Fase de testes.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 52, "OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Iniciativa": "Realizar Concurso Público, para melhor distribuição das atribuições dos funcionários e atendimento aos profissionais.", "Nome Curto": "Concurso público", "Tipo de Programa": "Modernização Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Comissão de Concurso", "Equipe Responsável": "Chefia de Gabinete e Comissão de Concurso, com apoio do Departamento Administrativo, Procuradoria e Planejamento", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Necessidade validada pela Portaria nº 10.670/2025; estudo de viabilidade concluído.", "Número-chave": null, "Observação": "Próximo passo: organizar o orçamento para a prova e as contratações.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 53, "OE": "OE.06", "OE Resumido": "Alinhar a gestão do Coren-GO ao Cofen", "Iniciativa": "Criar comissão e implantar do escritório de integridade", "Nome Curto": "Escritório de Integridade", "Tipo de Programa": "Modernização Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Procuradoria-Geral", "Gerente do Projeto": "Procuradoria-Geral", "Equipe Responsável": "Procuradoria, Controladoria, Gabinete e Comunicação, com apoio da Comissão da LAI", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.5, "O que foi feito": "Gestão da integridade em estruturação, apoiada por LAI, Painel de Aplicação Finalística, monitoramento do PPA e prestações de contas.", "Número-chave": null, "Observação": "Próximas etapas: consolidar o mapeamento de riscos e submeter o Plano à gestão.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 54, "OE": "OE.06", "OE Resumido": "Alinhar a gestão do Coren-GO ao Cofen", "Iniciativa": "Criar o escritório de governança", "Nome Curto": "Escritório de Governança", "Tipo de Programa": "Modernização Administrativa", "Classificação": "Projeto", "Gerente do Programa": "Controladoria-Geral", "Gerente do Projeto": "Procuradoria-Geral", "Equipe Responsável": "Controladoria e Procuradoria-Geral, com apoio da Divisão de Dívida Ativa", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Fase inicial: montagem da comissão que vai estruturar as regras do escritório.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 55, "OE": "OE.06", "OE Resumido": "Alinhar a gestão do Coren-GO ao Cofen", "Iniciativa": "Criar comissão e implantação do escritório de proteção de dados", "Nome Curto": "Proteção de dados pessoais (LGPD)", "Tipo de Programa": "Gestão de Riscos", "Classificação": "Projeto", "Gerente do Programa": "Departamento de TI", "Gerente do Projeto": "Departamento Administrativo", "Equipe Responsável": "Departamento Administrativo (gerente), Procuradoria-Geral, Assessoria Jurídica, Comunicação e TI", "Prioridade": "Alta", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.25, "O que foi feito": "Piloto no setor de Atendimento; equipe fez o curso do Cofen/IGCP; Política de Privacidade e Termos de Uso publicados no portal.", "Número-chave": null, "Observação": "Próximo passo: piloto no setor de atendimento.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 56, "OE": "OE.07", "OE Resumido": "Ampliar a confiança no Coren-GO", "Iniciativa": "Criar Incubadora de negócios em enfermagem do COREN-GO", "Nome Curto": "Incubadora de negócios", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "DGEP", "Gerente do Projeto": "Comissão de Empreendedorismo", "Equipe Responsável": "DGEP e Comissão de Empreendedorismo", "Prioridade": "Média", "Perspectiva BSC": "Enfermagem e Sociedade", "Sigla BSC": "ES", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Parcerias estratégicas, materiais de orientação e lançamento da Vitrine Profissional.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 57, "OE": "OE.07", "OE Resumido": "Ampliar a confiança no Coren-GO", "Iniciativa": "Criar o Núcleo de Educação Permanente (NEP) em Enfermagem", "Nome Curto": "Núcleo de Educação Permanente (NEP)", "Tipo de Programa": "Desenvolvimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Comissão CCDI", "Equipe Responsável": "Gabinete da Presidência e Comissão do CCDI", "Prioridade": "Média", "Perspectiva BSC": "Aprendizado e Crescimento", "Sigla BSC": "AC", "Status": "Concluído", "% Execução": 1, "O que foi feito": "NEP criado para organizar cursos e treinamentos constantes para funcionários e colaboradores.", "Número-chave": "Comissão se reúne a cada 2 meses", "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 58, "OE": "OE.07", "OE Resumido": "Ampliar a confiança no Coren-GO", "Iniciativa": "Propor parceria com outros órgãos relativo ao apoio com relação a fiscalização profissional", "Nome Curto": "Força-tarefa de fiscalização (parcerias)", "Tipo de Programa": "Fortalecimento da Fiscalização", "Classificação": "Projeto", "Gerente do Programa": "Procuradoria-Geral", "Gerente do Projeto": "Divisão de Fiscalização", "Equipe Responsável": "Procuradoria-Geral e Divisão de Fiscalização", "Prioridade": "Média", "Perspectiva BSC": "Relações Institucionais", "Sigla BSC": "RI", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Mapeamento e formalização de acordos com Vigilância Sanitária, Ministério Público e Polícias.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 59, "OE": "OE.08", "OE Resumido": "Homenagear profissionais de Enfermagem", "Iniciativa": "Realizar o profissional destaque", "Nome Curto": "Prêmio Profissional Destaque (enfermeiros)", "Tipo de Programa": "Reconhecimento Profissional", "Classificação": "Projeto", "Gerente do Programa": "Assessoria de Cerimonial e Eventos", "Gerente do Projeto": "Assessoria de Comunicação", "Equipe Responsável": "Gabinete da Presidência e Comissão Organizadora", "Prioridade": "Alta", "Perspectiva BSC": "Enfermagem e Sociedade", "Sigla BSC": "ES", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Premiação anual que homenageia enfermeiros de destaque; edição de 2025 realizada.", "Número-chave": "1 de 3 edições (2025)", "Observação": "Prêmio para enfermeiros, diferente do prêmio para técnicos e auxiliares (item 11). Informado pelo DADM em dez/2026: a edição de 2026 não será realizada; 2027 a confirmar.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 60, "OE": "OE.09", "OE Resumido": "Defender a profissão de Enfermagem", "Iniciativa": "programa de conscientização para os estudantes de enfermagem e escolas, sobre as normas que regem o conselho", "Nome Curto": "Educação ética (formando o futuro)", "Tipo de Programa": "Comunicação Institucional", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Conselheiro Designado", "Equipe Responsável": "Conselheiros designados e DGEP", "Prioridade": "Média", "Perspectiva BSC": "Enfermagem e Sociedade", "Sigla BSC": "ES", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Programa educativo com palestras sobre legislação e ética para alunos de faculdades e escolas técnicas.", "Número-chave": null, "Observação": "Palestras periódicas com as turmas visitantes.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 61, "OE": "OE.09", "OE Resumido": "Defender a profissão de Enfermagem", "Iniciativa": "Criar e implantar o projeto Coren - Educação promovendo visitas técnicas das instituições no Conselho.", "Nome Curto": "Aproximação com estudantes (Coren Educação)", "Tipo de Programa": "Comunicação Institucional", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Comissões de Ética/Ensino", "Equipe Responsável": "Chefia de Gabinete e Comissões de Ética/Ensino", "Prioridade": "Média", "Perspectiva BSC": "Enfermagem e Sociedade", "Sigla BSC": "ES", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Visitas guiadas de turmas de escolas técnicas e faculdades ao Coren-GO.", "Número-chave": null, "Observação": "Visitas conforme a demanda das instituições de ensino.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 62, "OE": "OE.10", "OE Resumido": "Recuperar créditos do Coren-GO", "Iniciativa": "Criar e estruturar o departamento de dívida ativa e cobrança", "Nome Curto": "Novo Setor de Regularização (Dívida Ativa)", "Tipo de Programa": "Gestão Financeira", "Classificação": "Projeto", "Gerente do Programa": "Gabinete da Presidência", "Gerente do Projeto": "Departamento Financeiro", "Equipe Responsável": "Divisão de Dívida Ativa, com apoio dos Departamentos Financeiro e Administrativo e da Procuradoria", "Prioridade": "Alta", "Perspectiva BSC": "Orçamentária", "Sigla BSC": "OR", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Setor criado com atendimento por WhatsApp e e-mail e uso da plataforma PagPlay (Cofen) para negociação digital.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 63, "OE": "OE.10", "OE Resumido": "Recuperar créditos do Coren-GO", "Iniciativa": "Criar procedimento para efetivação do pagamento da anuidade via cartão de crédito", "Nome Curto": "Pagamento facilitado (cartão de crédito)", "Tipo de Programa": "Modernização Tecnológica", "Classificação": "Projeto", "Gerente do Programa": "Departamento Financeiro", "Gerente do Projeto": "Divisão de Dívida Ativa", "Equipe Responsável": "Departamento Financeiro, Divisão de Dívida Ativa e Controladoria, com TI e Gestão de Contratos", "Prioridade": "Alta", "Perspectiva BSC": "Processos Internos", "Sigla BSC": "PI", "Status": "Concluído", "% Execução": 1, "O que foi feito": "Migração para o PagPlay: anuidades e débitos podem ser pagos com cartão de crédito no próprio sistema.", "Número-chave": null, "Observação": null, "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 64, "OE": "OE.11", "OE Resumido": "Excelência e transparência", "Iniciativa": "Levar a público todos os atos, contratos ou instrumentos jurídicos,", "Nome Curto": "Transparência ativa", "Tipo de Programa": "Comunicação Institucional", "Classificação": "Projeto", "Gerente do Programa": "Controladoria-Geral", "Gerente do Projeto": "Gabinete da Presidência", "Equipe Responsável": "Controladoria, Chefia de Gabinete, Gestão de Contratos, Planejamento, Processo Ético e Assessoria de Comunicação", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 1, "O que foi feito": "Atos, decisões e contratos publicados ativamente no Portal da Transparência.", "Número-chave": "100% de aderência em todos os boletins do Cofen no período", "Observação": "Tarefa diária e permanente.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 65, "OE": "OE.11", "OE Resumido": "Excelência e transparência", "Iniciativa": "Elaborar o Relatório de Prestação de Contas Anual do Coren referente ao exercício de 2025, 2026, 2027 para o Cofen.", "Nome Curto": "Prestação de contas anual (Cofen)", "Tipo de Programa": "Transparência e Prestação de Contas", "Classificação": "Processo", "Gerente do Programa": "Controladoria-Geral", "Gerente do Projeto": "Controladoria-Geral", "Equipe Responsável": "Controladoria, com apoio dos Departamentos Administrativo e Financeiro", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Organização dos dados do ano para entregar o balanço anual ao Cofen no prazo.", "Número-chave": null, "Observação": "Meta: contas anuais aprovadas pelo Plenário do Cofen.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 66, "OE": "OE.11", "OE Resumido": "Excelência e transparência", "Iniciativa": "Elaborar o Relatório de Prestação de Contas e 2025, 2026, 2027.", "Nome Curto": "Prestação de contas anual (TCU)", "Tipo de Programa": "Transparência e Prestação de Contas", "Classificação": "Processo", "Gerente do Programa": "Controladoria-Geral", "Gerente do Projeto": "Controladoria-Geral", "Equipe Responsável": "Controladoria, com apoio dos Departamentos Administrativo e Financeiro", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.33, "O que foi feito": "Processo contínuo e anual, dentro do cronograma previsto.", "Número-chave": null, "Observação": "Meta: aprovação das contas de 2025, 2026 e 2027.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 67, "OE": "OE.11", "OE Resumido": "Excelência e transparência", "Iniciativa": "Elaborar e enviar o Relatório Quadrimestral do PPA ao Cofen 1º,2º, 3º, Quadrimestre de 2025, 2026, 2027", "Nome Curto": "Monitoramento do PPA (relatório quadrimestral)", "Tipo de Programa": "Transparência e Prestação de Contas", "Classificação": "Processo", "Gerente do Programa": "Controladoria-Geral", "Gerente do Projeto": "Controladoria-Geral", "Equipe Responsável": "Controladoria e Departamento Administrativo", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.556, "O que foi feito": "Relatório quadrimestral do andamento de cada projeto enviado ao Cofen; ciclo de 2025 completo e 1º e 2º quadrimestres de 2026 entregues.", "Número-chave": "5 de 9 relatórios do ciclo", "Observação": "Restam o 3º quadrimestre de 2026 e os 3 relatórios de 2027.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}, {"Nº": 68, "OE": "OE.11", "OE Resumido": "Excelência e transparência", "Iniciativa": "Elaborar e enviar o Relatório trimestral da prestação de contas ao Cofen referenta oas anos 2025, 2026, 2027.", "Nome Curto": "Prestação de contas trimestral (Cofen)", "Tipo de Programa": "Transparência e Prestação de Contas", "Classificação": "Processo", "Gerente do Programa": "Controladoria-Geral", "Gerente do Projeto": "Controladoria-Geral", "Equipe Responsável": "Controladoria e Departamentos Administrativo e Financeiro", "Prioridade": "Média", "Perspectiva BSC": "Administração Pública", "Sigla BSC": "AP", "Status": "Em andamento", "% Execução": 0.3333, "O que foi feito": "Envio trimestral do relatório financeiro completo para auditoria do Cofen.", "Número-chave": "5 relatórios enviados de 12 previstos", "Observação": "Percentual de 33,33% confirmado pelo DADM em dez/2026.", "Revisar": "Não", "Período": "2º quadrimestre 2026 (mai–ago)", "Data de Referência": "2026-08-31T00:00:00"}], "oe": [{"OE": "OE.01", "OE Resumido": "Desenvolver competências dos trabalhadores", "Objetivo Estratégico": "Promover o desenvolvimento de competências dos trabalhadores do Conselho Regional de Enfermagem de Goiás.", "OE Curto": "Competências"}, {"OE": "OE.02", "OE Resumido": "Promover aperfeiçoamento profissional da Enfermagem", "Objetivo Estratégico": "Promover e participar de estudos, eventos técnicos e culturais para aperfeiçoamento e desenvolvimento dos profissionais de Enfermagem.", "OE Curto": "Aperfeiçoamento"}, {"OE": "OE.03", "OE Resumido": "Manter registro de profissionais e empresas", "Objetivo Estratégico": "Manter o registro e cadastro de profissionais de Enfermagem e de empresas com atividade fim de serviço de Enfermagem.", "OE Curto": "Registro"}, {"OE": "OE.04", "OE Resumido": "Fiscalizar e disciplinar a Enfermagem", "Objetivo Estratégico": "Fiscalizar o exercício profissional de Enfermagem e de empresas com atividade fim de serviço de Enfermagem e disciplinar a conduta ética dos profissionais, aplicando as penalidades cabíveis aos infratores do código de ética e dos atos normativos do Conselho Federal/Conselho Regional.", "OE Curto": "Fiscalização"}, {"OE": "OE.05", "OE Resumido": "Manter a infraestrutura do Coren-GO", "Objetivo Estratégico": "Manter a infraestrutura física, administrativa e tecnológica do Conselho Regional de Enfermagem de Goiás.", "OE Curto": "Infraestrutura"}, {"OE": "OE.06", "OE Resumido": "Alinhar a gestão do Coren-GO ao Cofen", "Objetivo Estratégico": "Manter o alinhamento da gestão do Conselho Regional de Enfermagem aos princípios da Administração Pública e às instituições e provimentos do Conselho Federal de Enfermagem.", "OE Curto": "Gestão e Cofen"}, {"OE": "OE.07", "OE Resumido": "Ampliar a confiança no Coren-GO", "Objetivo Estratégico": "Ampliar a viabilidade institucional e as relações institucionais de cooperação, a confiança dos profissionais de Enfermagem e da sociedade.", "OE Curto": "Confiança"}, {"OE": "OE.08", "OE Resumido": "Homenagear profissionais de Enfermagem", "Objetivo Estratégico": "Conceder honrarias para homenagear os profissionais de Enfermagem que se destacaram ou contribuíram de forma significativa para o reconhecimento, crescimento e melhoria da Enfermagem.", "OE Curto": "Homenagens"}, {"OE": "OE.09", "OE Resumido": "Defender a profissão de Enfermagem", "Objetivo Estratégico": "Zelar pelo bom conceito da profissão de Enfermagem e dos que a exercem, defendendo seus interesses, os da sociedade e os dos usuários dos serviços de Enfermagem e de saúde.", "OE Curto": "Defesa da profissão"}, {"OE": "OE.10", "OE Resumido": "Recuperar créditos do Coren-GO", "Objetivo Estratégico": "Promover as medidas administrativas de lançamento e recuperação de créditos.", "OE Curto": "Créditos"}, {"OE": "OE.11", "OE Resumido": "Excelência e transparência", "Objetivo Estratégico": "Ter excelência e transparência na aplicação dos recursos necessários para a execução dos serviços prestados pelo Conselho Regional de Enfermagem.", "OE Curto": "Transparência"}], "dest": [{"Ordem": 1, "Valor": 292, "Tipo": "Número", "Texto Exibido": "292", "Descrição": "unidades de saúde inspecionadas", "Nº Iniciativa": 23, "OE": "OE.04", "Período": "2º quadrimestre 2026 (mai–ago)"}, {"Ordem": 2, "Valor": 7773, "Tipo": "Número", "Texto Exibido": "7.773", "Descrição": "profissionais com situação verificada", "Nº Iniciativa": 18, "OE": "OE.03", "Período": "2º quadrimestre 2026 (mai–ago)"}, {"Ordem": 3, "Valor": 137, "Tipo": "Número", "Texto Exibido": "137", "Descrição": "relatórios de fiscalização emitidos", "Nº Iniciativa": 20, "OE": "OE.04", "Período": "2º quadrimestre 2026 (mai–ago)"}, {"Ordem": 4, "Valor": 1, "Tipo": "Percentual", "Texto Exibido": "100%", "Descrição": "de aderência no Portal da Transparência", "Nº Iniciativa": 64, "OE": "OE.11", "Período": "2º quadrimestre 2026 (mai–ago)"}, {"Ordem": 5, "Valor": 1, "Tipo": "Percentual", "Texto Exibido": "100%", "Descrição": "dos processos administrativos no SEI", "Nº Iniciativa": 46, "OE": "OE.05", "Período": "2º quadrimestre 2026 (mai–ago)"}, {"Ordem": 6, "Valor": 8.59, "Tipo": "Nota", "Texto Exibido": "8,59", "Descrição": "nota da pesquisa de clima (2025)", "Nº Iniciativa": 6, "OE": "OE.01", "Período": "2º quadrimestre 2026 (mai–ago)"}]};
+const INICIO = new Date(2025,0,1), FIM = new Date(2027,11,31);
+const COR = {'Concluído':'#1D9E75','Em andamento':'#4A90E2','Suspenso':'#888780'};
+let D = null, origem = '', fichaAtual = null, telaAnterior = 'tatico';
+const F = {gprog:'', gproj:'', oe:'', st:'', busca:''};
 
-  var STATUS_ORDER = ["FEITO","FAZENDO","A FAZER","CANCEL"];
-  var STATUS_LABEL = {FEITO:"Feito", FAZENDO:"Fazendo", "A FAZER":"A fazer", CANCEL:"Cancelado"};
-  var STATUS_COLOR = {FEITO:"var(--good)", FAZENDO:"var(--warning)", "A FAZER":"var(--todo)", CANCEL:"var(--critical)"};
-  var CAT_COLORS = ["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)","var(--s6)","var(--s7)","var(--s8)"];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = v => Math.round((Number(v)||0)*100) + '%';
+const media = arr => arr.length ? arr.reduce((a,r)=>a+(Number(r['% Execução'])||0),0)/arr.length : 0;
+const stClasse = s => s==='Concluído'?'st-c':(s==='Suspenso'?'st-s':'st-a');
+const fmtData = d => d ? d.toLocaleDateString('pt-BR') : '';
 
-  var state = {
-    data: [],
-    filters: {oe:"", tipo:"", classificacao:"", gerente:"", bsc:"", prioridade:"", status:""},
-    search: "",
-    sort: "id",
-    sortDir: 1,
-    activeTab: "overview",
-    dataSource: "live", // live | cache | imported
-    lastSync: null
-  };
+function normaliza(bruto){
+  const ppa = bruto.ppa.filter(r => r['Nº'] != null).map(r => ({...r, 'Nº': Number(r['Nº']), '% Execução': Number(r['% Execução'])||0}));
+  ppa.sort((a,b)=>a['Nº']-b['Nº']);
+  const oe = bruto.oe.filter(r => r['OE']);
+  const dest = bruto.dest.filter(r => r['Ordem'] != null).sort((a,b)=>a['Ordem']-b['Ordem']);
+  let ref = ppa.map(r => r['Data de Referência']).filter(Boolean).map(v => v instanceof Date ? v : new Date(v)).sort((a,b)=>b-a)[0] || null;
+  const periodo = (ppa.find(r => r['Período']) || {})['Período'] || '';
+  const curto = Object.fromEntries(oe.map(o => [o['OE'], o['OE Curto'] || o['OE Resumido']]));
+  return {ppa, oe, dest, ref, periodo, curto};
+}
+function tempoDecorrido(){
+  if(!D.ref) return 0;
+  const dia = 86400000;
+  return Math.min(1, Math.max(0, (Math.round((D.ref-INICIO)/dia)+1) / (Math.round((FIM-INICIO)/dia)+1)));
+}
+function lePlanilha(buf){
+  const wb = XLSX.read(buf, {type:'array', cellDates:true});
+  const pega = n => wb.Sheets[n] ? XLSX.utils.sheet_to_json(wb.Sheets[n], {defval:null}) : [];
+  return {ppa:pega('Base_PPA'), oe:pega('OE'), dest:pega('Destaques')};
+}
 
-  var $ = function(sel, ctx){ return (ctx||document).querySelector(sel); };
-  var $all = function(sel, ctx){ return Array.prototype.slice.call((ctx||document).querySelectorAll(sel)); };
-  var esc = function(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
-  var prioClass = function(p){ return "prio-" + (p==="MÉDIA" ? "MEDIA" : String(p||"")); };
+function kpisHTML(rows){
+  const n = rows.length, c = rows.filter(r=>r.Status==='Concluído').length, a = rows.filter(r=>r.Status==='Em andamento').length, s = rows.filter(r=>r.Status==='Suspenso').length;
+  const oes = new Set(rows.map(r=>r.OE)).size, p = x => n ? Math.round(x/n*100)+'%' : '0%';
+  const k = (cor, r, v, s2, largo) => `<div class="kpi${largo?' largo':''}" style="border-top-color:${cor}"><div class="r">${r}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`;
+  return k('#4A90E2','Iniciativas',n, oes+' objetivos') + k('#1D9E75','Concluídas',c,p(c)+' do total') + k('#4A90E2','Em andamento',a,p(a)+' do total') + k('#888780','Suspensas',s,p(s)+' do total') + k('#F0B24A','Execução média',pct(media(rows)),'tempo decorrido: '+pct(tempoDecorrido()), true);
+}
 
-  // ---------------- data loading ----------------
-  function cacheKey(){ return "ppa_coren_go_cache_v1"; }
+function telaEstrategico(){
+  const rows = D.ppa, t = tempoDecorrido()*100;
+  $('kpis-e').innerHTML = kpisHTML(rows);
+  $('oes').innerHTML = D.oe.map(o => {
+    const r = rows.filter(x=>x.OE===o.OE); if(!r.length) return '';
+    const m = media(r);
+    return `<div class="oe"><div class="l"><span>${esc(o.OE)} · ${esc(D.curto[o.OE])}</span><b>${pct(m)}</b></div><div class="trilho"><div class="b" style="width:${Math.round(m*100)}%"></div><div class="m" style="left:${t}%"></div></div></div>`;
+  }).join('');
+  const st = ['Concluído','Em andamento','Suspenso'].map(s => ({s, q: rows.filter(r=>r.Status===s).length}));
+  const R = 60, C = 2*Math.PI*R; let off = 0;
+  const arcos = st.map(x => { const len = rows.length ? x.q/rows.length*C : 0; const el = `<circle cx="85" cy="85" r="${R}" fill="none" stroke="${COR[x.s]}" stroke-width="22" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 85 85)"/>`; off += len; return el; }).join('');
+  $('rosca').innerHTML = `<svg viewBox="0 0 170 170" role="img" aria-label="Status das iniciativas">${arcos}<text x="85" y="84" text-anchor="middle" fill="#F4F7FB" font-size="30" font-weight="600">${rows.length}</text><text x="85" y="104" text-anchor="middle" fill="#7F93AD" font-size="12">iniciativas</text></svg>`
+    + `<div class="leg">${st.map(x=>`<div><i style="background:${COR[x.s]}"></i>${x.s==='Suspenso'?'Suspensas':(x.s==='Concluído'?'Concluídas':'Em andamento')} <b style="color:#F4F7FB">${x.q}</b></div>`).join('')}</div>`;
+  $('sub-rosca').textContent = `${rows.length} iniciativas em ${new Set(rows.map(r=>r.OE)).size} objetivos`;
+  $('destaques').innerHTML = D.dest.map(d => `<div><b>${esc(d['Texto Exibido'])}</b><span>${esc(d['Descrição'])}</span><small>${esc(d['OE'])} · item ${esc(d['Nº Iniciativa'])}</small></div>`).join('');
+}
 
-  function saveCache(data){
-    try{
-      localStorage.setItem(cacheKey(), JSON.stringify({data:data, ts:Date.now()}));
-    }catch(e){}
+function filtrados(){
+  const q = F.busca.trim().toLowerCase();
+  return D.ppa.filter(r => (!F.gprog || r['Gerente do Programa']===F.gprog) && (!F.gproj || r['Gerente do Projeto']===F.gproj)
+    && (!F.oe || r.OE===F.oe) && (!F.st || r.Status===F.st)
+    && (!q || String(r['Nº']).padStart(2,'0').includes(q) || String(r['Nome Curto']).toLowerCase().includes(q) || String(r['Iniciativa']).toLowerCase().includes(q)));
+}
+function opcoes(sel, valores, atual, rotulo){
+  sel.innerHTML = `<option value="">Todos</option>` + valores.map(v => `<option value="${esc(v)}"${v===atual?' selected':''}>${esc(rotulo?rotulo(v):v)}</option>`).join('');
+}
+function telaTatico(){
+  const u = c => [...new Set(D.ppa.map(r=>r[c]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  opcoes($('f-gprog'), u('Gerente do Programa'), F.gprog);
+  opcoes($('f-gproj'), u('Gerente do Projeto'), F.gproj);
+  opcoes($('f-oe'), D.oe.map(o=>o.OE), F.oe, v => v+' · '+D.curto[v]);
+  opcoes($('f-st'), ['Concluído','Em andamento','Suspenso'], F.st);
+  const semBusca = D.ppa.filter(r => (!F.gprog || r['Gerente do Programa']===F.gprog) && (!F.gproj || r['Gerente do Projeto']===F.gproj) && (!F.oe || r.OE===F.oe) && (!F.st || r.Status===F.st));
+  const rows = filtrados();
+  const ativos = ['gprog','gproj','oe','st'].filter(k=>F[k]).length;
+  $('f-resumo').textContent = ativos ? `${ativos} filtro(s) ativo(s) · ${semBusca.length} iniciativas` : 'Sem filtro · todas as iniciativas';
+  $('kpis-t').innerHTML = kpisHTML(semBusca);
+  const base = D.ppa.filter(r => (!F.gproj || r['Gerente do Projeto']===F.gproj) && (!F.oe || r.OE===F.oe) && (!F.st || r.Status===F.st));
+  const grupos = Object.entries(base.reduce((acc,r)=>{(acc[r['Gerente do Programa']] ||= []).push(r); return acc;},{})).sort((a,b)=>b[1].length-a[1].length || a[0].localeCompare(b[0],'pt-BR'));
+  const max = Math.max(1, ...grupos.map(g=>g[1].length));
+  $('gerentes').innerHTML = grupos.length ? grupos.map(([g,r]) => {
+    const cls = F.gprog ? (F.gprog===g?'on':'off') : '';
+    return `<button type="button" class="${cls}" data-g="${esc(g)}"><div class="l"><span>${esc(g)}</span><b>${r.length} · ${pct(media(r))}</b></div><div class="trilho"><div class="b" style="width:${Math.round(r.length/max*100)}%"></div></div></button>`;
+  }).join('') : '<div class="vazio">Nenhuma iniciativa com esses filtros.</div>';
+  $('lista').innerHTML = rows.length ? rows.map(r => `<button type="button" class="item" data-n="${r['Nº']}"><div class="n">${String(r['Nº']).padStart(2,'0')}</div><div><div class="t">${esc(r['Nome Curto'])}</div><div class="g">${esc(r['Gerente do Projeto'])}</div></div><div class="p">${pct(r['% Execução'])}<br><span class="pill ${stClasse(r.Status)}">${esc(r.Status)}</span></div><div class="trilho"><div class="b" style="width:${Math.round(r['% Execução']*100)}%"></div></div></button>`).join('') : '<div class="vazio">Nenhuma iniciativa encontrada.</div>';
+}
+
+function telaFicha(n){
+  const lista = D.ppa;
+  if(n == null) n = fichaAtual ?? lista[0]['Nº'];
+  fichaAtual = Number(n);
+  $('fx-sel').innerHTML = lista.map(r => `<option value="${r['Nº']}"${r['Nº']===fichaAtual?' selected':''}>${String(r['Nº']).padStart(2,'0')} · ${esc(r['Nome Curto'])}</option>`).join('');
+  const r = lista.find(x=>x['Nº']===fichaAtual);
+  if(!r){ $('ficha').innerHTML = '<div class="vazio">Escolha uma iniciativa.</div>'; return; }
+  const t = tempoDecorrido();
+  const oeTxt = (D.oe.find(o=>o.OE===r.OE)||{})['OE Resumido'] || r['OE Resumido'] || '';
+  $('ficha').innerHTML = `
+  <div class="ft"><div class="a">Item ${r['Nº']} · ${esc(r.OE)} ${esc(oeTxt)}</div><h2>${esc(r['Nome Curto'])}</h2><p>${esc(r['Iniciativa'])}</p></div>
+  <div class="fgrid">
+    <div class="fcol">
+      <div class="secao"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="pill ${stClasse(r.Status)}" style="margin:0">${esc(r.Status)}</span><span style="font-size:13px;color:#7F93AD">${esc(r['Classificação'])} · prioridade ${esc(String(r['Prioridade']||'').toLowerCase())}</span></div>
+        <div class="pct">${pct(r['% Execução'])}</div>
+        <div class="trilho"><div class="b" style="width:${Math.round(r['% Execução']*100)}%"></div><div class="m" style="left:${t*100}%"></div></div>
+        <div class="legenda-t">execução · tempo decorrido do triênio: ${pct(t)}</div></div>
+      <div class="secao"><h2 style="margin-bottom:10px">Responsáveis</h2>
+        <p class="rot">Gerente do programa</p><p class="val">${esc(r['Gerente do Programa'])}</p>
+        <p class="rot">Gerente do projeto</p><p class="val">${esc(r['Gerente do Projeto'])}</p>
+        <p class="rot">Equipe</p><p class="val" style="margin:0">${esc(r['Equipe Responsável'])}</p></div>
+    </div>
+    <div class="fcol">
+      <div class="secao chave"><h2 style="margin-bottom:8px">Número-chave</h2><p class="val" style="margin:0">${esc(r['Número-chave'] || 'Sem número informado no relatório')}</p></div>
+      <div class="secao"><h2 style="margin-bottom:10px">O que foi feito</h2><p class="val">${esc(r['O que foi feito'])}</p>
+        <p class="rot">Observação</p><p class="val">${esc(r['Observação'] || '—')}</p>
+        <div style="display:flex;gap:28px;flex-wrap:wrap;border-top:1px solid #1E3A5F;padding-top:10px"><div><p class="rot">Programa</p><p class="val" style="margin:0">${esc(r['Tipo de Programa'])}</p></div><div><p class="rot">Perspectiva BSC</p><p class="val" style="margin:0">${esc(r['Perspectiva BSC'])}</p></div></div></div>
+    </div>
+  </div>`;
+}
+
+const TITULOS = {estrategico:'PPA 2025–2027 · Visão estratégica', tatico:'PPA 2025–2027 · Visão tática', ficha:'PPA 2025–2027 · Ficha da iniciativa'};
+function mostra(tela, n){
+  document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('ativa', s.id==='tela-'+tela));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('ativo', b.dataset.tela===tela));
+  $('titulo').textContent = TITULOS[tela];
+  if(tela==='estrategico') telaEstrategico();
+  if(tela==='tatico') telaTatico();
+  if(tela==='ficha') telaFicha(n);
+  const h = tela==='ficha' ? '#ficha/'+fichaAtual : '#'+tela;
+  if(location.hash !== h) history.replaceState(null,'',h);
+  window.scrollTo(0,0);
+}
+function rotaInicial(){
+  const h = location.hash.replace('#','');
+  if(h.startsWith('ficha')) return mostra('ficha', h.split('/')[1] || null);
+  mostra(['tatico','estrategico'].includes(h) ? h : 'estrategico');
+}
+function rodape(){
+  $('posicao').textContent = `Coren-GO · posição em ${fmtData(D.ref)} · ${D.periodo}`;
+  $('rodape').innerHTML = `Fonte: Relatório de Acompanhamento do PPA 2025–2027, ${esc(D.periodo)}.<br>
+    <b>Painel desenvolvido pelo Departamento Administrativo (DADM) · Coren-GO</b><br>
+    <details><summary>Atualizar dados</summary>Dados lidos de: ${esc(origem)}.<br>
+    Para atualizar, substitua o arquivo <b>${ARQUIVO}</b> no mesmo local desta página, ou abra uma planilha agora:
+    <input type="file" id="arquivo" accept=".xlsx" style="display:block;margin-top:6px"></details>`;
+  $('arquivo').addEventListener('change', async e => {
+    const f = e.target.files[0]; if(!f) return;
+    try { D = normaliza(lePlanilha(await f.arrayBuffer())); origem = 'planilha aberta agora ('+f.name+')'; rodape(); rotaInicial(); }
+    catch(err){ alert('Não consegui ler essa planilha. Confira se é a base do PPA com as abas Base_PPA, OE e Destaques.'); }
+  });
+}
+
+document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => { if(b.dataset.tela==='ficha') telaAnterior = document.querySelector('.tela.ativa').id.replace('tela-',''); mostra(b.dataset.tela); }));
+['gprog','gproj','oe','st'].forEach(k => $('f-'+k).addEventListener('change', e => { F[k] = e.target.value; telaTatico(); }));
+$('f-limpar').addEventListener('click', () => { Object.assign(F,{gprog:'',gproj:'',oe:'',st:'',busca:''}); $('busca').value=''; telaTatico(); });
+$('busca').addEventListener('input', e => { F.busca = e.target.value; telaTatico(); });
+$('gerentes').addEventListener('click', e => { const b = e.target.closest('button[data-g]'); if(!b) return; F.gprog = F.gprog===b.dataset.g ? '' : b.dataset.g; telaTatico(); });
+$('lista').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if(!b) return; telaAnterior='tatico'; mostra('ficha', b.dataset.n); });
+$('fx-sel').addEventListener('change', e => mostra('ficha', e.target.value));
+$('fx-ant').addEventListener('click', () => { const i = D.ppa.findIndex(r=>r['Nº']===fichaAtual); mostra('ficha', D.ppa[(i-1+D.ppa.length)%D.ppa.length]['Nº']); });
+$('fx-prox').addEventListener('click', () => { const i = D.ppa.findIndex(r=>r['Nº']===fichaAtual); mostra('ficha', D.ppa[(i+1)%D.ppa.length]['Nº']); });
+$('fx-voltar').addEventListener('click', () => mostra(telaAnterior==='ficha'?'tatico':telaAnterior));
+
+(async function inicia(){
+  try {
+    if(typeof XLSX === 'undefined') throw new Error('sem leitor');
+    const resp = await fetch(ARQUIVO + '?v=' + Date.now(), {cache:'no-store'});
+    if(!resp.ok) throw new Error('sem planilha');
+    D = normaliza(lePlanilha(await resp.arrayBuffer()));
+    origem = 'planilha ' + ARQUIVO;
+  } catch(e) {
+    if(!DADOS_EMBUTIDOS){ $('carregando').textContent = 'Não foi possível carregar os dados.'; return; }
+    D = normaliza(DADOS_EMBUTIDOS);
+    origem = 'cópia embutida na página (planilha não encontrada)';
   }
-  function readCache(){
-    try{
-      var raw = localStorage.getItem(cacheKey());
-      if(!raw) return null;
-      return JSON.parse(raw);
-    }catch(e){ return null; }
-  }
-
-  function validateDataset(data){
-    var errors = [];
-    if(!Array.isArray(data)) return {valid:false, errors:["O arquivo não contém uma lista de iniciativas."]};
-    var ids = {};
-    data.forEach(function(d, i){
-      if(d.id==null || ids[d.id]) errors.push("Linha "+(i+1)+": identificador ausente ou duplicado.");
-      ids[d.id]=true;
-      if(!d.titulo) errors.push("Linha "+(i+1)+": título obrigatório ausente.");
-      if(!d.oe) errors.push("Linha "+(i+1)+": objetivo estratégico (OE) ausente.");
-      if(!d.status) errors.push("Linha "+(i+1)+": status ausente.");
-    });
-    return {valid: errors.length===0, errors: errors};
-  }
-
-  function setSyncPill(mode, text){
-    var dot = $("#syncDot");
-    dot.className = "sync-dot" + (mode==="offline" ? " offline" : mode==="error" ? " error" : "");
-    $("#syncText").textContent = text;
-  }
-
-  function loadData(){
-    setSyncPill("live", "sincronizando…");
-    fetch("data.json", {cache:"no-store"})
-      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
-      .then(function(json){
-        var v = validateDataset(json);
-        if(!v.valid){
-          console.warn("Base com pendências:", v.errors);
-        }
-        state.data = json;
-        state.dataSource = "live";
-        state.lastSync = Date.now();
-        saveCache(json);
-        setSyncPill("live", "sincronizado agora");
-        boot();
-      })
-      .catch(function(err){
-        var cached = readCache();
-        if(cached && cached.data){
-          state.data = cached.data;
-          state.dataSource = "cache";
-          state.lastSync = cached.ts;
-          setSyncPill("offline", "offline · dados de " + formatDate(cached.ts));
-          boot();
-        } else {
-          setSyncPill("error", "falha ao carregar dados");
-          $("main.app, main").innerHTML = ""; // no-op fallback
-          var el = document.getElementById("panel-overview");
-          if(el){ el.innerHTML = '<div class="empty-state"><div class="big">⚠️</div><div><strong>Não foi possível carregar a base</strong></div><div class="note">Verifique a conexão e recarregue a página.</div></div>'; }
-        }
-      });
-  }
-
-  function formatDate(ts){
-    if(!ts) return "—";
-    var d = new Date(ts);
-    return d.toLocaleDateString("pt-BR") + " " + d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
-  }
-
-  // ---------------- derived helpers ----------------
-  function cleanLabel(s){ return String(s||"").replace(/:\s*$/, "").trim(); }
-
-  function uniqueSorted(arr){
-    var seen = {}, out = [];
-    arr.forEach(function(v){ if(v && !seen[v]){ seen[v]=1; out.push(v); } });
-    out.sort(function(a,b){ return a.localeCompare(b, "pt-BR"); });
-    return out;
-  }
-
-  function activeOnly(data){ return data.filter(function(d){ return d.status !== "CANCEL"; }); }
-
-  function computeKpis(data){
-    var total = data.length;
-    var ativos = activeOnly(data);
-    var byStatus = {FEITO:0, FAZENDO:0, "A FAZER":0, CANCEL:0};
-    data.forEach(function(d){ byStatus[d.status] = (byStatus[d.status]||0) + 1; });
-    var denom = ativos.length || 1;
-    return {
-      total: total,
-      byStatus: byStatus,
-      pctFeito: Math.round((byStatus.FEITO/denom)*100),
-      pctFazendo: Math.round((byStatus.FAZENDO/denom)*100),
-      pctAFazer: Math.round((byStatus["A FAZER"]/denom)*100),
-      ativos: ativos.length
-    };
-  }
-
-  // ---------------- filtering / sorting ----------------
-  function getFiltered(){
-    var f = state.filters, s = state.search.trim().toLowerCase();
-    var out = state.data.filter(function(d){
-      if(f.oe && d.oe !== f.oe) return false;
-      if(f.tipo && d.tipo_programa !== f.tipo) return false;
-      if(f.classificacao && d.classificacao !== f.classificacao) return false;
-      if(f.gerente && d.gerente_programa !== f.gerente) return false;
-      if(f.bsc && d.sigla_bsc !== f.bsc) return false;
-      if(f.prioridade && d.prioridade !== f.prioridade) return false;
-      if(f.status && d.status !== f.status) return false;
-      if(s){
-        var hay = (d.id + " " + d.titulo).toLowerCase();
-        if(hay.indexOf(s) === -1) return false;
-      }
-      return true;
-    });
-    out.sort(function(a,b){
-      var k = state.sort;
-      var va = a[k], vb = b[k];
-      if(k==="id"){ return (va-vb)*state.sortDir; }
-      if(k==="prioridade"){
-        var order = {ALTA:0, "MÉDIA":1, BAIXA:2};
-        return ((order[va]??9)-(order[vb]??9))*state.sortDir;
-      }
-      if(k==="status"){
-        var so = {FEITO:0, FAZENDO:1, "A FAZER":2, CANCEL:3};
-        return ((so[va]??9)-(so[vb]??9))*state.sortDir;
-      }
-      return String(va).localeCompare(String(vb), "pt-BR")*state.sortDir;
-    });
-    return out;
-  }
-
-  function activeFilterCount(){
-    var f = state.filters;
-    return Object.keys(f).filter(function(k){ return f[k]; }).length;
-  }
-
-  // ---------------- rendering: tabs ----------------
-  function switchTab(tab){
-    state.activeTab = tab;
-    ["overview","iniciativas","indicadores"].forEach(function(t){
-      var panel = $("#panel-"+t);
-      panel.hidden = t !== tab;
-      var btn = $('nav.tabs button[data-tab="'+t+'"]');
-      btn.classList.toggle("active", t===tab);
-      btn.setAttribute("aria-selected", t===tab ? "true":"false");
-    });
-    if(tab==="overview") renderOverview();
-    if(tab==="iniciativas") renderIniciativas();
-    if(tab==="indicadores") renderIndicadores();
-  }
-
-  // ---------------- tooltip ----------------
-  var tooltipEl;
-  function ensureTooltip(){
-    if(!tooltipEl){
-      tooltipEl = document.createElement("div");
-      tooltipEl.className = "tooltip";
-      tooltipEl.hidden = true;
-      document.body.appendChild(tooltipEl);
-    }
-    return tooltipEl;
-  }
-  function showTip(evt, title, value){
-    var t = ensureTooltip();
-    t.innerHTML = '<div class="tt-title">'+esc(title)+'</div><strong>'+esc(value)+'</strong>';
-    t.hidden = false;
-    var x = evt.clientX, y = evt.clientY;
-    t.style.left = Math.min(x+12, window.innerWidth-160)+"px";
-    t.style.top = Math.max(y-38, 8)+"px";
-  }
-  function hideTip(){ if(tooltipEl) tooltipEl.hidden = true; }
-
-  function wireSegTips(container){
-    $all(".seg[data-tip]", container).forEach(function(seg){
-      seg.addEventListener("mousemove", function(e){ showTip(e, seg.dataset.tip, seg.dataset.val); });
-      seg.addEventListener("mouseleave", hideTip);
-      seg.addEventListener("focus", function(e){
-        var r = seg.getBoundingClientRect();
-        showTip({clientX:r.left, clientY:r.top}, seg.dataset.tip, seg.dataset.val);
-      });
-      seg.addEventListener("blur", hideTip);
-    });
-  }
-
-  // ---------------- charts ----------------
-  function buildStatusStack(data, mountId, legendId){
-    var byStatus = {FEITO:0, FAZENDO:0, "A FAZER":0, CANCEL:0};
-    data.forEach(function(d){ byStatus[d.status] = (byStatus[d.status]||0)+1; });
-    var total = data.length || 1;
-    var mount = $("#"+mountId);
-    var html = '<div class="stackbar-single">';
-    STATUS_ORDER.forEach(function(key){
-      var n = byStatus[key];
-      if(!n) return;
-      var pct = (n/total*100);
-      html += '<div class="seg" tabindex="0" data-tip="'+STATUS_LABEL[key]+'" data-val="'+n+' de '+total+' ('+Math.round(pct)+'%)" style="width:'+pct+'%;background:'+STATUS_COLOR[key]+';"></div>';
-    });
-    html += '</div>';
-    mount.innerHTML = html;
-    wireSegTips(mount);
-
-    var legend = $("#"+legendId);
-    legend.innerHTML = STATUS_ORDER.map(function(key){
-      var n = byStatus[key];
-      return '<span class="legend-item"><span class="legend-swatch" style="background:'+STATUS_COLOR[key]+'"></span>'+STATUS_LABEL[key]+' · '+n+'</span>';
-    }).join("");
-  }
-
-  function buildStackedBarList(data, groupKeyFn, groupLabelFn, order, mountId, legendId){
-    var groups = {};
-    data.forEach(function(d){
-      var k = groupKeyFn(d);
-      if(!groups[k]) groups[k] = {FEITO:0, FAZENDO:0, "A FAZER":0, CANCEL:0, total:0, label:groupLabelFn(d)};
-      groups[k][d.status] = (groups[k][d.status]||0)+1;
-      groups[k].total++;
-    });
-    var keys = order || Object.keys(groups).sort(function(a,b){ return groups[b].total - groups[a].total; });
-    var maxTotal = Math.max.apply(null, keys.map(function(k){ return groups[k] ? groups[k].total : 0; }).concat([1]));
-
-    var mount = $("#"+mountId);
-    var html = "";
-    keys.forEach(function(k){
-      var g = groups[k];
-      if(!g) return;
-      var widthPct = (g.total/maxTotal*100);
-      html += '<div class="barlist-row"><div class="rlabel" title="'+esc(g.label)+'">'+esc(g.label)+'</div><div class="rtrack"><div style="width:'+widthPct+'%;display:flex;height:100%;">';
-      STATUS_ORDER.forEach(function(sk){
-        var n = g[sk];
-        if(!n) return;
-        var segPct = (n/g.total*100);
-        html += '<div class="seg" tabindex="0" data-tip="'+esc(g.label)+' · '+STATUS_LABEL[sk]+'" data-val="'+n+'" style="width:'+segPct+'%;background:'+STATUS_COLOR[sk]+';"></div>';
-      });
-      html += '</div></div><div class="rtotal tabular">'+g.total+'</div></div>';
-    });
-    mount.innerHTML = html;
-    wireSegTips(mount);
-
-    if(legendId){
-      var legend = $("#"+legendId);
-      legend.innerHTML = STATUS_ORDER.filter(function(k){ return data.some(function(d){return d.status===k;}); }).map(function(key){
-        return '<span class="legend-item"><span class="legend-swatch" style="background:'+STATUS_COLOR[key]+'"></span>'+STATUS_LABEL[key]+'</span>';
-      }).join("");
-    }
-  }
-
-  function buildSimpleBarList(data, groupKeyFn, mountId, colorFn){
-    var counts = {};
-    data.forEach(function(d){
-      var k = groupKeyFn(d);
-      counts[k] = (counts[k]||0)+1;
-    });
-    var keys = Object.keys(counts).sort(function(a,b){ return counts[b]-counts[a]; });
-    var max = Math.max.apply(null, keys.map(function(k){return counts[k];}).concat([1]));
-    var mount = $("#"+mountId);
-    mount.innerHTML = keys.map(function(k, i){
-      var w = counts[k]/max*100;
-      var color = colorFn ? colorFn(k, i) : CAT_COLORS[i % CAT_COLORS.length];
-      return '<div class="barlist-row"><div class="rlabel" title="'+esc(k)+'">'+esc(cleanLabel(k))+'</div><div class="rtrack"><div class="seg" tabindex="0" data-tip="'+esc(cleanLabel(k))+'" data-val="'+counts[k]+'" style="width:'+w+'%;background:'+color+';"></div></div><div class="rtotal tabular">'+counts[k]+'</div></div>';
-    }).join("");
-    wireSegTips(mount);
-  }
-
-  // ---------------- Overview ----------------
-  function buildProgressRing(k){
-    var r = 54, c = 2*Math.PI*r;
-    var pct = k.pctFeito; // % concluído sobre as iniciativas ativas
-    var offset = c * (1 - pct/100);
-    var restantes = k.ativos - k.byStatus.FEITO; // ainda em Fazendo ou A fazer
-    $("#progressCard").innerHTML =
-      '<div class="progress-ring">' +
-        '<svg viewBox="0 0 132 132" role="img" aria-label="'+pct+'% das iniciativas ativas concluídas">' +
-          '<circle class="track" cx="66" cy="66" r="'+r+'"></circle>' +
-          '<circle class="fill" cx="66" cy="66" r="'+r+'" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+offset.toFixed(1)+'"></circle>' +
-        '</svg>' +
-        '<div class="ring-label"><span class="ring-pct tabular">'+pct+'%</span><span class="ring-sub">concluído</span></div>' +
-      '</div>' +
-      '<div class="progress-stats">' +
-        '<div class="p-headline">'+k.byStatus.FEITO+' de '+k.ativos+' iniciativas ativas concluídas</div>' +
-        '<div class="p-row"><span>Faltam concluir</span><b>'+restantes+' iniciativas</b></div>' +
-        '<div class="p-row"><span>Em execução (Fazendo)</span><b>'+k.byStatus.FAZENDO+'</b></div>' +
-        '<div class="p-row"><span>Ainda não iniciadas (A fazer)</span><b>'+k.byStatus["A FAZER"]+'</b></div>' +
-        '<div class="p-row"><span>Fora do cálculo (Canceladas)</span><b>'+k.byStatus.CANCEL+'</b></div>' +
-      '</div>';
-  }
-
-  function renderOverview(){
-    var data = state.data;
-    var k = computeKpis(data);
-
-    buildProgressRing(k);
-
-    $("#kpiGrid").innerHTML =
-      '<div class="kpi accentline"><span class="k-label">TOTAL DE INICIATIVAS</span><span class="k-value tabular">'+k.total+'</span><span class="k-sub">11 objetivos estratégicos</span></div>' +
-      '<div class="kpi goodline"><span class="k-label">FEITO</span><span class="k-value tabular">'+k.byStatus.FEITO+'</span><span class="k-sub">'+k.pctFeito+'% das ativas</span></div>' +
-      '<div class="kpi warnline"><span class="k-label">FAZENDO</span><span class="k-value tabular">'+k.byStatus.FAZENDO+'</span><span class="k-sub">'+k.pctFazendo+'% das ativas</span></div>' +
-      '<div class="kpi toline"><span class="k-label">A FAZER</span><span class="k-value tabular">'+k.byStatus["A FAZER"]+'</span><span class="k-sub">'+k.pctAFazer+'% das ativas</span></div>' +
-      '<div class="kpi critline"><span class="k-label">CANCELADO</span><span class="k-value tabular">'+k.byStatus.CANCEL+'</span><span class="k-sub">fora do cálculo acima</span></div>';
-
-    $("#calcNote").innerHTML = '<strong>Como o percentual é calculado:</strong> Feito, Fazendo e A fazer somam sobre as <strong>'+k.ativos+' iniciativas ativas</strong> (total menos as '+k.byStatus.CANCEL+' canceladas). '+
-      (k.byStatus["A FAZER"]===0 ? 'Nenhuma iniciativa está classificada como "A fazer" na base atual — as 68 já têm execução iniciada (Fazendo/Feito) ou foram canceladas; a categoria fica pronta para novas iniciativas que entrarem sem execução iniciada.' : '');
-
-    buildStatusStack(data, "statusStackChart", "statusLegend");
-
-    var oeOrder = uniqueSorted(data.map(function(d){return d.oe;})).sort();
-    buildStackedBarList(data, function(d){return d.oe;}, function(d){return d.oe;}, oeOrder, "oeChart", "oeLegend");
-
-    var oeCounts = {};
-    data.forEach(function(d){ oeCounts[d.oe]=(oeCounts[d.oe]||0)+1; });
-    var topOe = Object.keys(oeCounts).sort(function(a,b){return oeCounts[b]-oeCounts[a];})[0];
-    var topPct = Math.round(oeCounts[topOe]/data.length*100);
-    var topLabel = (data.find(function(d){return d.oe===topOe;})||{}).oe_resumido || "";
-    $("#oeCallout").innerHTML = '<strong>'+topOe+'</strong> concentra <strong>'+oeCounts[topOe]+' das '+data.length+' iniciativas ('+topPct+'%)</strong> — "'+esc(topLabel)+'". Os demais objetivos variam de 1 a '+Math.max.apply(null, Object.keys(oeCounts).filter(function(o){return o!==topOe;}).map(function(o){return oeCounts[o];}))+' iniciativas cada.';
-  }
-
-  // ---------------- Indicadores ----------------
-  function renderIndicadores(){
-    var data = state.data;
-    var bscOrder = uniqueSorted(data.map(function(d){return d.sigla_bsc;})).sort();
-    buildStackedBarList(data, function(d){return d.sigla_bsc;}, function(d){return d.sigla_bsc;}, bscOrder, "bscChart", "bscLegend");
-
-    var gerenteKeys = uniqueSorted(data.map(function(d){return d.gerente_programa;}));
-    gerenteKeys.sort(function(a,b){
-      var ca = data.filter(function(d){return d.gerente_programa===a;}).length;
-      var cb = data.filter(function(d){return d.gerente_programa===b;}).length;
-      return cb-ca;
-    });
-    buildStackedBarList(data, function(d){return d.gerente_programa;}, function(d){return d.gerente_programa;}, gerenteKeys, "gerenteChart", "gerenteLegend");
-
-    buildSimpleBarList(data, function(d){return d.tipo_programa;}, "tipoChart");
-
-    var prioOrder = ["ALTA","MÉDIA","BAIXA"];
-    var prioColor = {ALTA:"var(--critical)", "MÉDIA":"var(--warning)", BAIXA:"var(--text-muted)"};
-    buildStackedBarList(data, function(d){return d.prioridade;}, function(d){return d.prioridade;}, prioOrder, "prioChart", "prioLegend");
-  }
-
-  // ---------------- Iniciativas ----------------
-  function populateFilterOptions(){
-    var data = state.data;
-    var map = [
-      ["fOe", "oe"],
-      ["fTipo", "tipo_programa"],
-      ["fClass", "classificacao"],
-      ["fGerente", "gerente_programa"],
-      ["fBsc", "sigla_bsc"],
-      ["fPrio", "prioridade"],
-      ["fStatus", "status"]
-    ];
-    map.forEach(function(pair){
-      var sel = $("#"+pair[0]);
-      if(sel.dataset.filled) return;
-      var vals = uniqueSorted(data.map(function(d){return d[pair[1]];}));
-      vals.forEach(function(v){
-        var opt = document.createElement("option");
-        opt.value = v;
-        opt.textContent = pair[1]==="tipo_programa" ? cleanLabel(v) : v;
-        sel.appendChild(opt);
-      });
-      sel.dataset.filled = "1";
-    });
-  }
-
-  function renderIniciativas(){
-    populateFilterOptions();
-    var list = getFiltered();
-    $("#resultsCount").textContent = "Mostrando " + list.length + " de " + state.data.length + " iniciativas";
-
-    var cnt = activeFilterCount();
-    var badge = $("#filterCount");
-    badge.hidden = cnt===0;
-    badge.textContent = cnt;
-
-    $("#emptyState").hidden = list.length !== 0;
-    $(".table-wrap").style.display = list.length===0 ? "none" : "";
-    $("#cardList").style.display = list.length===0 ? "none" : "";
-
-    // table
-    $("#tableBody").innerHTML = list.map(function(d){
-      return '<tr tabindex="0" data-id="'+d.id+'">' +
-        '<td class="tabular">'+d.id+'</td>' +
-        '<td class="tcell-title">'+esc(d.titulo)+'</td>' +
-        '<td>'+d.oe+'</td>' +
-        '<td>'+esc(d.gerente_programa)+'</td>' +
-        '<td class="'+prioClass(d.prioridade)+'">'+d.prioridade+'</td>' +
-        '<td><span class="status-pill status-'+d.status+'"><span class="dot"></span>'+STATUS_LABEL[d.status]+'</span></td>' +
-        '</tr>';
-    }).join("");
-
-    // cards
-    $("#cardList").innerHTML = list.map(function(d){
-      return '<button class="init-card" data-id="'+d.id+'">' +
-        '<div class="init-top"><span class="init-id">Nº '+d.id+' · '+d.oe+'</span><span class="status-pill status-'+d.status+'"><span class="dot"></span>'+STATUS_LABEL[d.status]+'</span></div>' +
-        '<div class="init-title">'+esc(d.titulo)+'</div>' +
-        '<div class="init-meta">' +
-          '<span class="chip">'+esc(cleanLabel(d.tipo_programa))+'</span>' +
-          '<span class="chip">'+esc(d.gerente_programa)+'</span>' +
-          '<span class="chip '+prioClass(d.prioridade)+'">Prioridade '+d.prioridade+'</span>' +
-        '</div>' +
-        '</button>';
-    }).join("");
-
-    $all("#cardList .init-card").forEach(function(btn){
-      btn.addEventListener("click", function(){ openDetail(Number(btn.dataset.id)); });
-    });
-    $all("#tableBody tr").forEach(function(row){
-      row.addEventListener("click", function(){ openDetail(Number(row.dataset.id)); });
-      row.addEventListener("keydown", function(e){ if(e.key==="Enter") openDetail(Number(row.dataset.id)); });
-    });
-  }
-
-  function openDetail(id){
-    var d = state.data.find(function(x){return x.id===id;});
-    if(!d) return;
-    var panel = $("#detailPanel");
-    panel.innerHTML =
-      '<div class="detail-head"><div><p class="eyebrow">Iniciativa nº '+d.id+'</p><h2 id="detailTitle" style="font-size:17px;margin:2px 0 0;line-height:1.35;">'+esc(d.titulo)+'</h2></div>' +
-      '<button class="detail-close" id="detailCloseBtn" aria-label="Fechar detalhes">✕</button></div>' +
-      '<span class="status-pill status-'+d.status+'" style="align-self:flex-start;"><span class="dot"></span>'+STATUS_LABEL[d.status]+'</span>' +
-      '<hr class="divider">' +
-      field("Objetivo estratégico", d.oe + " — " + d.oe_resumido) +
-      field("Tipo de programa", cleanLabel(d.tipo_programa)) +
-      field("Classificação", d.classificacao==="PROJETO" ? "Projeto" : "Processo") +
-      field("Gerente do programa", d.gerente_programa) +
-      field("Gerente do projeto", d.gerente_projeto) +
-      field("Perspectiva BSC", d.perspectiva_bsc) +
-      field("Prioridade", d.prioridade) +
-      '<hr class="divider">' +
-      '<p class="note">Metas, indicadores, prazos e evidências desta iniciativa ainda não constam na base do PPA. Assim que forem incluídos na planilha oficial, passam a aparecer aqui.</p>';
-    $("#detailOverlay").hidden = false;
-    $("#detailCloseBtn").addEventListener("click", closeDetail);
-    $("#detailCloseBtn").focus();
-  }
-  function field(label, value){
-    return '<div class="dfield"><span class="dlabel">'+esc(label)+'</span><span class="dvalue">'+esc(value||"—")+'</span></div>';
-  }
-  function closeDetail(){ $("#detailOverlay").hidden = true; }
-
-  // ---------------- CSV / print ----------------
-  function toCSV(list){
-    var headers = ["Numero","Titulo","OE","OE_Resumido","Tipo_Programa","Classificacao","Gerente_Programa","Gerente_Projeto","Perspectiva_BSC","Prioridade","Status"];
-    var rows = list.map(function(d){
-      return [d.id, d.titulo, d.oe, d.oe_resumido, cleanLabel(d.tipo_programa), d.classificacao, d.gerente_programa, d.gerente_projeto, d.perspectiva_bsc, d.prioridade, STATUS_LABEL[d.status]]
-        .map(function(v){ var s = String(v==null?"":v).replace(/"/g,'""'); return /[",;\n]/.test(s) ? '"'+s+'"' : s; }).join(";");
-    });
-    return headers.join(";") + "\n" + rows.join("\n");
-  }
-
-  function showToast(msg){
-    var t = $("#toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(showToast._tm);
-    showToast._tm = setTimeout(function(){ t.classList.remove("show"); }, 2600);
-  }
-
-  function copyCsv(){
-    var csv = toCSV(getFiltered());
-    var done = function(){ showToast("CSV copiado — cole no Excel ou Planilhas Google"); };
-    var fail = function(){
-      var ta = document.createElement("textarea");
-      ta.value = csv; ta.style.position="fixed"; ta.style.opacity="0";
-      document.body.appendChild(ta); ta.focus(); ta.select();
-      try{ document.execCommand("copy"); done(); }catch(e){ showToast("Não foi possível copiar automaticamente. Selecione o texto manualmente."); }
-      document.body.removeChild(ta);
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(csv).then(done).catch(fail);
-    } else { fail(); }
-  }
-
-  function preparePrint(){
-    $("#printDate").textContent = new Date().toLocaleDateString("pt-BR");
-    var f = state.filters;
-    var parts = [];
-    if(f.oe) parts.push("OE "+f.oe);
-    if(f.tipo) parts.push(cleanLabel(f.tipo));
-    if(f.classificacao) parts.push(f.classificacao);
-    if(f.gerente) parts.push(f.gerente);
-    if(f.bsc) parts.push(f.bsc);
-    if(f.prioridade) parts.push("Prioridade "+f.prioridade);
-    if(f.status) parts.push(f.status);
-    if(state.search) parts.push('busca "'+state.search+'"');
-    $("#printFilters").textContent = parts.length ? parts.join(", ") : "nenhum (todas as iniciativas)";
-  }
-
-  // ---------------- import ----------------
-  function handleImportFile(file){
-    var reader = new FileReader();
-    reader.onload = function(){
-      var parsed;
-      try{ parsed = JSON.parse(reader.result); }
-      catch(e){ showToast("Arquivo inválido: não é um JSON legível."); return; }
-      var v = validateDataset(parsed);
-      if(!v.valid){
-        showToast("Arquivo com pendências: " + v.errors[0] + (v.errors.length>1 ? " (+"+(v.errors.length-1)+")" : ""));
-        return;
-      }
-      state.data = parsed;
-      state.dataSource = "imported";
-      $("#importBanner").hidden = false;
-      $("#importBannerText").textContent = "Exibindo dados importados localmente (" + parsed.length + " iniciativas) — carregados neste dispositivo, não sincronizados com a base oficial.";
-      setSyncPill("offline", "dados locais importados");
-      refreshFilterOptions();
-      renderAll();
-      showToast("Dados locais carregados.");
-    };
-    reader.readAsText(file, "utf-8");
-  }
-
-  function refreshFilterOptions(){
-    ["fOe","fTipo","fClass","fGerente","fBsc","fPrio","fStatus"].forEach(function(id){
-      var sel = $("#"+id);
-      sel.innerHTML = '<option value="">'+sel.options[0].textContent+'</option>';
-      delete sel.dataset.filled;
-    });
-    populateFilterOptions();
-  }
-
-  function restoreOfficial(){
-    var cached = readCache();
-    fetch("data.json", {cache:"no-store"}).then(function(r){return r.json();}).then(function(json){
-      state.data = json; state.dataSource = "live";
-      $("#importBanner").hidden = true;
-      setSyncPill("live", "sincronizado agora");
-      refreshFilterOptions();
-      renderAll();
-      showToast("Base oficial restaurada.");
-    }).catch(function(){
-      if(cached && cached.data){
-        state.data = cached.data; state.dataSource = "cache";
-        $("#importBanner").hidden = true;
-        refreshFilterOptions();
-        renderAll();
-      }
-    });
-  }
-
-  // ---------------- wiring ----------------
-  function renderAll(){
-    if(state.activeTab==="overview") renderOverview();
-    if(state.activeTab==="iniciativas") renderIniciativas();
-    if(state.activeTab==="indicadores") renderIndicadores();
-  }
-
-  function wireEvents(){
-    $all('nav.tabs button').forEach(function(btn){
-      btn.addEventListener("click", function(){ switchTab(btn.dataset.tab); });
-    });
-
-    $("#searchInput").addEventListener("input", function(e){ state.search = e.target.value; renderIniciativas(); });
-
-    $("#filterToggleBtn").addEventListener("click", function(){
-      var panel = $("#filterPanel");
-      var open = panel.classList.toggle("open");
-      $("#filterToggleBtn").setAttribute("aria-expanded", open?"true":"false");
-    });
-
-    [["fOe","oe"],["fTipo","tipo"],["fClass","classificacao"],["fGerente","gerente"],["fBsc","bsc"],["fPrio","prioridade"],["fStatus","status"]].forEach(function(pair){
-      $("#"+pair[0]).addEventListener("change", function(e){
-        state.filters[pair[1]] = e.target.value;
-        renderIniciativas();
-      });
-    });
-
-    $("#clearFiltersBtn").addEventListener("click", clearFilters);
-    $("#emptyClearBtn").addEventListener("click", clearFilters);
-    function clearFilters(){
-      state.filters = {oe:"", tipo:"", classificacao:"", gerente:"", bsc:"", prioridade:"", status:""};
-      state.search = "";
-      $("#searchInput").value = "";
-      ["fOe","fTipo","fClass","fGerente","fBsc","fPrio","fStatus"].forEach(function(id){ $("#"+id).value=""; });
-      renderIniciativas();
-    }
-
-    $("#sortSelect").addEventListener("change", function(e){ state.sort = e.target.value; renderIniciativas(); });
-
-    $all(".init-table thead th[data-sort]").forEach(function(th){
-      th.addEventListener("click", function(){
-        var key = th.dataset.sort;
-        if(state.sort === key){ state.sortDir *= -1; } else { state.sort = key; state.sortDir = 1; }
-        $all(".init-table thead th .arrow").forEach(function(a){a.textContent="";});
-        th.querySelector(".arrow").textContent = state.sortDir===1 ? "▲" : "▼";
-        renderIniciativas();
-      });
-      th.addEventListener("keydown", function(e){ if(e.key==="Enter") th.click(); });
-    });
-
-    $("#detailOverlay").addEventListener("click", function(e){ if(e.target.id==="detailOverlay") closeDetail(); });
-    document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDetail(); });
-
-    $("#copyCsvBtn").addEventListener("click", copyCsv);
-    $("#printBtn").addEventListener("click", function(){ preparePrint(); showToast("Use Ctrl+P (⌘+P no Mac) para imprimir ou salvar em PDF"); });
-
-    $("#importFile").addEventListener("change", function(e){
-      if(e.target.files && e.target.files[0]) handleImportFile(e.target.files[0]);
-      e.target.value = "";
-    });
-    $("#restoreOfficialBtn").addEventListener("click", restoreOfficial);
-  }
-
-  function boot(){
-    renderOverview();
-    wireEvents.__wired || (wireEvents(), (wireEvents.__wired = true));
-  }
-
-  loadData();
-
-  // Registra o service worker só quando o app roda num host HTTPS "de verdade"
-  // (GitHub Pages, Netlify...). Dentro do preview do artifact isso é ignorado
-  // silenciosamente (sem HTTPS próprio / sem suporte a service worker).
-  if("serviceWorker" in navigator){
-    window.addEventListener("load", function(){
-      navigator.serviceWorker.register("sw.js").catch(function(){ /* sem suporte aqui — ok, app continua funcionando */ });
-    });
-  }
+  rodape(); rotaInicial();
+  $('carregando').remove();
 })();
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
+</body>
+</html>
