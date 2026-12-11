@@ -1,39 +1,30 @@
-# PPA Coren Goiás | Gestão Estratégica
+# PPA 2025–2027 · Coren-GO
 
 Painel de acompanhamento do PPA 2025–2027 do Coren-GO (68 iniciativas, 11 objetivos
-estratégicos). App estático — HTML, CSS e JavaScript puro, sem build, sem backend.
+estratégicos), feito para celular e computador. Página estática, sem build e sem backend.
+
+Desenvolvido pelo Departamento Administrativo (DADM) do Coren-GO.
+
+## Telas
+
+- **Estratégico**: cartões de resumo, execução por objetivo (com a linha do tempo decorrido do triênio), status e números de destaque.
+- **Tático**: filtros por gerente do programa, gerente do projeto, objetivo e status; busca; gráfico por gerente e lista das iniciativas.
+- **Ficha**: tudo de uma iniciativa. Link direto: `#ficha/30` abre o item 30.
 
 ## Arquivos
 
-- `index.html` — a aplicação inteira (interface + lógica)
-- `data.json` — os dados das 68 iniciativas, separados da interface
-- `manifest.json` — metadados de instalação como PWA
-- `sw.js` — service worker (cache offline)
-- `icons/` — ícones de instalação (placeholder com "PPA" — troque pela logomarca oficial do Coren-GO quando quiser)
+- `index.html` — o painel inteiro. Lê a planilha `BASE_PPA.xlsx` e traz uma cópia de reserva dos dados embutida.
+- `BASE_PPA.xlsx` — a base de dados (abas `Base_PPA`, `OE` e `Destaques`).
+- `manifest.json`, `icons/` — instalação como app ("Adicionar à tela inicial").
+- `sw.js` — guarda a última versão no aparelho para abrir sem internet.
 
-## Publicar no GitHub Pages
+## Como atualizar os dados
 
-1. Crie um repositório novo no GitHub (pode ser privado ou público).
-2. Suba estes arquivos mantendo a mesma estrutura de pastas (não precisa de `npm install` nem build — é só HTML/CSS/JS puro):
-   ```
-   git init
-   git add .
-   git commit -m "Painel PPA Coren Goiás"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-   git push -u origin main
-   ```
-3. No GitHub, vá em **Settings → Pages**, em "Source" escolha a branch `main` e a pasta `/ (root)`, salve.
-4. Em alguns minutos o painel fica disponível em `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/`.
-5. Abra esse link pelo celular e use "Adicionar à tela inicial" (Android/Chrome) ou "Adicionar à Tela de Início" (iOS/Safari) — com HTTPS do GitHub Pages, o ícone de app e o cache offline (service worker) passam a funcionar de verdade.
+1. Atualize a planilha com o novo relatório de acompanhamento (mesmas abas e colunas).
+2. Salve com o nome **BASE_PPA.xlsx**.
+3. No GitHub, abra este repositório, clique em **Add file → Upload files**, envie o arquivo e confirme em **Commit changes**.
 
-## Atualizar os dados depois
+Em alguns minutos o painel mostra os dados novos. Não precisa mexer no `index.html`.
+O rodapé do painel ("Atualizar dados") informa de onde os dados foram lidos.
 
-Basta gerar um novo `data.json` a partir da planilha (mesma estrutura de campos) e
-subir o arquivo substituindo o antigo — não precisa mexer no `index.html`.
-
-## O que ainda não está na base
-
-Prazos, percentual de execução física, metas/indicadores e evidências não existem
-na planilha atual. Quando esses campos forem adicionados ao `data.json`, o painel
-pode ser estendido para exibi-los (a estrutura do código já foi pensada para isso).
+A versão anterior do painel continua no histórico do repositório.

@@ -1,12 +1,12 @@
 {
-  "name": "PPA Coren Goiás | Gestão Estratégica",
-  "short_name": "PPA Coren",
+  "name": "PPA 2025–2027 · Coren-GO",
+  "short_name": "PPA Coren-GO",
   "description": "Painel de acompanhamento do PPA 2025–2027 do Coren-GO",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
   "orientation": "portrait-primary",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
