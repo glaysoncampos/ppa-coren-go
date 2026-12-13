@@ -50,4 +50,23 @@ Como atualizar:
 1. **Dados**: envie a nova `BASE_EGP.xlsx` para a pasta `egp` (Add file → Upload files → Commit changes).
 2. **TAP corrigido**: entre na subpasta do OE em `egp/taps`, envie o PDF com **o mesmo nome** e confirme.
 
+## Painel do SIGAF (pasta `sigaf/`)
+
+Aplicação dos recursos nas atividades finalísticas (Resolução Cofen nº 798/2025: mínimo de 30% da Receita Corrente Líquida).
+Endereço: `https://glaysoncampos.github.io/ppa-coren-go/sigaf/`
+
+- **Início**: percentual aplicado no ano, situação e atalhos.
+- **Áreas**: Fiscalização, Processo Ético e Registro e Cadastro, com filtro de mês. Link direto: `#fiscalizacao`, `#etico`, `#registro`.
+- **Análise**: aplicação acumulada, farol, receita x custo, ponte até a meta e aplicação mensal x meta. Link: `#analise`.
+- **Auditoria**: filtros (ano, trimestre, mês, área, despesa), velocímetro, composição das despesas, aplicação por área e narrativa. Link: `#auditoria`.
+
+Arquivos:
+
+- `sigaf/index.html` — o painel. Lê `sigaf/BASE_SIGAF.xlsx` e traz uma cópia de reserva dos dados embutida.
+- `sigaf/BASE_SIGAF.xlsx` — a mesma planilha do Power BI (abas `Fato_Custos`, `Fato_Receita`, `Dim_Atividade`, `Dim_Despesa`, `Dim_Calendario`).
+- `sigaf/manifest.json`, `sigaf/sw.js` — instalação como app e uso sem internet.
+
+Como atualizar: acrescente os novos meses na planilha do Power BI (mesmas abas e colunas), salve uma cópia com o nome
+**BASE_SIGAF.xlsx** e envie para a pasta `sigaf` (Add file → Upload files → Commit changes).
+
 Desenvolvido pelo Departamento Administrativo e pela Controladoria do Coren-GO.
