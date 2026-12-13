@@ -28,3 +28,26 @@ Em alguns minutos o painel mostra os dados novos. Não precisa mexer no `index.h
 O rodapé do painel ("Atualizar dados") informa de onde os dados foram lidos.
 
 A versão anterior do painel continua no histórico do repositório.
+
+## Painel do EGP (pasta `egp/`)
+
+Carteira de projetos do PPA 2025–2027 (47 projetos), com o Termo de Abertura (TAP) de cada um.
+Endereço: `https://glaysoncampos.github.io/ppa-coren-go/egp/`
+
+- **Estratégica**: cartões de resumo, projetos por situação, por objetivo estratégico e por área gerente.
+- **Tática**: filtros (objetivo, situação, área), busca, lista de projetos, entregas por quadrimestre e valor estimado por OE.
+- **Projeto**: ficha do projeto e o PDF do TAP. Link direto: `#projeto/30` abre o projeto 30.
+
+Arquivos:
+
+- `egp/index.html` — o painel. Lê `egp/BASE_EGP.xlsx` e traz uma cópia de reserva dos dados embutida.
+- `egp/BASE_EGP.xlsx` — a base (abas `Projetos`, `OE` e `Config`). Na aba `Config`, `Mostrar valor` = `Não` esconde os valores.
+- `egp/taps/` — os PDFs dos TAPs, uma pasta por objetivo estratégico.
+- `egp/manifest.json`, `egp/sw.js` — instalação como app e uso sem internet.
+
+Como atualizar:
+
+1. **Dados**: envie a nova `BASE_EGP.xlsx` para a pasta `egp` (Add file → Upload files → Commit changes).
+2. **TAP corrigido**: entre na subpasta do OE em `egp/taps`, envie o PDF com **o mesmo nome** e confirme.
+
+Desenvolvido pelo Departamento Administrativo e pela Controladoria do Coren-GO.
