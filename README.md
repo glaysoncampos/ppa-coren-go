@@ -70,3 +70,24 @@ Como atualizar: acrescente os novos meses na planilha do Power BI (mesmas abas e
 **BASE_SIGAF.xlsx** e envie para a pasta `sigaf` (Add file → Upload files → Commit changes).
 
 Desenvolvido pelo Departamento Administrativo e pela Controladoria do Coren-GO.
+
+## Radar da Fiscalização (pasta `radar/`)
+
+Resultados trimestrais da fiscalização do Coren-GO (Resolução Cofen nº 725/2023 e Resolução Cofen nº 785/2025).
+Endereço: `https://glaysoncampos.github.io/ppa-coren-go/radar/`
+
+- **Início**: último relatório, atalhos, base legal e "Sobre este painel".
+- **Estratégico**: cartões, narrativa, evolução por tipo, total por trimestre, municípios por ano e resultados. Link: `#estrategico`.
+- **Tático**: planejado x realizado, não executadas, produtividade por fiscal (referência provisória de 20, não oficial), narrativa e capacidade. Link: `#tatico`.
+- **Operacional**: cartões, conferência do relatório e consulta de todos os itens. Link: `#operacional`.
+- **Assistente**: 6 perguntas respondidas para o trimestre escolhido e as observações da chefia. Link: `#assistente`.
+
+Arquivos:
+
+- `radar/index.html` — o painel. Lê `radar/Coren_GO_70_Itens_Modelado.xlsx` e traz uma cópia de reserva dos dados embutida.
+- `radar/Coren_GO_70_Itens_Modelado.xlsx` — a mesma planilha do Power BI (abas `DimPeriodo`, `FatoIndicadoresTrimestrais`, `DimIndicador` e as de apoio).
+- `radar/manifest.json`, `radar/sw.js` — instalação como app e uso sem internet.
+
+Como atualizar: acrescente o novo trimestre na planilha do Power BI (mesmas abas e colunas) e envie o arquivo
+**Coren_GO_70_Itens_Modelado.xlsx**, com o mesmo nome, para a pasta `radar` (Add file → Upload files → Commit changes).
+O site não mostra o e-mail nem o nome da chefia (itens 2 e 3 do relatório).
