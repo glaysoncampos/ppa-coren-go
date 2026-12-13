@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SIGAF Coren Goiás · Aplicação Finalística</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1F33'/%3E%3Cpath d='M32 14v34M18 48h28M14 24h36' stroke='%234A90E2' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M14 24l-6 12a6 6 0 0012 0zM50 24l-6 12a6 6 0 0012 0z' fill='%232EBD85'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0B1F33;--card:#12304F;--line:#1E4470;--fundo2:#0E2640;--azul:#4A90E2;--azul2:#7FB3F0;--azul3:#A5C8F2;--escuro:#2B5C93;--verde:#2EBD85;--ambar:#F5B942;--verm:#E5484D;--cinza:#8A99AB;--t1:#F4F7FB;--t2:#C9D6E5;--t3:#A9B8C9;--t4:#7F93A8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+svg text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.topo{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) max(16px, calc((100% - 1180px)/2 + 12px)) 10px}
+.topo h1{margin:0;font-size:17px;font-weight:700}.topo h1 span{color:var(--azul)}
+.topo p{margin:2px 0 0;font-size:12px;color:var(--t3)}
+main{max-width:1180px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.tela{display:none}.tela.ativa{display:block}
+.secao{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.secao h2{margin:0 0 2px;font-size:15px;font-weight:600}
+.secao .sub{margin:0 0 12px;font-size:12px;color:var(--t3)}
+.rot{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.07em}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:12px}
+.grade>.secao{margin-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid;white-space:nowrap}
+.trilho{position:relative;height:10px;background:var(--bg);border-radius:5px;overflow:visible}
+.trilho>i{display:block;height:10px;border-radius:5px;background:var(--azul)}
+.trilho>b{position:absolute;top:-4px;width:2px;height:18px;background:var(--ambar);border-radius:1px}
+/* início */
+.hero{border-left:4px solid var(--azul)}
+.hero h2{font-size:20px;line-height:1.25;margin:0}
+.hero .res{color:var(--azul2);font-size:14px;font-weight:600;margin:2px 0 8px}
+.hero .txt{font-size:13.5px;color:var(--t2);line-height:1.45;margin:0 0 14px}
+.grande{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.grande .v{font-size:44px;font-weight:700;line-height:1.05}
+.grande .s{font-size:13px;color:var(--t3);margin-top:4px}
+.hero .trilho{margin:10px 0 6px}
+.hero .leg{font-size:12px;color:var(--t3)}
+.titulo-sec{font-size:12px;color:var(--azul2);text-transform:uppercase;letter-spacing:.09em;text-align:center;margin:18px 0 10px;font-weight:600}
+.atalhos{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
+.atalho{all:unset;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.atalho:focus-visible{outline:2px solid var(--azul)}
+.ico{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--azul);display:flex;align-items:center;justify-content:center;color:var(--azul2);background:var(--fundo2)}
+.ico svg{width:24px;height:24px}
+.atalho .t{font-size:15px;font-weight:700;letter-spacing:.02em}
+.atalho .d{font-size:12px;color:var(--t3);margin-top:2px;line-height:1.35}
+.atalho .n{text-align:right;font-size:15px;font-weight:700;white-space:nowrap}
+.atalho .n small{display:block;font-size:11px;font-weight:400;color:var(--t3)}
+.objetivo{display:flex;gap:12px;align-items:flex-start}
+.objetivo .ico{flex:none;width:40px;height:40px}
+.objetivo p{margin:2px 0 0;font-size:13px;color:var(--t2);line-height:1.45}
+/* abas e filtros */
+.abas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--fundo2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
+.abas button{all:unset;cursor:pointer;text-align:center;font-size:13px;color:var(--t3);padding:9px 4px;border-radius:9px;line-height:1.2}
+.abas button.ativo{background:var(--azul);color:#fff;font-weight:600}
+.filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.filtros label{font-size:12px;color:var(--t3);display:block}
+.filtros select{width:100%;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 8px;font-size:14px;color:var(--t1)}
+.filtros .largo{grid-column:1/-1}
+.acoes{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;font-size:12.5px;color:var(--t3)}
+.btn{background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--t2);cursor:pointer}
+/* cartões */
+.resumo .topo-area{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.resumo .topo-area .ico{width:38px;height:38px}
+.resumo .topo-area .ico svg{width:20px;height:20px}
+.resumo .nome{font-size:16px;font-weight:700}
+.resumo .v{font-size:34px;font-weight:700;line-height:1.1;margin-top:4px}
+.resumo .pr{font-size:13px;color:var(--azul2);font-weight:600;margin:2px 0 8px}
+.resumo .ct{font-size:12px;color:var(--t3);margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--fundo2);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.tile .v{font-size:18px;font-weight:700;margin:2px 0 0}
+.tile .s{font-size:11.5px;color:var(--t3)}
+.rosca{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.rosca svg{width:150px;height:150px;flex:none}
+.lista-d{flex:1;min-width:200px;display:flex;flex-direction:column;gap:9px}
+.lista-d .l{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--t2)}
+.lista-d .l b{color:var(--t1);white-space:nowrap}
+.lista-d .l i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.lista-d .p{font-size:11px;color:var(--t4);text-align:right;margin-top:1px}
+.lista-d .mini{height:5px;background:var(--bg);border-radius:3px;overflow:hidden;margin-top:3px}
+.lista-d .mini i{display:block;height:5px;border-radius:3px}
+.grafico{width:100%;overflow:hidden}
+.grafico svg{display:block}
+.aplic .linha1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.aplic .v{font-size:44px;font-weight:700;line-height:1.05;margin-top:6px}
+.aplic .meta{font-size:13px;color:var(--t2);margin-top:4px}.aplic .meta b{color:var(--ambar)}
+.selo{display:inline-block;margin-top:8px;font-size:12px;color:var(--azul3);border:1px solid var(--azul);border-radius:999px;padding:3px 10px;background:#4A90E218}
+.delta{font-size:12px;white-space:nowrap;font-weight:600}
+.farol{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.farol .num{font-size:28px;font-weight:700;margin-bottom:6px}
+.farol .r2{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-top:6px}
+.farol .st{font-size:15px;font-weight:700;margin-top:2px}
+.semaforo{background:#081726;border:1px solid var(--line);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.semaforo i{display:block;width:26px;height:26px;border-radius:50%;background:#1A2E45}
+.rc .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.rc .nums .v{font-size:24px;font-weight:700}
+.rc .nums .c{color:var(--azul2)}
+.rc .t1{font-size:12.5px;color:var(--azul2);margin-top:10px}
+.rc .t2{font-size:12px;color:var(--ambar);margin-top:2px}
+.faixas{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--t2)}
+.faixas span{display:flex;align-items:center;gap:6px}.faixas i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.areas{display:flex;flex-direction:column;gap:10px}
+.area-l{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;background:var(--fundo2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.area-l .ico{width:38px;height:38px}.area-l .ico svg{width:19px;height:19px}
+.area-l .n{font-size:14px;font-weight:700}.area-l .k{font-size:11.5px;color:var(--t3)}
+.area-l .v{font-size:20px;font-weight:700;margin-top:4px}
+.area-l .row{display:flex;justify-content:space-between;font-size:12px;margin:2px 0 6px}
+.area-l .row b{color:var(--azul2);font-weight:600}.area-l .row span{color:var(--t3)}
+.area-l .ct{font-size:11.5px;color:var(--t3);margin-top:5px}
+.narrativa{border-left:4px solid var(--azul)}
+.narrativa p{margin:0;font-size:14px;line-height:1.55;color:var(--t2)}
+.narrativa p b{color:var(--t1)}
+.aviso{display:flex;gap:8px;font-size:12px;color:var(--t3);line-height:1.45}
+.aviso svg{flex:none;width:16px;height:16px;color:var(--ambar);margin-top:1px}
+.vazio{font-size:14px;color:var(--t3);text-align:center;padding:24px 8px}
+.rodape{font-size:12px;color:var(--t4);line-height:1.6;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.rodape b{color:var(--t3);font-weight:600}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#081726;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--t3);padding:4px 0}
+.nav svg{width:22px;height:22px}
+.nav button.ativo{color:var(--azul)}
+@media (min-width:760px){
+  .atalhos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .filtros{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .filtros .largo{grid-column:auto}
+  .abas{max-width:560px}
+}
+@media (min-width:1000px){
+  .atalhos{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .atalho{grid-template-columns:1fr;justify-items:center;text-align:center;padding:16px 12px}
+  .atalho .n{text-align:center}
+  .grade.tres{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+  .area-dupla{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <h1>SIGAF Coren Goiás <span>|</span> Aplicação Finalística</h1>
+  <p id="subtitulo">Resolução Cofen nº 798/2025</p>
+</header>
+<main>
+  <section class="tela ativa" id="tela-inicio">
+    <div class="secao hero" id="hero"></div>
+    <div class="titulo-sec">Selecione uma página</div>
+    <div class="atalhos" id="atalhos"></div>
+    <div class="secao objetivo">
+      <div class="ico" data-ico="info"></div>
+      <div><div class="rot" style="color:var(--azul2)">Objetivo do painel</div>
+      <p>Dar transparência, controle e conformidade à aplicação mínima de 30% da Receita Corrente Líquida nas atividades finalísticas, como determina a Resolução Cofen nº 798/2025.</p></div>
+    </div>
+  </section>
+
+  <section class="tela" id="tela-area">
+    <div class="abas" id="abas"></div>
+    <div class="secao"><div class="filtros"><label class="largo">Mês<select id="a-mes"></select></label></div></div>
+    <div class="grade area-dupla">
+      <div class="secao resumo" id="a-resumo"></div>
+      <div class="secao"><h2>Composição das despesas</h2><p class="sub">Quanto cada tipo de despesa pesa no custo da área</p><div id="a-comp"></div></div>
+    </div>
+    <div class="secao"><h2 id="a-tit-mensal">Investimento mensal</h2><p class="sub">Custo de cada mês e, embaixo, quanto ele representa da receita líquida do mês</p><div class="grafico" id="a-mensal" data-graf="area-mensal"></div></div>
+  </section>
+
+  <section class="tela" id="tela-analise">
+    <div class="grade tres">
+      <div class="secao aplic" id="n-aplic"></div>
+      <div class="secao" id="n-farol"></div>
+      <div class="secao rc" id="n-rc"></div>
+    </div>
+    <div class="grade">
+      <div class="secao"><h2>Ponte até a meta de 30%</h2><p class="sub">Quanto cada área soma, em pontos percentuais (p.p.) da receita líquida</p><div class="grafico" id="n-ponte" data-graf="ponte"></div></div>
+      <div class="secao"><h2>Aplicação mensal x meta</h2><p class="sub">Barras: % aplicado no mês · linha clara: acumulado no ano · tracejado: meta de 30%</p><div class="grafico" id="n-mensal" data-graf="mensal-meta"></div></div>
+    </div>
+    <div class="secao"><div class="rot" style="margin-bottom:8px">Faixas da Resolução 798</div><div class="faixas" id="faixas"></div></div>
+  </section>
+
+  <section class="tela" id="tela-auditoria">
+    <div class="secao">
+      <div class="filtros">
+        <label>Ano<select id="f-ano"></select></label>
+        <label>Trimestre<select id="f-tri"></select></label>
+        <label>Mês<select id="f-mes"></select></label>
+        <label>Área<select id="f-at"></select></label>
+        <label class="largo">Despesa<select id="f-de"></select></label>
+      </div>
+      <div class="acoes"><span id="f-desc"></span><button class="btn" id="f-limpar" type="button">Limpar filtros</button></div>
+    </div>
+    <div class="grade tres">
+      <div class="secao aplic" id="u-aplic"></div>
+      <div class="secao" id="u-farol"></div>
+      <div class="secao rc" id="u-rc"></div>
+    </div>
+    <div class="grade">
+      <div class="secao"><h2>Velocímetro da meta</h2><p class="sub">Ponteiro: % aplicado · marca: meta de 30%</p><div class="grafico" id="u-gauge" data-graf="gauge"></div></div>
+      <div class="secao"><h2>Composição das despesas finalísticas</h2><p class="sub">Por tipo de despesa</p><div id="u-comp"></div></div>
+    </div>
+    <div class="grade">
+      <div class="secao"><h2>Aplicação por área finalística</h2><p class="sub">Barra: quanto a área contribui para a meta de 30%</p><div class="areas" id="u-areas"></div></div>
+      <div class="secao narrativa"><h2>Narrativa executiva</h2><p class="sub">Texto montado com os filtros escolhidos</p><p id="u-narr"></p></div>
+    </div>
+  </section>
+
+  <footer class="rodape">
+    <div class="aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg><span><b>Valores parciais:</b> até a implantação do centro de custo, entram apenas folha, diárias e quilometragem.</span></div>
+    <div style="margin-top:8px"><b>Elaboração:</b> Departamento Administrativo e Controladoria · Coren-GO</div>
+    <div><b>Fonte:</b> demonstrativos de custos das atividades finalísticas (Contabilidade do Coren-GO).</div>
+    <div id="origem"></div>
+  </footer>
+</main>
+
+<nav class="nav" aria-label="Navegação">
+  <button type="button" data-tela="inicio" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>Início</button>
+  <button type="button" data-tela="area"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Áreas</button>
+  <button type="button" data-tela="analise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1112 3v9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/></svg>Análise</button>
+  <button type="button" data-tela="auditoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 12l2 2 4-4M9 17h6"/></svg>Auditoria</button>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const ARQUIVO = 'BASE_SIGAF.xlsx';
+const DADOS_EMBUTIDOS = {"custos":[{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":1,"DespesaID":101,"ValorCusto":7619},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":1,"DespesaID":102,"ValorCusto":38.96},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":1,"DespesaID":201,"ValorCusto":283667.62},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":2,"DespesaID":201,"ValorCusto":34203.43},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":3,"DespesaID":201,"ValorCusto":44046.82},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202601,"Ano":2026,"MesNumero":1,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":1,"DespesaID":101,"ValorCusto":9828},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":1,"DespesaID":102,"ValorCusto":12486.44},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":1,"DespesaID":201,"ValorCusto":251923.41},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":2,"DespesaID":201,"ValorCusto":29687.71},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":3,"DespesaID":201,"ValorCusto":43508.66},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202602,"Ano":2026,"MesNumero":2,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":1,"DespesaID":101,"ValorCusto":17734.5},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":1,"DespesaID":102,"ValorCusto":19935.16},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":1,"DespesaID":201,"ValorCusto":294888.23},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":2,"DespesaID":201,"ValorCusto":32869.81},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":3,"DespesaID":201,"ValorCusto":48543.51},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202603,"Ano":2026,"MesNumero":3,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":1,"DespesaID":101,"ValorCusto":18630.05},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":1,"DespesaID":102,"ValorCusto":22533.08},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":1,"DespesaID":201,"ValorCusto":320797.59},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":2,"DespesaID":201,"ValorCusto":32729.82},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":3,"DespesaID":201,"ValorCusto":48932.16},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202604,"Ano":2026,"MesNumero":4,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":1,"DespesaID":101,"ValorCusto":25461},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":1,"DespesaID":102,"ValorCusto":16963.8},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":1,"DespesaID":201,"ValorCusto":299840.45},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":2,"DespesaID":201,"ValorCusto":32834.82},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":3,"DespesaID":201,"ValorCusto":56898.62},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202605,"Ano":2026,"MesNumero":5,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":1,"DespesaID":101,"ValorCusto":24219},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":1,"DespesaID":102,"ValorCusto":15259.1},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":1,"DespesaID":201,"ValorCusto":292251.62},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":2,"DespesaID":201,"ValorCusto":32706.85},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":3,"DespesaID":201,"ValorCusto":54469.2},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202606,"Ano":2026,"MesNumero":6,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":1,"DespesaID":101,"ValorCusto":10867.5},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":1,"DespesaID":102,"ValorCusto":13626.7},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":1,"DespesaID":201,"ValorCusto":311346.68},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":2,"DespesaID":201,"ValorCusto":42034.89},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":3,"DespesaID":201,"ValorCusto":48688.9},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202607,"Ano":2026,"MesNumero":7,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":1,"DespesaID":101,"ValorCusto":35707.25},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":3,"DespesaID":101,"ValorCusto":0},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":1,"DespesaID":102,"ValorCusto":23318.94},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":1,"DespesaID":201,"ValorCusto":285620.13},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":2,"DespesaID":201,"ValorCusto":48990.02},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":3,"DespesaID":201,"ValorCusto":51965.55},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202608,"Ano":2026,"MesNumero":8,"AtividadeID":3,"DespesaID":301,"ValorCusto":0},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":1,"DespesaID":101,"ValorCusto":32913},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":2,"DespesaID":101,"ValorCusto":0},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":3,"DespesaID":101,"ValorCusto":360},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":1,"DespesaID":102,"ValorCusto":24778.21},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":2,"DespesaID":102,"ValorCusto":0},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":3,"DespesaID":102,"ValorCusto":0},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":1,"DespesaID":201,"ValorCusto":280335.79},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":2,"DespesaID":201,"ValorCusto":35604.63},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":3,"DespesaID":201,"ValorCusto":55758.03},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":1,"DespesaID":301,"ValorCusto":0},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":2,"DespesaID":301,"ValorCusto":0},{"DataID":202609,"Ano":2026,"MesNumero":9,"AtividadeID":3,"DespesaID":301,"ValorCusto":0}],"receita":[{"DataID":202601,"Ano":2026,"MesNumero":1,"ReceitaLiquida":3636512.06},{"DataID":202602,"Ano":2026,"MesNumero":2,"ReceitaLiquida":2277402.95},{"DataID":202603,"Ano":2026,"MesNumero":3,"ReceitaLiquida":1846302.71},{"DataID":202604,"Ano":2026,"MesNumero":4,"ReceitaLiquida":1306380.45},{"DataID":202605,"Ano":2026,"MesNumero":5,"ReceitaLiquida":1556397.08},{"DataID":202606,"Ano":2026,"MesNumero":6,"ReceitaLiquida":1456957.57},{"DataID":202607,"Ano":2026,"MesNumero":7,"ReceitaLiquida":1401116.33},{"DataID":202608,"Ano":2026,"MesNumero":8,"ReceitaLiquida":1241236.41},{"DataID":202609,"Ano":2026,"MesNumero":9,"ReceitaLiquida":2021500.88}],"atividades":[{"AtividadeID":1,"Atividade":"Fiscalização","Ordem":1},{"AtividadeID":2,"Atividade":"Registro/Cadastro","Ordem":2},{"AtividadeID":3,"Atividade":"Processos Éticos","Ordem":3}],"despesas":[{"DespesaID":101,"GrupoDespesa":"Deslocamento","Despesa":"Diárias","Ordem":1},{"DespesaID":102,"GrupoDespesa":"Deslocamento","Despesa":"Indenizações de KM","Ordem":2},{"DespesaID":201,"GrupoDespesa":"Pessoal","Despesa":"Folha de Pagamento, Encargos e Benefícios","Ordem":3},{"DespesaID":301,"GrupoDespesa":"Logística","Despesa":"Passagens e demais custos","Ordem":4}]};
+const META = 0.30, ATENCAO = 0.25;
+const COR = {verde:'#2EBD85', ambar:'#F5B942', verm:'#E5484D', azul:'#4A90E2', azul2:'#7FB3F0', azul3:'#A5C8F2', escuro:'#2B5C93', linha:'#1E4470', t3:'#A9B8C9', t4:'#7F93A8'};
+const CORES_DESP = ['#4A90E2', '#A5C8F2', '#3FC1C9', '#8A99AB', '#B08CF0', '#7FB3F0'];
+const MESES = ['', 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const ABREV = ['', 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const ICONES = {
+  fiscalizacao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>',
+  etico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10M4 7h16M4 7l-2.5 6a2.5 2.5 0 005 0zM20 7l-2.5 6a2.5 2.5 0 005 0z"/></svg>',
+  registro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M15 10h3M15 13.5h3"/></svg>',
+  analise: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1112 3v9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/></svg>',
+  auditoria: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 12l2 2 4-4M9 17h6"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>',
+  area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'
+};
+const AREA_INFO = {
+  fiscalizacao: {titulo: 'Fiscalização', aba: 'Fiscalização', ordem: 1},
+  etico: {titulo: 'Processo Ético', aba: 'Processo Ético', ordem: 2},
+  registro: {titulo: 'Registro e Cadastro', aba: 'Registro e Cadastro', ordem: 3}
+};
+
+let C = [], R = [], A = [], DS = [], ANO = null;
+let areaSel = 'fiscalizacao', mesArea = null;
+const F = {ano: null, tri: null, mes: null, at: null, de: null};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : (v == null || v === '' ? 0 : Number(String(v).replace(',', '.')) || 0);
+const nf = (v, d) => v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const brl = v => 'R$ ' + nf(v, 2);
+const curto = v => Math.abs(v) >= 1e6 ? 'R$ ' + nf(v / 1e6, 2) + ' Mi' : 'R$ ' + nf(v / 1e3, 1) + ' mil';
+const mil = v => Math.abs(v) >= 1e6 ? nf(v / 1e6, 2) + ' Mi' : nf(v / 1e3, 1) + ' mil';
+const pc = (v, d = 2) => v == null ? '—' : nf(v * 100, d) + '%';
+const soma = arr => arr.reduce((s, r) => s + r.v, 0);
+const anoDe = id => Math.floor(id / 100), mesDe = id => id % 100, triDe = id => Math.ceil(mesDe(id) / 3);
+const situ = p => p == null ? {t: 'Sem dados', c: COR.t3} : p >= META ? {t: 'Conforme', c: COR.verde} : p >= ATENCAO ? {t: 'Em atenção', c: COR.ambar} : {t: 'Abaixo da meta', c: COR.verm};
+const pill = s => `<span class="pill" style="color:${s.c};border-color:${s.c};background:${s.c}22">${esc(s.t)}</span>`;
+const slugDe = nome => { const n = String(nome).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return n.includes('fiscal') ? 'fiscalizacao' : n.includes('etic') ? 'etico' : n.includes('regist') ? 'registro' : 'area-' + n.replace(/[^a-z0-9]+/g, '-'); };
+const tituloArea = a => (AREA_INFO[a.slug] || {}).titulo || a.nome;
+
+// ---------- dados ----------
+function prepara(raw){
+  const ok = r => r && r.DataID != null && !isNaN(Number(r.DataID));
+  C = (raw.custos || []).filter(ok).map(r => ({id: +r.DataID, at: +r.AtividadeID, de: +r.DespesaID, v: num(r.ValorCusto)}));
+  R = (raw.receita || []).filter(ok).map(r => ({id: +r.DataID, v: num(r.ReceitaLiquida)}));
+  A = (raw.atividades || []).filter(a => a.AtividadeID != null).map(a => ({id: +a.AtividadeID, nome: String(a.Atividade), slug: slugDe(a.Atividade)}))
+      .sort((x, y) => ((AREA_INFO[x.slug] || {}).ordem || 9) - ((AREA_INFO[y.slug] || {}).ordem || 9));
+  DS = (raw.despesas || []).filter(d => d.DespesaID != null).map(d => ({id: +d.DespesaID, nome: String(d.Despesa), ordem: num(d.Ordem)})).sort((x, y) => x.ordem - y.ordem);
+  const totD = C.reduce((m, r) => (m[r.de] = (m[r.de] || 0) + r.v, m), {});
+  DS.sort((x, y) => (totD[y.id] || 0) - (totD[x.id] || 0) || x.ordem - y.ordem);
+  DS.forEach((d, i) => d.cor = CORES_DESP[i % CORES_DESP.length]);
+  const anos = [...new Set(R.map(r => anoDe(r.id)).concat(C.map(r => anoDe(r.id))))].sort();
+  ANO = anos[anos.length - 1];
+  if (!C.length || !R.length) throw new Error('planilha sem dados');
+}
+function calc(f){
+  const okP = id => (!f.ano || anoDe(id) === f.ano) && (!f.tri || triDe(id) === f.tri) && (!f.mes || id === f.mes);
+  const cs = C.filter(r => okP(r.id) && (!f.at || r.at === f.at) && (!f.de || r.de === f.de));
+  const rs = R.filter(r => okP(r.id));
+  const by = (arr, k) => arr.reduce((m, r) => (m[r[k]] = (m[r[k]] || 0) + r.v, m), {});
+  const ids = [...new Set(rs.map(r => r.id))].sort((a, b) => a - b);
+  const custo = soma(cs), receita = soma(rs);
+  return {custo, receita, pct: receita ? custo / receita : null, ids, cMes: by(cs, 'id'), rMes: by(rs, 'id'), cAt: by(cs, 'at'), cDe: by(cs, 'de')};
+}
+function acumulado(t){
+  let c = 0, r = 0;
+  return t.ids.map(id => { c += t.cMes[id] || 0; r += t.rMes[id] || 0; return {id, pct: r ? c / r : null, pm: t.rMes[id] ? (t.cMes[id] || 0) / t.rMes[id] : null}; });
+}
+function periodoTxt(ids){
+  if (!ids.length) return 'sem dados';
+  const a = ids[0], b = ids[ids.length - 1];
+  if (a === b) return MESES[mesDe(a)] + '/' + anoDe(a);
+  return anoDe(a) === anoDe(b) ? ABREV[mesDe(a)] + ' a ' + ABREV[mesDe(b)] + '/' + anoDe(b) : ABREV[mesDe(a)] + '/' + anoDe(a) + ' a ' + ABREV[mesDe(b)] + '/' + anoDe(b);
+}
+
+// ---------- gráficos (SVG) ----------
+const larg = el => Math.max(300, Math.min(el.clientWidth || 340, 1100));
+const T = (x, y, txt, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 11}" fill="${o.cor || COR.t3}" text-anchor="${o.a || 'middle'}"${o.b ? ' font-weight="700"' : ''}>${esc(txt)}</text>`;
+
+function svgColunas(itens, W, o = {}){
+  const H = 236, topo = 34, base = 176, n = itens.length || 1, passo = (W - 12) / n, bw = Math.min(44, passo * 0.62);
+  const max = Math.max(...itens.map(i => i.v), o.media || 0) || 1;
+  const y = v => base - (v / max) * (base - topo);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || 'gráfico de colunas')}">`;
+  if (o.nota) s += T(6, 15, o.nota, {a: 'start', fs: 10.5, cor: COR.t4});
+  if (o.media != null){
+    s += `<line x1="6" x2="${W - 6}" y1="${y(o.media)}" y2="${y(o.media)}" stroke="${COR.ambar}" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    s += `<line x1="${W - 150}" x2="${W - 134}" y1="11" y2="11" stroke="${COR.ambar}" stroke-width="1.6" stroke-dasharray="4 3"/>` + T(W - 6, 15, 'média ' + o.fmtMedia, {a: 'end', cor: COR.ambar, fs: 11});
+  }
+  itens.forEach((it, i) => {
+    const cx = 6 + passo * (i + 0.5), yy = y(it.v);
+    s += `<rect x="${cx - bw / 2}" y="${yy}" width="${bw}" height="${Math.max(base - yy, 1)}" rx="3" fill="${it.destaque ? COR.azul : COR.escuro}"/>`;
+    s += T(cx, yy - 6, it.rotV, {fs: n > 7 ? 10 : 11, cor: it.destaque ? '#fff' : '#C9D6E5', b: it.destaque});
+    s += T(cx, base + 16, it.rot, {fs: 11.5, cor: it.destaque ? '#fff' : COR.t3, b: it.destaque});
+    if (it.sub) s += T(cx, base + 33, it.sub, {fs: 10.5, cor: COR.azul2});
+  });
+  return s + '</svg>';
+}
+function svgSpark(serie, W, H = 78){
+  const pts = serie.filter(p => p.pct != null);
+  if (!pts.length) return '';
+  const max = Math.max(META * 1.15, ...pts.map(p => p.pct * 1.1)), x0 = 4, x1 = W - 4, y0 = 16, y1 = H - 16;
+  const x = i => pts.length === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (pts.length - 1);
+  const y = v => y1 - (v / max) * (y1 - y0);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.pct).toFixed(1)).join(' ');
+  const ult = pts[pts.length - 1];
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <line x1="${x0}" x2="${x1}" y1="${y(META)}" y2="${y(META)}" stroke="${COR.ambar}" stroke-width="1.2" stroke-dasharray="4 4"/>
+    ${T(x0, y(META) - 4, 'meta 30%', {a: 'start', cor: COR.ambar, fs: 10.5})}
+    <path d="${d} L${x(pts.length - 1)} ${y1} L${x(0)} ${y1}Z" fill="${COR.azul}" opacity=".14"/>
+    <path d="${d}" fill="none" stroke="${COR.azul}" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="${x(pts.length - 1)}" cy="${y(ult.pct)}" r="3.5" fill="${COR.azul}"/>
+    ${T(x(pts.length - 1), y(ult.pct) - 8, pc(ult.pct), {a: 'end', cor: '#fff', fs: 11, b: true})}
+    ${T(x0, H - 2, ABREV[mesDe(pts[0].id)], {a: 'start', fs: 10.5})}${pts.length > 1 ? T(x1, H - 2, ABREV[mesDe(ult.id)], {a: 'end', fs: 10.5}) : ''}
+  </svg>`;
+}
+function svgPonte(partes, aplicado, W){
+  const H = 250, topo = 30, base = 186, itens = [];
+  const falta = Math.max(META * 100 - aplicado, 0), n = partes.length + (falta > 0 ? 3 : 2), passo = (W - 8) / n, bw = Math.min(54, passo * 0.64);
+  const e = passo < 70, fv = v => e ? (v >= 1e6 ? nf(v / 1e6, 2) + ' Mi' : nf(v / 1e3, 0) + ' mil') : curto(v), pp = v => nf(v, 2) + (e ? '' : ' p.p.');
+  let acc = 0;
+  partes.forEach(p => { itens.push({rot: e ? p.rotC : p.rot, sub: fv(p.valor), y0: acc, y1: acc + p.pp, txt: '+' + pp(p.pp), cor: COR.escuro}); acc += p.pp; });
+  itens.push({rot: 'Aplicado', sub: fv(partes.reduce((s, p) => s + p.valor, 0)), y0: 0, y1: aplicado, txt: nf(aplicado, 2) + '%', cor: COR.azul, forte: true});
+  if (falta > 0) itens.push({rot: 'Falta', sub: fv(partes.falta), y0: aplicado, y1: aplicado + falta, txt: pp(falta), cor: 'none', tracejado: COR.ambar, txtCor: COR.ambar});
+  itens.push({rot: e ? 'Meta' : 'Meta 30%', sub: fv(partes.meta), y0: 0, y1: META * 100, txt: '30%', cor: 'none', tracejado: COR.azul3});
+  const max = Math.max(META * 100, aplicado) * 1.08;
+  const y = v => base - (v / max) * (base - topo);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ponte até a meta de 30%">`;
+  s += `<line x1="4" x2="${W - 4}" y1="${base}" y2="${base}" stroke="${COR.linha}"/>`;
+  itens.forEach((it, i) => {
+    const cx = 4 + passo * (i + 0.5), ya = y(it.y1), yb = y(it.y0);
+    s += it.tracejado
+      ? `<rect x="${cx - bw / 2}" y="${ya}" width="${bw}" height="${yb - ya}" rx="3" fill="${it.tracejado}" fill-opacity=".12" stroke="${it.tracejado}" stroke-width="1.3" stroke-dasharray="4 3"/>`
+      : `<rect x="${cx - bw / 2}" y="${ya}" width="${bw}" height="${Math.max(yb - ya, 1.5)}" rx="3" fill="${it.cor}"/>`;
+    if (i < n - 1 && !it.forte && i < partes.length) s += `<line x1="${cx + bw / 2}" x2="${4 + passo * (i + 1.5) - bw / 2}" y1="${ya}" y2="${ya}" stroke="${COR.t4}" stroke-dasharray="2 2"/>`;
+    s += T(cx, ya - 6, it.txt, {fs: 10.5, cor: it.txtCor || (it.forte ? '#fff' : '#C9D6E5'), b: it.forte});
+    s += T(cx, base + 16, it.rot, {fs: 11, cor: it.txtCor || (it.forte ? '#fff' : COR.t3), b: it.forte});
+    s += T(cx, base + 32, it.sub, {fs: 10, cor: COR.t4});
+  });
+  return s + '</svg>';
+}
+function svgMensalMeta(serie, W){
+  const H = 230, topo = 24, base = 192, n = serie.length || 1, passo = (W - 12) / n, bw = Math.min(40, passo * 0.6);
+  const max = Math.max(META, ...serie.map(p => p.pm || 0), ...serie.map(p => p.pct || 0)) * 1.18;
+  const y = v => base - (v / max) * (base - topo), cx = i => 6 + passo * (i + 0.5);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Aplicação mensal e acumulada comparada com a meta">`;
+  serie.forEach((p, i) => {
+    const v = p.pm || 0, yy = y(v);
+    s += `<rect x="${cx(i) - bw / 2}" y="${yy}" width="${bw}" height="${base - yy}" rx="3" fill="${v >= META ? COR.azul : COR.escuro}"/>`;
+    s += T(cx(i), yy - 5, nf(v * 100, 0) + '%', {fs: 10.5, cor: '#C9D6E5'});
+    s += T(cx(i), base + 16, ABREV[mesDe(p.id)], {fs: 11});
+  });
+  s += `<line x1="6" x2="${W - 6}" y1="${y(META)}" y2="${y(META)}" stroke="${COR.ambar}" stroke-width="1.4" stroke-dasharray="5 4"/>` + T(6, y(META) - 5, 'meta 30%', {a: 'start', cor: COR.ambar, fs: 10.5});
+  const pts = serie.map((p, i) => p.pct == null ? null : [cx(i), y(p.pct)]).filter(Boolean);
+  if (pts.length > 1) s += `<path d="${pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ')}" fill="none" stroke="${COR.azul3}" stroke-width="2"/>`;
+  pts.forEach(q => s += `<circle cx="${q[0]}" cy="${q[1]}" r="2.8" fill="${COR.azul3}"/>`);
+  return s + '</svg>';
+}
+function svgGauge(p, W){
+  W = Math.min(W, 420);
+  const H = 190, cx = W / 2, cy = 150, R = Math.min(W / 2 - 34, 118);
+  const maxE = p == null ? 0.40 : Math.max(0.40, Math.ceil(p * 20) / 20);
+  const pt = (f, r) => { const a = Math.PI * (1 - f); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+  const arco = (f0, f1, r) => { const a = pt(f0, r), b = pt(f1, r); return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r} ${r} 0 0 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`; };
+  const s0 = situ(p), fp = p == null ? 0 : Math.min(p / maxE, 1);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Velocímetro: ${pc(p)} aplicado, meta 30%" style="margin:0 auto">`;
+  s += `<path d="${arco(0, 1, R)}" fill="none" stroke="#0E2640" stroke-width="18" stroke-linecap="round"/>`;
+  if (fp > 0) s += `<path d="${arco(0, fp, R)}" fill="none" stroke="${s0.c}" stroke-width="18" stroke-linecap="round"/>`;
+  [[0, ATENCAO, COR.verm], [ATENCAO, META, COR.ambar], [META, maxE, COR.verde]].forEach(z => s += `<path d="${arco(z[0] / maxE, z[1] / maxE, R + 16)}" fill="none" stroke="${z[2]}" stroke-width="4" opacity=".9"/>`);
+  const m1 = pt(META / maxE, R - 12), m2 = pt(META / maxE, R + 22), ml = pt(META / maxE, R + 30);
+  s += `<line x1="${m1[0]}" y1="${m1[1]}" x2="${m2[0]}" y2="${m2[1]}" stroke="#fff" stroke-width="2"/>` + T(ml[0] + 4, ml[1], 'meta 30%', {a: 'start', fs: 10.5, cor: '#fff'});
+  const ag = pt(fp, R - 26);
+  s += `<line x1="${cx}" y1="${cy}" x2="${ag[0]}" y2="${ag[1]}" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="3" fill="#0B1F33"/>`;
+  s += T(cx - R, cy + 20, '0%', {fs: 10.5}) + T(cx + R, cy + 20, nf(maxE * 100, 0) + '%', {fs: 10.5});
+  s += T(cx, cy + 34, pc(p), {fs: 22, cor: '#fff', b: true});
+  return s + '</svg>';
+}
+function rosca(partes){
+  partes = partes.slice().sort((a, b) => b.v - a.v);
+  const tot = partes.reduce((s, p) => s + p.v, 0);
+  if (!tot) return '<div class="vazio">Sem custos no filtro escolhido.</div>';
+  const r = 52, circ = 2 * Math.PI * r, maior = partes.reduce((a, b) => b.v > a.v ? b : a);
+  let off = 0, arcs = '';
+  partes.forEach(p => { if (!p.v) return; const len = circ * p.v / tot;
+    arcs += `<circle cx="75" cy="75" r="${r}" fill="none" stroke="${p.cor}" stroke-width="18" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 75 75)"/>`; off += len; });
+  const curtoNome = maior.nome.split(/[ ,]/)[0];
+  let h = `<div class="rosca"><svg viewBox="0 0 150 150" role="img" aria-label="Composição das despesas"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#0E2640" stroke-width="18"/>${arcs}
+    <text x="75" y="76" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">${nf(maior.v / tot * 100, 1)}%</text><text x="75" y="93" text-anchor="middle" font-size="11" fill="${COR.t3}">${esc(curtoNome)}</text></svg><div class="lista-d">`;
+  partes.forEach(p => { const f = p.v / tot;
+    h += `<div><div class="l"><span><i style="background:${p.cor}"></i>${esc(p.nome)}</span><b>${curto(p.v)}</b></div><div class="mini"><i style="width:${(f * 100).toFixed(1)}%;background:${p.cor}"></i></div><div class="p">${pc(f, 1)}</div></div>`; });
+  return h + `</div></div><div class="sub" style="margin:10px 0 0;text-align:center">Total ${curto(tot)}</div>`;
+}
+function partesDesp(t){ return DS.map(d => ({nome: d.nome, cor: d.cor, v: t.cDe[d.id] || 0})); }
+
+// ---------- cartões ----------
+function cardAplic(t, titulo){
+  const serie = acumulado(t), ult = serie[serie.length - 1], ant = serie[serie.length - 2];
+  const falta = Math.max(META * t.receita - t.custo, 0);
+  let delta = '';
+  if (ult && ant && ult.pct != null && ant.pct != null){ const d = (ult.pct - ant.pct) * 100;
+    delta = `<span class="delta" style="color:${d >= 0 ? COR.verde : COR.verm}">${d >= 0 ? '▲' : '▼'} ${nf(Math.abs(d), 2)} p.p. vs ${MESES[mesDe(ant.id)]}</span>`; }
+  return `<div class="linha1"><div class="rot">${esc(titulo)}</div>${delta}</div>
+    <div class="v">${pc(t.pct)}</div>
+    <div class="meta">Meta 30% · ${falta > 0 ? `<b>faltam ${curto(falta)}</b>` : `<b style="color:var(--verde)">meta atingida</b>`}</div>
+    <div class="selo">${pc(t.pct == null ? null : t.pct / META, 1)} da meta cumprida</div>
+    <div class="grafico" data-graf="spark" style="margin-top:10px"></div>`;
+}
+function cardFarol(t){
+  const s = situ(t.pct), luz = c => `<i style="${c === s.c ? `background:${c};box-shadow:0 0 12px ${c}` : ''}"></i>`;
+  return `<div class="rot" style="margin-bottom:10px">Farol da Resolução 798</div><div class="farol"><div>
+    <div class="r2" style="margin-top:0">Aplicado</div><div class="num">${pc(t.pct)}</div>
+    <div class="r2">Meta</div><div style="font-size:15px;font-weight:600">30,00%</div>
+    <div class="r2">Situação</div><div class="st" style="color:${s.c}">${esc(s.t)}</div></div>
+    <div class="semaforo" aria-label="Situação: ${esc(s.t)}">${luz(COR.verm)}${luz(COR.ambar)}${luz(COR.verde)}</div></div>`;
+}
+function cardRC(t){
+  const f = t.receita ? Math.min(t.custo / t.receita, 1) : 0;
+  return `<div class="rot" style="margin-bottom:10px">Receita x custo finalístico</div>
+    <div class="nums"><div><div class="rot">Receita líquida</div><div class="v">${curto(t.receita)}</div></div><div><div class="rot">Custo finalístico</div><div class="v c">${curto(t.custo)}</div></div></div>
+    <div class="trilho"><i style="width:${(f * 100).toFixed(2)}%"></i><b style="left:calc(${META * 100}% - 1px)"></b></div>
+    <div class="t1">${pc(t.pct)} da receita aplicada</div><div class="t2">Meta: 30% da receita = ${curto(META * t.receita)}</div>`;
+}
+
+// ---------- telas ----------
+function inicio(){
+  const t = calc({ano: ANO}), s = situ(t.pct);
+  $('hero').innerHTML = `<h2>Painel de Aplicação Finalística</h2><div class="res">Resolução Cofen nº 798/2025</div>
+    <p class="txt">Acompanha a aplicação dos recursos nas atividades finalísticas do Coren-GO: Fiscalização, Processo Ético e Registro e Cadastro.</p>
+    <div class="rot">Aplicado em ${periodoTxt(t.ids)}</div>
+    <div class="grande"><span class="v">${pc(t.pct)}</span>${pill(s)}</div>
+    <div class="grande"><span class="s">${curto(t.custo)} de ${curto(t.receita)} de receita líquida</span></div>
+    <div class="trilho"><i style="width:${Math.min((t.pct || 0) / META, 1) * 100}%;background:${s.c}"></i></div>
+    <div class="leg">${pc((t.pct || 0) / META, 1)} da meta de 30% · faltam ${curto(Math.max(META * t.receita - t.custo, 0))}</div>`;
+  const desc = {fiscalizacao: 'Investimento na atividade de fiscalização.', etico: 'Investimento nos processos éticos.', registro: 'Investimento em registro e cadastro.'};
+  let h = '';
+  A.forEach(a => { const v = t.cAt[a.id] || 0;
+    h += `<button class="atalho" type="button" data-ir="${a.slug}"><div class="ico">${ICONES[a.slug] || ICONES.area}</div><div><div class="t">${esc(tituloArea(a).toUpperCase())}</div><div class="d">${esc(desc[a.slug] || 'Investimento na atividade.')}</div></div><div class="n">${curto(v)}<small>${pc(t.receita ? v / t.receita : null)} da receita</small></div></button>`; });
+  h += `<button class="atalho" type="button" data-ir="analise"><div class="ico">${ICONES.analise}</div><div><div class="t">ANÁLISE GERAL</div><div class="d">Resumo consolidado: farol, ponte até a meta e evolução mensal.</div></div><div class="n" style="color:${s.c}">${pc(t.pct)}<small>aplicado</small></div></button>`;
+  h += `<button class="atalho" type="button" data-ir="auditoria"><div class="ico">${ICONES.auditoria}</div><div><div class="t">AUDITORIA E CONFORMIDADE</div><div class="d">Cumprimento da Resolução 798, com filtros e narrativa.</div></div><div class="n" style="color:${s.c};font-size:13px">${esc(s.t)}<small>situação</small></div></button>`;
+  $('atalhos').innerHTML = h;
+}
+function area(){
+  const a = A.find(x => x.slug === areaSel) || A[0]; if (!a) return;
+  areaSel = a.slug;
+  $('abas').innerHTML = A.map(x => `<button type="button" data-area="${x.slug}" class="${x.slug === a.slug ? 'ativo' : ''}">${esc((AREA_INFO[x.slug] || {}).aba || x.nome)}</button>`).join('');
+  const todos = calc({ano: ANO, at: a.id});
+  const sel = $('a-mes');
+  sel.innerHTML = '<option value="">Todos os meses</option>' + todos.ids.map(id => `<option value="${id}">${MESES[mesDe(id)][0].toUpperCase() + MESES[mesDe(id)].slice(1)}/${anoDe(id)}</option>`).join('');
+  if (mesArea && !todos.ids.includes(mesArea)) mesArea = null;
+  sel.value = mesArea || '';
+  const t = mesArea ? calc({ano: ANO, at: a.id, mes: mesArea}) : todos;
+  const meses = t.ids.map(id => ({id, c: t.cMes[id] || 0}));
+  const n = meses.length, media = n ? t.custo / n : 0, ult = meses[n - 1], ant = meses[n - 2];
+  const maior = meses.reduce((m, x) => !m || x.c > m.c ? x : m, null), menor = meses.reduce((m, x) => !m || x.c < m.c ? x : m, null);
+  const varia = ult && ant && ant.c > 0 ? ult.c / ant.c - 1 : null;
+  const contrib = t.pct == null ? 0 : t.pct / META;
+  const tile = (r, v, s) => `<div class="tile"><div class="rot">${r}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  $('a-resumo').innerHTML = `<div class="topo-area"><div class="ico">${ICONES[a.slug] || ICONES.area}</div><div><div class="nome">${esc(tituloArea(a))}</div><div class="sub" style="margin:0">Resumo da área finalística · ${periodoTxt(t.ids)}</div></div></div>
+    <div class="rot">Total investido</div><div class="v">${curto(t.custo)}</div><div class="pr">${pc(t.pct)} da receita líquida</div>
+    <div class="trilho"><i style="width:${Math.min(contrib, 1) * 100}%"></i></div><div class="ct">contribui com ${pc(contrib, 1)} da meta de 30%</div>
+    <div class="tiles">${tile('Média mensal', curto(media), n + (n === 1 ? ' mês' : ' meses') + ' no período')}
+    ${tile('Último mês · ' + (ult ? ABREV[mesDe(ult.id)] : ''), ult ? curto(ult.c) : '—', varia == null ? 'sem mês anterior no filtro' : `<span style="color:${varia >= 0 ? COR.verde : COR.verm}">${varia >= 0 ? '▲' : '▼'} ${pc(Math.abs(varia), 1)}</span> vs ${MESES[mesDe(ant.id)]}`)}
+    ${tile('Maior mês', maior ? curto(maior.c) : '—', maior ? MESES[mesDe(maior.id)] : '')}
+    ${tile('Menor mês', menor ? curto(menor.c) : '—', menor ? MESES[mesDe(menor.id)] : '')}</div>`;
+  $('a-comp').innerHTML = rosca(partesDesp(t));
+  $('a-tit-mensal').textContent = 'Investimento mensal · ' + tituloArea(a);
+}
+function desenhaAreaMensal(el){
+  const a = A.find(x => x.slug === areaSel); if (!a) return;
+  const t = calc({ano: ANO, at: a.id}), cs = t.ids.map(id => t.cMes[id] || 0);
+  const maxV = Math.max(...cs), media = cs.length ? t.custo / cs.length : 0;
+  const W = larg(el), estreito = (W - 12) / (cs.length || 1) < 58;
+  const itens = t.ids.map((id, i) => ({rot: ABREV[mesDe(id)], v: cs[i], rotV: estreito ? nf(cs[i] / 1e3, 0) : mil(cs[i]), sub: pc(t.rMes[id] ? cs[i] / t.rMes[id] : null, estreito ? 1 : 2), destaque: mesArea ? id === mesArea : cs[i] === maxV}));
+  el.innerHTML = itens.length ? svgColunas(itens, W, {media, fmtMedia: curto(media), nota: estreito ? 'valores em R$ mil' : '', aria: 'Investimento mensal da área'}) : '<div class="vazio">Sem dados.</div>';
+}
+function analise(){
+  const t = calc({ano: ANO});
+  $('n-aplic').innerHTML = cardAplic(t, 'Aplicação finalística · acumulado');
+  $('n-farol').innerHTML = cardFarol(t);
+  $('n-rc').innerHTML = cardRC(t);
+  $('faixas').innerHTML = `<span><i style="background:${COR.verde}"></i>Conforme · 30% ou mais</span><span><i style="background:${COR.ambar}"></i>Em atenção · 25% a 30%</span><span><i style="background:${COR.verm}"></i>Abaixo da meta · menos de 25%</span>`;
+}
+function desenhaPonte(el){
+  const t = calc({ano: ANO});
+  const partes = A.map(a => ({rot: ({fiscalizacao: 'Fiscalização', etico: 'Proc. Éticos', registro: 'Registro'})[a.slug] || a.nome, rotC: ({fiscalizacao: 'Fiscal.', etico: 'Ético', registro: 'Registro'})[a.slug] || a.nome.slice(0, 8), valor: t.cAt[a.id] || 0, pp: t.receita ? (t.cAt[a.id] || 0) / t.receita * 100 : 0}));
+  partes.falta = Math.max(META * t.receita - t.custo, 0); partes.meta = META * t.receita;
+  el.innerHTML = svgPonte(partes, (t.pct || 0) * 100, larg(el));
+}
+function desenhaMensalMeta(el){ el.innerHTML = svgMensalMeta(acumulado(calc({ano: ANO})), larg(el)); }
+
+function opcoes(sel, lista, valor){
+  sel.innerHTML = lista.map(o => `<option value="${o[0]}">${esc(o[1])}</option>`).join('');
+  sel.value = valor == null ? '' : String(valor);
+  if (sel.value !== (valor == null ? '' : String(valor))) sel.value = '';
+}
+function filtrosAuditoria(){
+  const anos = [...new Set(R.map(r => anoDe(r.id)))].sort();
+  if (F.ano == null) F.ano = ANO;
+  opcoes($('f-ano'), anos.map(a => [a, String(a)]), F.ano);
+  const ids = [...new Set(R.map(r => r.id))].filter(id => anoDe(id) === F.ano).sort((a, b) => a - b);
+  const tris = [...new Set(ids.map(triDe))];
+  if (F.tri && !tris.includes(F.tri)) F.tri = null;
+  opcoes($('f-tri'), [['', 'Todos']].concat(tris.map(q => [q, q + 'º trimestre'])), F.tri);
+  const meses = ids.filter(id => !F.tri || triDe(id) === F.tri);
+  if (F.mes && !meses.includes(F.mes)) F.mes = null;
+  opcoes($('f-mes'), [['', 'Todos']].concat(meses.map(id => [id, MESES[mesDe(id)][0].toUpperCase() + MESES[mesDe(id)].slice(1)])), F.mes);
+  opcoes($('f-at'), [['', 'Todas']].concat(A.map(a => [a.id, tituloArea(a)])), F.at);
+  opcoes($('f-de'), [['', 'Todas']].concat(DS.map(d => [d.id, d.nome])), F.de);
+}
+function auditoria(){
+  filtrosAuditoria();
+  const t = calc(F), s = situ(t.pct);
+  const partes = [];
+  if (F.at) partes.push(tituloArea(A.find(a => a.id === F.at)));
+  if (F.de) partes.push((DS.find(d => d.id === F.de) || {}).nome);
+  $('f-desc').textContent = periodoTxt(t.ids) + (partes.length ? ' · ' + partes.join(' · ') : '');
+  $('u-aplic').innerHTML = cardAplic(t, 'Aplicação finalística · acumulado');
+  $('u-farol').innerHTML = cardFarol(t);
+  $('u-rc').innerHTML = cardRC(t);
+  $('u-comp').innerHTML = rosca(partesDesp(t));
+  const lista = A.filter(a => !F.at || a.id === F.at).map(a => ({a, v: t.cAt[a.id] || 0})).sort((x, y) => y.v - x.v);
+  $('u-areas').innerHTML = lista.map((x, i) => { const p = t.receita ? x.v / t.receita : 0;
+    return `<div class="area-l"><div class="ico">${ICONES[x.a.slug] || ICONES.area}</div><div><div class="n">${esc(tituloArea(x.a))}</div><div class="k">#${i + 1} em investimento</div>
+      <div class="v">${curto(x.v)}</div><div class="row"><b>${pc(p)} da receita</b><span>${pc(t.custo ? x.v / t.custo : null, 1)} do custo</span></div>
+      <div class="trilho"><i style="width:${Math.min(p / META, 1) * 100}%"></i></div><div class="ct">contribui com ${pc(p / META, 1)} da meta de 30%</div></div></div>`; }).join('') || '<div class="vazio">Sem dados.</div>';
+  const falta = META * t.receita - t.custo;
+  if (t.receita && partes.length){
+    $('u-narr').innerHTML = `Em <b>${esc(periodoTxt(t.ids))}</b>, o recorte <b>${esc(partes.join(' · '))}</b> somou <b>${brl(t.custo)}</b>, o que equivale a <b>${pc(t.pct)}</b> da Receita Corrente Líquida (${brl(t.receita)}). Isso contribui com <b>${pc(t.pct / META, 1)}</b> da meta de 30% da Resolução Cofen nº 798/2025. Para ver a situação geral, limpe os filtros de área e despesa.`;
+    return;
+  }
+  $('u-narr').innerHTML = t.receita ? `Em <b>${esc(periodoTxt(t.ids))}</b>, o Coren-GO aplicou <b>${pc(t.pct)}</b> da Receita Corrente Líquida em atividades finalísticas: <b>${brl(t.custo)}</b> de ${brl(t.receita)}. A Resolução Cofen nº 798/2025 pede no mínimo <b>30%</b>. `
+    + (falta > 0 ? `Para chegar à meta, faltam <b>${brl(falta)}</b>. ` : `A meta foi atingida, com <b>${brl(-falta)}</b> acima do mínimo. `)
+    + `Situação: <b style="color:${s.c}">${esc(s.t)}</b>.` : 'Sem dados para o filtro escolhido.';
+}
+
+// ---------- desenho dos gráficos que dependem da largura ----------
+function desenha(){
+  const tela = document.querySelector('.tela.ativa'); if (!tela) return;
+  tela.querySelectorAll('[data-graf]').forEach(el => {
+    const g = el.dataset.graf;
+    if (g === 'area-mensal') desenhaAreaMensal(el);
+    else if (g === 'ponte') desenhaPonte(el);
+    else if (g === 'mensal-meta') desenhaMensalMeta(el);
+    else if (g === 'gauge') el.innerHTML = svgGauge(calc(F).pct, larg(el));
+    else if (g === 'spark') el.innerHTML = svgSpark(acumulado(tela.id === 'tela-auditoria' ? calc(F) : calc({ano: ANO})), larg(el));
+  });
+}
+let tm; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(desenha, 150); });
+
+// ---------- navegação ----------
+function mostra(tela){
+  document.querySelectorAll('.tela').forEach(s => s.classList.toggle('ativa', s.id === 'tela-' + tela));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('ativo', b.dataset.tela === tela));
+  window.scrollTo(0, 0);
+}
+function rota(){
+  const h = location.hash.replace('#', '');
+  if (A.some(a => a.slug === h)){ if (areaSel !== h) mesArea = null; areaSel = h; area(); mostra('area'); }
+  else if (h === 'analise'){ analise(); mostra('analise'); }
+  else if (h === 'auditoria'){ auditoria(); mostra('auditoria'); }
+  else { inicio(); mostra('inicio'); }
+  desenha();
+}
+document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.tela, alvo = t === 'inicio' ? '' : (t === 'area' ? areaSel : t);
+  if (location.hash.replace('#', '') === alvo) rota(); else location.hash = alvo;
+}));
+$('atalhos').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) location.hash = b.dataset.ir; });
+$('abas').addEventListener('click', e => { const b = e.target.closest('[data-area]'); if (b) location.hash = b.dataset.area; });
+$('a-mes').addEventListener('change', e => { mesArea = e.target.value ? +e.target.value : null; area(); desenha(); });
+[['f-ano', 'ano'], ['f-tri', 'tri'], ['f-mes', 'mes'], ['f-at', 'at'], ['f-de', 'de']].forEach(([id, k]) =>
+  $(id).addEventListener('change', e => { F[k] = e.target.value ? +e.target.value : null; auditoria(); desenha(); }));
+$('f-limpar').addEventListener('click', () => { Object.assign(F, {ano: ANO, tri: null, mes: null, at: null, de: null}); auditoria(); desenha(); });
+document.querySelectorAll('[data-ico]').forEach(el => el.innerHTML = ICONES[el.dataset.ico] || '');
+window.addEventListener('hashchange', rota);
+
+// ---------- carga ----------
+function aplica(raw, origem){
+  prepara(raw);
+  const t = calc({ano: ANO});
+  $('subtitulo').textContent = 'Resolução Cofen nº 798/2025 · dados de ' + periodoTxt(t.ids);
+  $('origem').textContent = origem;
+  rota();
+}
+async function carrega(){
+  try {
+    if (typeof XLSX === 'undefined') throw new Error('leitor indisponível');
+    const r = await fetch(ARQUIVO + '?v=' + Date.now(), {cache: 'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const wb = XLSX.read(await r.arrayBuffer(), {type: 'array'});
+    const pega = n => wb.Sheets[n] ? XLSX.utils.sheet_to_json(wb.Sheets[n], {defval: null}) : [];
+    aplica({custos: pega('Fato_Custos'), receita: pega('Fato_Receita'), atividades: pega('Dim_Atividade'), despesas: pega('Dim_Despesa')},
+      'Dados lidos da planilha ' + ARQUIVO + ' em ' + new Date().toLocaleString('pt-BR') + '.');
+  } catch (e) {
+    aplica(DADOS_EMBUTIDOS, 'Sem acesso à planilha agora: mostrando a cópia de dezembro de 2026 guardada no painel.');
+  }
+}
+carrega();
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
