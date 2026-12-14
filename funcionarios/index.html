@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel dos Funcionários | Coren-GO</title>
+<meta name="theme-color" content="#0B2545">
+<meta name="description" content="Painel dos Funcionários do Coren-GO: comissionados x efetivos, regras do Cofen e do TCU.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#F2F5FA;color:#33445E;font-size:17px;line-height:1.45;padding-bottom:84px}
+header{background:#0B2545;color:#fff;padding:18px 18px 16px}
+header .k{font-size:12px;letter-spacing:.12em;color:#9FB3D1;font-weight:700}
+header h1{font-size:24px;line-height:1.2;margin-top:4px}
+header .s{font-size:15px;color:#C9D6EA;margin-top:2px}
+header .base{font-size:13px;color:#9FB3D1;margin-top:8px}
+main{max-width:760px;margin:0 auto;padding:16px 14px}
+section.pg{display:none}
+section.pg.on{display:block}
+h2{font-size:22px;color:#0B2545;margin:4px 2px 2px}
+.sub{font-size:15px;color:#5A6B85;margin:0 2px 14px}
+.card{background:#fff;border:1px solid #DDE3EC;border-top:6px solid #0F3D7A;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h3{font-size:18px;color:#0B2545;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #DDE3EC;border-top:6px solid #0F3D7A;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:4px}
+.kpi .l{font-size:13px;color:#5A6B85;font-weight:600}
+.kpi .n{font-size:34px;font-weight:700;color:#0B2545;line-height:1.05}
+.kpi .t{font-size:14px;color:#33445E}
+.kpi .m{font-size:13px;color:#5A6B85}
+.b{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:20px;white-space:nowrap}
+.ok{background:#E3F6EC;color:#0E6B3B}.fora{background:#FDE7E6;color:#A12620}.inf{background:#E6EEF8;color:#0F3D7A}
+.ef{background:#0F3D7A;color:#fff}.fo{background:#C9D3E3;color:#0B2545}.es{background:#E6EAF0;color:#33445E}
+.waffle{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:6px 0 10px}
+.waffle span{aspect-ratio:1;border-radius:5px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.ex{background:#F2F5FA;border-left:5px solid #0F3D7A;padding:10px 12px;font-size:15px;margin-top:10px}
+.key{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:6px 0}
+.key i{flex:0 0 16px;height:16px;border-radius:3px;margin-top:3px}
+.bar{margin:10px 0}
+.bar .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.bar .lab b{color:#0B2545;font-size:17px}
+.track{display:flex;height:26px;border-radius:6px;overflow:hidden;background:#EEF1F6}
+.track span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#0B2545;min-width:0}
+.track span.dk{color:#fff}
+.blk{border-left:4px solid #0F3D7A;padding:2px 0 2px 12px;margin:10px 0}
+.blk h4{font-size:16px;color:#0B2545;margin-bottom:4px}
+.li{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.f label{font-size:13px;font-weight:600;color:#5A6B85;display:block;margin-bottom:3px}
+select,input{width:100%;font-size:16px;padding:9px 10px;border:1px solid #C9D3E3;border-radius:8px;background:#fff;color:#0B2545}
+.full{grid-column:1/-1}
+.cnt{font-size:14px;color:#5A6B85;margin:4px 2px 8px}
+.pes{background:#fff;border:1px solid #DDE3EC;border-radius:12px;margin-bottom:8px}
+.pes button{all:unset;display:flex;width:100%;box-sizing:border-box;gap:10px;align-items:flex-start;padding:11px 12px;cursor:pointer}
+.pes button:focus-visible{outline:3px solid #0F3D7A;border-radius:12px}
+.pes .who{flex:1;min-width:0}
+.pes .who b{display:block;color:#0B2545;font-size:16px}
+.pes .who span{display:block;font-size:14px;color:#5A6B85}
+.pes .det{display:none;border-top:1px solid #EEF1F6;padding:10px 12px 12px;font-size:15px}
+.pes.open .det{display:block}
+.pes .det .eq{margin-top:8px}
+.pes .det .eq div{padding:4px 0;border-bottom:1px solid #F2F5FA;font-size:14px}
+.qa .q{font-size:18px;font-weight:700;color:#0B2545;margin-bottom:6px}
+.qa .r{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.qa .g{font-weight:600;color:#0B2545}
+.qa .n{font-size:13px;color:#5A6B85;margin-top:6px}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#0F3D7A;color:#fff;font-weight:700;font-size:15px;align-items:center;justify-content:center;margin-right:8px;vertical-align:1px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0B2545;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{color:#C9D6EA;text-decoration:none;text-align:center;font-size:13px;font-weight:600;padding:8px 2px;border-radius:10px}
+nav a.on{background:#fff;color:#0B2545}
+footer{max-width:760px;margin:0 auto;padding:4px 16px 24px;font-size:13px;color:#5A6B85}
+footer b{color:#0B2545}
+.aviso{background:#FFF4D6;color:#8A5A00;font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:12px;display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">COREN-GO</div>
+  <h1>Painel dos Funcionários</h1>
+  <div class="s">Comissionados x efetivos</div>
+  <div class="base" id="baseInfo"></div>
+</header>
+<main>
+  <div class="aviso" id="aviso">Mostrando a cópia de reserva dos dados (a planilha não pôde ser lida agora).</div>
+
+  <section class="pg" id="pg-estrategica">
+    <h2>Visão Estratégica</h2>
+    <p class="sub">As regras do Cofen e do TCU sobre cargos em comissão</p>
+    <div class="grid" id="eCards"></div>
+    <div class="card">
+      <h3>Quem ocupa os cargos em comissão</h3>
+      <div style="font-size:15px">Cada quadrado é um cargo em comissão ocupado</div>
+      <div class="waffle" id="waffle" role="img" aria-label="Quadrados dos cargos em comissão"></div>
+      <div class="leg"><span><i style="background:#0F3D7A"></i>Efetivo</span><span><i style="background:#F28B82"></i>De fora (falta para o TCU)</span><span><i style="background:#C9D3E3"></i>De fora</span></div>
+      <div class="ex" id="wExpl"></div>
+    </div>
+    <div class="card">
+      <h3>Pessoas em cada grupo</h3>
+      <div style="font-size:14px;color:#5A6B85">Efetivo = concursado. Função gratificada é um adicional pago a efetivos e não conta como cargo em comissão.</div>
+      <div id="grupos"></div>
+    </div>
+    <div class="card">
+      <h3>Leitura para a gestão</h3>
+      <div id="leitura"></div>
+    </div>
+  </section>
+
+  <section class="pg" id="pg-tatica">
+    <h2>Visão Tática</h2>
+    <p class="sub">Como as pessoas estão distribuídas pelas áreas</p>
+    <div class="grid" id="tCards"></div>
+    <div class="card">
+      <h3>Pessoas em cada área</h3>
+      <div class="leg"><span><i style="background:#0F3D7A"></i>Efetivos em cargo em comissão</span><span><i style="background:#3A6FB0"></i>Efetivos com função gratificada</span><span><i style="background:#7FA3D1"></i>Efetivos sem função</span><span><i style="background:#C9D3E3"></i>Comissionados de fora</span><span><i style="background:#E6EAF0"></i>Estagiária</span></div>
+      <div id="areas"></div>
+    </div>
+    <div class="card">
+      <h3>Cargos em comissão em cada área</h3>
+      <div class="leg"><span><i style="background:#0F3D7A"></i>Efetivo</span><span><i style="background:#C9D3E3"></i>De fora</span></div>
+      <div id="ccAreas"></div>
+      <div class="ex" id="ccExpl"></div>
+    </div>
+  </section>
+
+  <section class="pg" id="pg-operacional">
+    <h2>Visão Operacional</h2>
+    <p class="sub">Quem é quem e o que cada setor faz. Toque numa pessoa para ver o setor dela.</p>
+    <div class="f">
+      <div><label for="fArea">Área</label><select id="fArea"></select></div>
+      <div><label for="fGrupo">Grupo</label><select id="fGrupo"></select></div>
+      <div class="full"><label for="fNome">Buscar pelo nome</label><input id="fNome" type="search" placeholder="Digite um nome" autocomplete="off"></div>
+    </div>
+    <div class="cnt" id="cnt"></div>
+    <div id="lista"></div>
+  </section>
+
+  <section class="pg" id="pg-analista">
+    <h2>Analista</h2>
+    <p class="sub">Perguntas da gestão, respondidas com os dados do painel</p>
+    <div id="qas"></div>
+    <div class="card" style="border-top-width:4px"><h3 style="font-size:16px">Base das respostas</h3><div style="font-size:13px;color:#5A6B85">Relação de Empregados (Portal da Transparência, set/2026, com ajustes do Departamento Administrativo em 14/12/2026) · Caderno de Atribuições v2.0 · Res. Cofen 752/2024 · Acórdão 2.309/2025-TCU-Plenário · Edital 001/2010. As respostas são calculadas pelo painel e não substituem parecer jurídico.</div></div>
+  </section>
+</main>
+<footer>
+  Elaborado pelo <b>Departamento Administrativo / Controladoria do Coren-GO</b>.<br>
+  Fontes: Relação de Empregados (Portal da Transparência), Caderno de Atribuições das Unidades Funcionais v2.0, Res. Cofen 752/2024 e Acórdão 2.309/2025-TCU-Plenário.
+</footer>
+<nav aria-label="Páginas">
+  <a href="#estrategica" data-pg="estrategica">Estratégica</a>
+  <a href="#tatica" data-pg="tatica">Tática</a>
+  <a href="#operacional" data-pg="operacional">Operacional</a>
+  <a href="#analista" data-pg="analista">Analista</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const RESERVA = {"Pessoas": [{"Nome": "Adrielly Cristina da Cunha Martins", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 1", "Função atual": "Coordenadora de Atendimento", "Setor": "Setor de Atendimento ao Público", "Área": "Exercício Profissional"}, {"Nome": "Albania Thaisy Batista da Silva", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 4", "Função atual": "Chefe do Departamento de Gestão do Exercício Profissional", "Setor": "Departamento de Gestão do Exercício Profissional", "Área": "Exercício Profissional"}, {"Nome": "Ana Paula Alves de Souza", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 1", "Função atual": "Assessora de Eventos", "Setor": "Assessoria de Cerimonial e Eventos", "Área": "Presidência e Assessorias"}, {"Nome": "André Pereira da Silva", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Almoxarifado", "Setor": "Divisão de Materiais e Serviços", "Área": "Administrativo"}, {"Nome": "Angelica Oliveira Paula", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Chefe da Divisão de Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Arildo de Souza", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 5", "Função atual": "Chefe de Gabinete", "Setor": "Gabinete da Presidência", "Área": "Presidência e Assessorias"}, {"Nome": "Benedito Garcia Gomes", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Motorista", "Função atual": "Transporte", "Setor": "Divisão de Materiais e Serviços", "Área": "Administrativo"}, {"Nome": "Carla de Aquino Pereira", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Coordenadora de Telefonia", "Setor": "Departamento Administrativo", "Área": "Administrativo"}, {"Nome": "Célia Viana Franco", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Apoio à fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Christiane Moreira Souza", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Cleusa de Sousa Resende Mendes", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Cleuzeni Moraes de Paula", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 4", "Função atual": "Gerente Financeira", "Setor": "Departamento Financeiro", "Área": "Financeiro"}, {"Nome": "Daniella Cristina Salles", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 5", "Função atual": "Procuradora", "Setor": "Procuradoria-Geral", "Área": "Jurídico, Licitações e Contratos"}, {"Nome": "Deivid Pereira Gomes de Alencar", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 4", "Função atual": "Material e Patrimônio", "Setor": "Divisão de Materiais e Serviços", "Área": "Administrativo"}, {"Nome": "Deleon Fernandes de Sá", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Telefonista", "Função atual": "Telefonia", "Setor": "Departamento Administrativo", "Área": "Administrativo"}, {"Nome": "Diogo Freire da Silva", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 4", "Função atual": "Design", "Setor": "Assessoria de Design Gráfico", "Área": "Presidência e Assessorias"}, {"Nome": "Dorailde de Paula Alvarenga", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Chefe da Divisão de Dívida Ativa", "Setor": "Divisão de Dívida Ativa", "Área": "Financeiro"}, {"Nome": "Dylzeny Lopes", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Elviane de Castro Queiroz", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 4", "Função atual": "Assessoria Jurídica", "Setor": "Procuradoria-Geral", "Área": "Jurídico, Licitações e Contratos"}, {"Nome": "Elykerson Francisco Santos", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Pregoeiro", "Setor": "Comissão Permanente de Licitação", "Área": "Jurídico, Licitações e Contratos"}, {"Nome": "Ernandes Alves Neves", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Chefe do Departamento de TI", "Setor": "Departamento de Tecnologia da Informação", "Área": "Tecnologia da Informação"}, {"Nome": "Fernanda Joyce Alves Leite", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 1", "Função atual": "Secretaria do DGEP", "Setor": "Departamento de Gestão do Exercício Profissional", "Área": "Exercício Profissional"}, {"Nome": "Flávio Henrique Crispim Braga", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Coordenador de Apoio Administrativo e Logístico", "Setor": "Divisão de Materiais e Serviços", "Área": "Administrativo"}, {"Nome": "Giovanna da Silva Barros", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Giulia Serikaku Rossi", "Grupo": "Estagiária", "Vínculo": "Estagiária", "Cargo de origem": "Estagiária", "Função atual": "Estágio", "Setor": "A confirmar", "Área": "A confirmar"}, {"Nome": "Glayson Campos da Silva", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Assessor Administrativo", "Setor": "Departamento Administrativo", "Área": "Administrativo"}, {"Nome": "Janaina Rodrigues Duarte", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Função gratificada no Processo Ético", "Setor": "Divisão de Processos Éticos", "Área": "Exercício Profissional"}, {"Nome": "Josane Pires da Silva", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Chefe da Divisão de Gestão de Pessoas", "Setor": "Divisão de Gestão de Pessoas", "Área": "Administrativo"}, {"Nome": "Karla Rodrigues Cabral Louzada", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Katiane de Oliveira C. Gonçalves", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Coordenadora do Setor de Responsabilidade Técnica", "Setor": "Setor de Responsabilidade Técnica", "Área": "Exercício Profissional"}, {"Nome": "Kissia Raydes Rivas A. de Q. Miranda", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Luan Carlos Gomes Marques", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Coordenador da Divisão de Processos Éticos", "Setor": "Divisão de Processos Éticos", "Área": "Exercício Profissional"}, {"Nome": "Lucas Roriz Reis", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Advogado", "Função atual": "Jurídico", "Setor": "Procuradoria-Geral", "Área": "Jurídico, Licitações e Contratos"}, {"Nome": "Luzia Nogueira Reis Domingues", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Marcos Ricardo Vieira Gomes", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Chefe da Divisão de Protocolo e Arquivo", "Setor": "Divisão de Protocolo e Arquivo", "Área": "Administrativo"}, {"Nome": "Marcos Vinicius José Ribeiro", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeiro Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Maria de Jesus Alves Milhomens", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Copeira", "Função atual": "Copa", "Setor": "Divisão de Materiais e Serviços", "Área": "Administrativo"}, {"Nome": "Maria de Jesus Braga Pinto", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Chefe da Divisão de Registro e Cadastro", "Setor": "Divisão de Inscrição, Registro e Cadastro", "Área": "Exercício Profissional"}, {"Nome": "Marília Nogueira de Abreu", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Coordenadora do Setor de Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Mellany de Jesus S. Matos Modesto", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}, {"Nome": "Moisés Carlos Braga", "Grupo": "Efetivo com cargo em comissão", "Vínculo": "Efetivo", "Cargo de origem": "Digitalizador", "Função atual": "Ouvidor-Geral", "Setor": "Ouvidoria-Geral", "Área": "Controladoria e Ouvidoria"}, {"Nome": "Nivia Rosa da Silva", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 5", "Função atual": "Controladoria", "Setor": "Controladoria-Geral", "Área": "Controladoria e Ouvidoria"}, {"Nome": "Pedro Paulo Leal", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 3", "Função atual": "Licitação", "Setor": "Comissão Permanente de Licitação", "Área": "Jurídico, Licitações e Contratos"}, {"Nome": "Rafael Casemiro Bazilio", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Atendimento das Subseções", "Setor": "Subseções", "Área": "Exercício Profissional"}, {"Nome": "Rogério Matheus Barbosa", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 4", "Função atual": "Gestão de Contratos", "Setor": "Assessoria Técnica de Gestão de Contratos", "Área": "Jurídico, Licitações e Contratos"}, {"Nome": "Sthefanny Cristhina de Sousa", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 5", "Função atual": "Assessora Especial da Presidência", "Setor": "Assessoria Especial da Presidência", "Área": "Presidência e Assessorias"}, {"Nome": "Tânia Borges Dias", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Função gratificada no Departamento Financeiro", "Setor": "Departamento Financeiro", "Área": "Financeiro"}, {"Nome": "Thiago Moura Marra", "Grupo": "Efetivo com função gratificada", "Vínculo": "Efetivo", "Cargo de origem": "Assistente Administrativo", "Função atual": "Pregoeiro", "Setor": "Comissão Permanente de Licitação", "Área": "Jurídico, Licitações e Contratos"}, {"Nome": "Valéria Cardoso Guimarães", "Grupo": "Comissionado externo", "Vínculo": "Comissionado", "Cargo de origem": "Assessor Técnico Nível 3", "Função atual": "Assessoria de Gabinete", "Setor": "Gabinete da Presidência", "Área": "Presidência e Assessorias"}, {"Nome": "Vanessa da Silva Palandrani", "Grupo": "Efetivo sem função", "Vínculo": "Efetivo", "Cargo de origem": "Enfermeira Fiscal", "Função atual": "Fiscalização", "Setor": "Divisão de Fiscalização", "Área": "Exercício Profissional"}], "Setores": [{"Setor": "Gabinete da Presidência", "Subordinado a": "Presidência", "O que o setor faz": "Apoia a Presidência e a Diretoria: organiza as pautas das reuniões, prepara documentos e acompanha as iniciativas do planejamento estratégico.", "Área": "Presidência e Assessorias"}, {"Setor": "Assessoria Especial da Presidência", "Subordinado a": "Gabinete da Presidência", "O que o setor faz": "Assessora a Presidência nas funções políticas e administrativas e coordena ações prioritárias que envolvem várias áreas.", "Área": "Presidência e Assessorias"}, {"Setor": "Assessoria de Cerimonial e Eventos", "Subordinado a": "Gabinete da Presidência", "O que o setor faz": "Planeja e realiza as cerimônias e os eventos do Coren-GO e controla a agenda de eventos e os convites.", "Área": "Presidência e Assessorias"}, {"Setor": "Assessoria de Comunicação", "Subordinado a": "Presidência", "O que o setor faz": "Produz notícias, cuida das redes sociais, atende a imprensa e faz a comunicação interna.", "Área": "Presidência e Assessorias"}, {"Setor": "Assessoria de Design Gráfico", "Subordinado a": "Assessoria de Comunicação", "O que o setor faz": "Cria as peças visuais e os materiais gráficos e cuida da identidade visual do Coren-GO.", "Área": "Presidência e Assessorias"}, {"Setor": "Controladoria-Geral", "Subordinado a": "Presidência", "O que o setor faz": "Faz o controle interno: auditoria, análise das contas, do orçamento, das licitações e das despesas com pessoal.", "Área": "Controladoria e Ouvidoria"}, {"Setor": "Procuradoria-Geral", "Subordinado a": "Presidência", "O que o setor faz": "Faz a assessoria jurídica, representa o Coren-GO na Justiça, controla a legalidade dos atos e analisa contratos e editais.", "Área": "Jurídico, Licitações e Contratos"}, {"Setor": "Comissão Permanente de Licitação", "Subordinado a": "Procuradoria-Geral", "O que o setor faz": "Conduz as licitações: define a modalidade, prepara os editais e conduz as sessões públicas.", "Área": "Jurídico, Licitações e Contratos"}, {"Setor": "Assessoria Técnica de Gestão de Contratos", "Subordinado a": "Comissão Permanente de Licitação", "O que o setor faz": "Gerencia e acompanha os contratos, confere a regularidade dos fornecedores e analisa preços.", "Área": "Jurídico, Licitações e Contratos"}, {"Setor": "Ouvidoria-Geral", "Subordinado a": "Presidência", "O que o setor faz": "Recebe e trata sugestões, reclamações, elogios e pedidos de informação da sociedade.", "Área": "Controladoria e Ouvidoria"}, {"Setor": "Departamento Financeiro", "Subordinado a": "Gabinete da Presidência", "O que o setor faz": "Cuida das receitas, dos pagamentos, do orçamento, das contas bancárias e dos relatórios financeiros.", "Área": "Financeiro"}, {"Setor": "Divisão de Dívida Ativa", "Subordinado a": "Departamento Financeiro", "O que o setor faz": "Cobra os débitos dos profissionais: inscrição em dívida ativa, parcelamentos e execução fiscal.", "Área": "Financeiro"}, {"Setor": "Departamento Administrativo", "Subordinado a": "Gabinete da Presidência", "O que o setor faz": "Coordena pessoal, contratos, compras, patrimônio, serviços gerais e a comunicação administrativa (inclui a telefonia).", "Área": "Administrativo"}, {"Setor": "Divisão de Gestão de Pessoas", "Subordinado a": "Departamento Administrativo", "O que o setor faz": "Cuida da folha de pagamento, benefícios, admissões, desligamentos, ponto e pesquisa de clima.", "Área": "Administrativo"}, {"Setor": "Divisão de Materiais e Serviços", "Subordinado a": "Departamento Administrativo", "O que o setor faz": "Cuida do almoxarifado, patrimônio, compras, transporte, serviços gerais (copa) e terceirizados.", "Área": "Administrativo"}, {"Setor": "Divisão de Protocolo e Arquivo", "Subordinado a": "Departamento Administrativo", "O que o setor faz": "Recebe, registra e tramita documentos e processos e guarda o arquivo do Coren-GO.", "Área": "Administrativo"}, {"Setor": "Departamento de Tecnologia da Informação", "Subordinado a": "Gabinete da Presidência", "O que o setor faz": "Planeja e mantém os sistemas e a infraestrutura de tecnologia do Coren-GO.", "Área": "Tecnologia da Informação"}, {"Setor": "Departamento de Gestão do Exercício Profissional", "Subordinado a": "Gabinete da Presidência", "O que o setor faz": "Coordena a fiscalização, a inscrição e o registro e os processos éticos; divulga o Código de Ética.", "Área": "Exercício Profissional"}, {"Setor": "Divisão de Fiscalização", "Subordinado a": "Departamento de Gestão do Exercício Profissional", "O que o setor faz": "Planeja e faz a fiscalização do exercício da enfermagem nas instituições de saúde.", "Área": "Exercício Profissional"}, {"Setor": "Setor de Responsabilidade Técnica", "Subordinado a": "Divisão de Fiscalização", "O que o setor faz": "Atende os pedidos de Anotação de Responsabilidade Técnica e de registro de empresas e consultórios.", "Área": "Exercício Profissional"}, {"Setor": "Divisão de Inscrição, Registro e Cadastro", "Subordinado a": "Departamento de Gestão do Exercício Profissional", "O que o setor faz": "Cuida da inscrição, do registro e do cadastro de profissionais e empresas e da emissão de carteiras.", "Área": "Exercício Profissional"}, {"Setor": "Setor de Atendimento ao Público", "Subordinado a": "Divisão de Inscrição, Registro e Cadastro", "O que o setor faz": "Atende os profissionais: primeira inscrição, carteiras, transferências e cancelamentos.", "Área": "Exercício Profissional"}, {"Setor": "Divisão de Processos Éticos", "Subordinado a": "Departamento de Gestão do Exercício Profissional", "O que o setor faz": "Recebe e controla as denúncias e os processos ético-disciplinares e apoia relatores e comissões.", "Área": "Exercício Profissional"}, {"Setor": "Subseções", "Subordinado a": "Diretoria", "O que o setor faz": "Levam o atendimento do Coren-GO ao interior: inscrição, fiscalização e orientação aos profissionais.", "Área": "Exercício Profissional"}], "Metas": [{"Código": "TETO_COFEN", "Regra": "Teto de cargos em comissão", "Fonte": "Res. Cofen 752/2024, art. 3º", "Tipo": "Teto", "Meta": 0.5}, {"Código": "MIN_COFEN", "Regra": "Mínimo de efetivos em comissão (Cofen)", "Fonte": "Res. Cofen 752/2024, art. 4º", "Tipo": "Mínimo", "Meta": 0.3}, {"Código": "MIN_TCU", "Regra": "Mínimo de efetivos em comissão (TCU)", "Fonte": "Acórdão 2.309/2025-TCU-Plenário", "Tipo": "Mínimo", "Meta": 0.6}], "Locais": [{"Local": "Anápolis", "Pessoas": 1}, {"Local": "Rio Verde", "Pessoas": 1}, {"Local": "Sede (Goiânia)", "Pessoas": 45}, {"Local": "Teletrabalho (remoto)", "Pessoas": 1}, {"Local": "Valparaíso de Goiás", "Pessoas": 2}], "Info": [{"Campo": "Base", "Valor": "Relação de Empregados do Coren-GO — setembro/2026 (Portal da Transparência), com ajustes informados em 14/12/2026"}, {"Campo": "Atualizado em", "Valor": "14/12/2026"}]};
+const ARQ = 'BASE_FUNCIONARIOS.xlsx';
+const CE = 'Comissionado externo', ECC = 'Efetivo com cargo em comissão', EFG = 'Efetivo com função gratificada', ESF = 'Efetivo sem função', EST = 'Estagiária';
+const ROT = {[ECC]: 'Efetivos em cargo em comissão', [EFG]: 'Efetivos com função gratificada', [ESF]: 'Efetivos sem função', [CE]: 'Comissionados de fora', [EST]: 'Estagiária'};
+const COR = {[ECC]: '#0F3D7A', [EFG]: '#3A6FB0', [ESF]: '#7FA3D1', [CE]: '#C9D3E3', [EST]: '#E6EAF0'};
+const ORD = [ECC, EFG, ESF, CE, EST];
+const SEDE = 'Sede (Goiânia)', REMOTO = 'Teletrabalho (remoto)';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = x => Math.round(x * 100) + '%';
+const r6 = x => Math.round(x * 1e6) / 1e6;
+const cmp = (a, b) => a.localeCompare(b, 'pt-BR');
+let D;
+
+function calc(d) {
+  const P = d.Pessoas, M = {};
+  d.Metas.forEach(m => M[m['Código']] = Number(m.Meta));
+  const cnt = g => P.filter(p => p.Grupo === g).length;
+  const ef = P.filter(p => p['Vínculo'] === 'Efetivo').length;
+  const ext = cnt(CE), efcc = cnt(ECC), fg = cnt(EFG), sem = cnt(ESF), est = cnt(EST);
+  const cc = ext + efcc;
+  const mTeto = M.TETO_COFEN, mCof = M.MIN_COFEN, mTcu = M.MIN_TCU;
+  const pTeto = ef ? cc / ef : 0, pEf = cc ? efcc / cc : 0;
+  const maxCC = Math.floor(r6(mTeto * ef));
+  const acima = Math.max(0, cc - maxCC);
+  const precisa = Math.ceil(r6(mTcu * cc));
+  const faltam = Math.max(0, precisa - efcc);
+  const sTeto = pTeto <= mTeto ? 'OK' : 'Fora', sCof = pEf >= mCof ? 'OK' : 'Fora', sTcu = pEf >= mTcu ? 'OK' : 'Fora';
+  return {P, ef, ext, efcc, fg, sem, est, cc, mTeto, mCof, mTcu, pTeto, pEf, maxCC, acima, precisa, faltam, sTeto, sCof, sTcu, tot: P.length};
+}
+const badge = s => `<span class="b ${s === 'OK' ? 'ok' : 'fora'}">${s}</span>`;
+
+function estrategica(d, c) {
+  document.getElementById('eCards').innerHTML =
+    kpi(`Cofen · teto de ${pct(c.mTeto)}`, pct(c.pTeto), `${c.cc} cargos em comissão para ${c.ef} efetivos`, badge(c.sTeto) + ' ' + (c.acima > 0 ? `${c.acima} acima do teto (máximo ${c.maxCC})` : `Dentro do teto (máximo ${c.maxCC})`)) +
+    kpi(`Cofen · mínimo de ${pct(c.mCof)} de efetivos`, pct(c.pEf), `${c.efcc} efetivos nos ${c.cc} cargos em comissão`, badge(c.sCof) + ' Res. Cofen 752/2024') +
+    kpi(`TCU · mínimo de ${pct(c.mTcu)} de efetivos`, pct(c.pEf), `${c.efcc} efetivos nos ${c.cc} cargos em comissão`, badge(c.sTcu) + ' ' + (c.faltam > 0 ? `Faltam ${c.faltam} efetivos` : 'Meta cumprida')) +
+    kpi('Quadro de pessoal', c.tot, `${c.ef} efetivos · ${c.ext} de fora · ${c.est} ${c.est === 1 ? 'estagiária' : 'estagiárias'}`, 'Fonte: Portal da Transparência');
+  const ccP = c.P.filter(p => p.Grupo === ECC || p.Grupo === CE)
+    .sort((a, b) => (a.Grupo === ECC ? 0 : 1) - (b.Grupo === ECC ? 0 : 1) || cmp(a.Nome, b.Nome));
+  document.getElementById('waffle').innerHTML = ccP.map((p, i) => {
+    const cor = p.Grupo === ECC ? '#0F3D7A' : (i + 1 <= c.precisa ? '#F28B82' : '#C9D3E3');
+    return `<span style="background:${cor}" title="${esc(p.Nome)}"></span>`;
+  }).join('');
+  document.getElementById('wExpl').innerHTML =
+    `<div class="key"><i style="background:#0F3D7A"></i><span><b>Azul:</b> ocupado por servidor concursado (efetivo).</span></div>` +
+    `<div class="key"><i style="background:#C9D3E3"></i><span><b>Cinza:</b> ocupado por pessoa de fora, sem concurso.</span></div>` +
+    `<div class="key"><i style="background:#F28B82"></i><span><b>Vermelho-claro:</b> cargos que precisariam passar para concursados.</span></div>` +
+    `<div style="margin-top:6px">O TCU exige que pelo menos <b>${pct(c.mTcu)}</b> desses cargos fiquem com concursados. Hoje são <b>${c.efcc} de ${c.cc} (${pct(c.pEf)})</b>${c.faltam > 0 ? `: faltam <b>${c.faltam}</b>.` : ': a regra está cumprida.'}</div>`;
+  const maxG = Math.max(...ORD.map(g => c.P.filter(p => p.Grupo === g).length), 1);
+  document.getElementById('grupos').innerHTML = ORD.map(g => {
+    const n = c.P.filter(p => p.Grupo === g).length;
+    return `<div class="bar"><div class="lab"><span>${ROT[g]}</span><b>${n}</b></div><div class="track"><span style="width:${n / maxG * 100}%;background:${COR[g]}"></span></div></div>`;
+  }).join('');
+  document.getElementById('leitura').innerHTML =
+    `<div class="blk"><h4>Onde estamos</h4><div class="li">${badge(c.sTeto)}<span>Teto do Cofen: ${pct(c.pTeto)} (máximo ${pct(c.mTeto)})</span></div><div class="li">${badge(c.sCof)}<span>Mínimo do Cofen: ${pct(c.pEf)} (pede ${pct(c.mCof)})</span></div><div class="li">${badge(c.sTcu)}<span>Regra do TCU: ${pct(c.pEf)} (pede ${pct(c.mTcu)})</span></div></div>` +
+    `<div class="blk"><h4>O que seria preciso</h4><div>${c.faltam > 0 ? `<b>TCU:</b> ${c.precisa} dos ${c.cc} cargos em comissão com efetivos. Hoje são ${c.efcc}, faltam <b>${c.faltam}</b>.` : `<b>TCU:</b> regra cumprida (${c.efcc} de ${c.cc} cargos com efetivos).`}</div><div style="margin-top:4px">${c.acima > 0 ? `<b>Teto do Cofen:</b> com ${c.ef} efetivos, o máximo é ${c.maxCC} cargos em comissão. Hoje são ${c.cc}, <b>${c.acima}</b> a mais.` : `<b>Teto do Cofen:</b> dentro do limite (máximo ${c.maxCC}, hoje ${c.cc}).`}</div></div>` +
+    `<div class="blk"><h4>Contexto</h4><div>O TCU deu 90 dias, em outubro de 2025, para os conselhos se adequarem. O último concurso do Coren-GO foi em 2010, e o Conselho não tem Plano de Cargos e Salários.</div></div>`;
+}
+function kpi(l, n, t, m) { return `<div class="kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="t">${t}</div><div class="m">${m}</div></div>`; }
+
+function areasDe(c) {
+  const A = {};
+  c.P.filter(p => p['Área'] !== 'A confirmar').forEach(p => {
+    const a = A[p['Área']] ||= {nome: p['Área'], tot: 0, g: {}, ext: 0, efcc: 0};
+    a.tot++; a.g[p.Grupo] = (a.g[p.Grupo] || 0) + 1;
+    if (p.Grupo === CE) a.ext++; if (p.Grupo === ECC) a.efcc++;
+  });
+  return Object.values(A).map(a => ({...a, cc: a.ext + a.efcc}));
+}
+
+function tatica(d, c) {
+  const A = areasDe(c);
+  const setCom = new Set(c.P.map(p => p.Setor).filter(s => s !== 'A confirmar'));
+  const vagos = d.Setores.map(s => s.Setor).filter(s => !setCom.has(s));
+  const top = [...A].sort((a, b) => b.tot - a.tot)[0];
+  const topExt = [...A].sort((a, b) => b.ext - a.ext || a.cc - b.cc || cmp(b.nome, a.nome))[0];
+  const L = d.Locais.map(l => ({local: l.Local, n: Number(l.Pessoas)}));
+  const fora = L.filter(l => l.local !== SEDE).reduce((s, l) => s + l.n, 0);
+  const remoto = L.filter(l => l.local === REMOTO).reduce((s, l) => s + l.n, 0);
+  const cid = L.filter(l => l.local !== SEDE && l.local !== REMOTO).map(l => l.local).sort(cmp);
+  const txtFora = fora === 0 ? 'Todos na sede' : `${cid.length} ${cid.length === 1 ? 'cidade' : 'cidades'}${remoto > 0 ? ` e ${remoto} remoto` : ''}`;
+  document.getElementById('tCards').innerHTML =
+    kpi('Áreas do Coren-GO', A.length, `${setCom.size} de ${d.Setores.length} setores com pessoas`, vagos.length ? 'Sem ninguém: ' + esc(vagos.join(', ')) : 'Todos os setores têm pessoas') +
+    kpi('Maior área', top.tot, esc(top.nome), `${pct(top.tot / c.tot)} do quadro`) +
+    kpi('Mais cargos com pessoas de fora', `${topExt.ext} de ${topExt.cc}`, esc(topExt.nome), 'cargos em comissão com pessoas de fora') +
+    kpi('Fora da sede (Goiânia)', fora, txtFora, esc(cid.join(', ')));
+  const maxT = Math.max(...A.map(a => a.tot), 1);
+  document.getElementById('areas').innerHTML = [...A].sort((a, b) => b.tot - a.tot).map(a =>
+    `<div class="bar"><div class="lab"><span>${esc(a.nome)}</span><b>${a.tot}</b></div><div class="track" style="width:${a.tot / maxT * 100}%">` +
+    ORD.filter(g => a.g[g]).map(g => `<span class="${g === ECC || g === EFG ? 'dk' : ''}" style="flex:${a.g[g]};background:${COR[g]}">${a.g[g] >= 2 ? a.g[g] : ''}</span>`).join('') +
+    `</div></div>`).join('');
+  const comCC = A.filter(a => a.cc > 0).sort((a, b) => b.cc - a.cc);
+  const maxC = Math.max(...comCC.map(a => a.cc), 1);
+  document.getElementById('ccAreas').innerHTML = comCC.map(a =>
+    `<div class="bar"><div class="lab"><span>${esc(a.nome)}</span><b>${a.cc}</b></div><div class="track" style="width:${a.cc / maxC * 100}%">` +
+    (a.efcc ? `<span class="dk" style="flex:${a.efcc};background:#0F3D7A">${a.efcc}</span>` : '') +
+    (a.ext ? `<span style="flex:${a.ext};background:#C9D3E3">${a.ext}</span>` : '') + `</div></div>`).join('');
+  const semEf = comCC.filter(a => a.efcc === 0).sort((a, b) => cmp(a.nome, b.nome));
+  const qSem = semEf.reduce((s, a) => s + a.cc, 0);
+  document.getElementById('ccExpl').innerHTML =
+    `<div class="key"><i style="background:#0F3D7A"></i><span><b>Azul:</b> ocupado por concursado (efetivo).</span></div><div class="key"><i style="background:#C9D3E3"></i><span><b>Cinza:</b> ocupado por pessoa de fora, sem concurso.</span></div>` +
+    `<div style="margin-top:6px">${semEf.length === 0 ? 'Todas as áreas têm pelo menos um efetivo em cargo em comissão.' : `Em ${semEf.map(a => '<b>' + esc(a.nome) + '</b>').join(' e ')}, ${qSem === 1 ? 'o único cargo em comissão não está com efetivo.' : `nenhum dos ${qSem} cargos em comissão está com efetivo.`}`}</div>`;
+}
+
+function operacional(d, c) {
+  const S = {}; d.Setores.forEach(s => S[s.Setor] = s);
+  const fA = document.getElementById('fArea'), fG = document.getElementById('fGrupo'), fN = document.getElementById('fNome');
+  const areas = [...new Set(c.P.map(p => p['Área']))].sort(cmp);
+  fA.innerHTML = '<option value="">Todas</option>' + areas.map(a => `<option>${esc(a)}</option>`).join('');
+  fG.innerHTML = '<option value="">Todos</option>' + ORD.map(g => `<option value="${esc(g)}">${ROT[g]}</option>`).join('');
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const desenha = () => {
+    const a = fA.value, g = fG.value, n = norm(fN.value.trim());
+    const L = c.P.filter(p => (!a || p['Área'] === a) && (!g || p.Grupo === g) && (!n || norm(p.Nome).includes(n))).sort((x, y) => cmp(x.Nome, y.Nome));
+    document.getElementById('cnt').textContent = L.length === 1 ? '1 pessoa' : `${L.length} pessoas`;
+    document.getElementById('lista').innerHTML = L.map((p, i) => {
+      const v = p['Vínculo'], cls = v === 'Efetivo' ? 'ef' : (v === 'Comissionado' ? 'fo' : 'es'), rot = v === 'Comissionado' ? 'De fora' : v;
+      const s = S[p.Setor];
+      const eq = c.P.filter(q => q.Setor === p.Setor).sort((x, y) => cmp(x.Nome, y.Nome));
+      return `<div class="pes"><button aria-expanded="false" aria-controls="det${i}"><span class="b ${cls}">${esc(rot)}</span><span class="who"><b>${esc(p.Nome)}</b><span>${esc(p['Função atual'])}</span><span>${esc(p.Setor)}</span></span></button>` +
+        `<div class="det" id="det${i}">${s ? `<div style="font-size:13px;color:#5A6B85">Área: ${esc(s['Área'])} · Subordinado a: ${esc(s['Subordinado a'])}</div><div class="ex">${esc(s['O que o setor faz'])}</div>` : '<div class="ex">Setor ainda não informado.</div>'}` +
+        `<div class="eq"><b style="color:#0B2545">Quem trabalha aqui (${eq.length})</b>${eq.map(q => `<div><b>${esc(q.Nome)}</b> · ${esc(q['Função atual'])}</div>`).join('')}</div></div></div>`;
+    }).join('') || '<div class="card">Ninguém encontrado com esses filtros.</div>';
+  };
+  fA.onchange = fG.onchange = desenha; fN.oninput = desenha;
+  document.getElementById('lista').onclick = e => {
+    const b = e.target.closest('.pes button'); if (!b) return;
+    const box = b.parentElement, open = box.classList.toggle('open'); b.setAttribute('aria-expanded', open);
+  };
+  desenha();
+}
+
+function analista(d, c) {
+  const A = areasDe(c).filter(a => a.ext > 0).sort((a, b) => b.ext - a.ext || cmp(a.nome, b.nome));
+  const top3 = A.slice(0, 3), resto = c.ext - top3.reduce((s, a) => s + a.ext, 0);
+  const anos = new Date().getFullYear() - 2010;
+  const Q = [
+    ['Estamos cumprindo a regra do TCU?', `<span class="b ${c.sTcu === 'OK' ? 'ok' : 'fora'}">${c.sTcu === 'OK' ? 'Sim' : 'Não'}</span><span class="g">${pct(c.pEf)} dos cargos em comissão estão com efetivos.</span>`,
+      `O TCU pede pelo menos ${pct(c.mTcu)}. Hoje são ${c.efcc} de ${c.cc} cargos; o mínimo seria ${c.precisa}.${c.faltam > 0 ? ` Faltam <b>${c.faltam}</b> efetivos.` : ' A regra está cumprida.'}`,
+      'Acórdão 2.309/2025-TCU-Plenário, com prazo de 90 dias a partir de outubro de 2025.'],
+    ['E as regras do Cofen?', '',
+      `<div class="li">${badge(c.sTeto)}<span><b>Teto de ${pct(c.mTeto)}:</b> ${c.cc} cargos em comissão para ${c.ef} efetivos (${pct(c.pTeto)}). ${c.acima > 0 ? `O máximo seria ${c.maxCC}, então há ${c.acima} a mais.` : `Dentro do limite (máximo ${c.maxCC}).`}</span></div><div class="li">${badge(c.sCof)}<span><b>Mínimo de ${pct(c.mCof)} de efetivos:</b> hoje são ${pct(c.pEf)}.</span></div>`,
+      'Resolução Cofen nº 752/2024, arts. 3º e 4º.'],
+    ['Onde estão os comissionados de fora?', `<span class="b inf">${c.ext} ${c.ext === 1 ? 'pessoa' : 'pessoas'}</span><span class="g">ocupam cargos em comissão sem ser efetivas.</span>`,
+      top3.map(a => `${esc(a.nome)}: <b>${a.ext}</b>`).join(' · ') + (resto > 0 ? ` · outras áreas: <b>${resto}</b>` : ''),
+      'O detalhe por área está na página Tática.'],
+    ['Quantos efetivos não ocupam cargo em comissão?', `<span class="b inf">${c.sem + c.fg} efetivos</span><span class="g">${c.sem} sem função e ${c.fg} com função gratificada.</span>`,
+      c.faltam > 0 ? `Para chegar aos ${pct(c.mTcu)} do TCU, seriam precisos mais ${c.faltam} efetivos nos cargos em comissão.` : 'A regra do TCU já está cumprida.',
+      'Mostra só o tamanho do grupo. Não avalia perfil nem interesse de cada pessoa.'],
+    ['Há quanto tempo não há concurso?', `<span class="b inf">${anos} anos</span><span class="g">O último concurso foi em 2010.</span>`,
+      'O Edital 001/2010 (UFG) abriu 19 vagas e valia por até 4 anos, ou seja, venceu no máximo em 2015. O Coren-GO também não tem Plano de Cargos e Salários.',
+      'Fonte: Edital de Abertura nº 001/2010.'],
+    ['Quais são os caminhos para se adequar?', '',
+      '1. Nomear efetivos do quadro para cargos em comissão.<br>2. Reduzir o número de cargos de livre nomeação.<br>3. Abrir concurso para ampliar o quadro efetivo.',
+      'O TCU aponta que a adequação pode exigir concurso. A escolha do caminho é da gestão; o painel não indica qual seguir.']
+  ];
+  document.getElementById('qas').innerHTML = Q.map((q, i) => `<div class="card qa"><div class="q"><span class="num">${i + 1}</span>${q[0]}</div>${q[1] ? `<div class="r">${q[1]}</div>` : ''}<div>${q[2]}</div><div class="n">${q[3]}</div></div>`).join('');
+}
+
+function mostra() {
+  const pg = (location.hash || '#estrategica').slice(1);
+  const ok = ['estrategica', 'tatica', 'operacional', 'analista'].includes(pg) ? pg : 'estrategica';
+  document.querySelectorAll('section.pg').forEach(s => s.classList.toggle('on', s.id === 'pg-' + ok));
+  document.querySelectorAll('nav a').forEach(a => { a.classList.toggle('on', a.dataset.pg === ok); a.toggleAttribute('aria-current', a.dataset.pg === ok); });
+  window.scrollTo(0, 0);
+}
+
+function monta(d, reserva) {
+  D = d; const c = calc(d);
+  const base = (d.Info || []).find(i => i.Campo === 'Base');
+  document.getElementById('baseInfo').textContent = base ? 'Base: ' + base.Valor : '';
+  document.getElementById('aviso').style.display = reserva ? 'block' : 'none';
+  estrategica(d, c); tatica(d, c); operacional(d, c); analista(d, c); mostra();
+}
+
+async function inicia() {
+  try {
+    if (typeof XLSX === 'undefined') throw new Error('sem leitor');
+    const r = await fetch(ARQ, {cache: 'no-cache'});
+    if (!r.ok) throw new Error('sem planilha');
+    const wb = XLSX.read(await r.arrayBuffer(), {type: 'array'});
+    const ler = n => XLSX.utils.sheet_to_json(wb.Sheets[n], {defval: ''});
+    const d = {Pessoas: ler('Pessoas'), Setores: ler('Setores'), Metas: ler('Metas'), Locais: ler('Locais'), Info: ler('Info')};
+    if (!d.Pessoas.length || !d.Metas.length) throw new Error('planilha vazia');
+    monta(d, false);
+  } catch (e) { monta(RESERVA, true); }
+}
+window.addEventListener('hashchange', mostra);
+inicia();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
