@@ -91,3 +91,26 @@ Arquivos:
 Como atualizar: acrescente o novo trimestre na planilha do Power BI (mesmas abas e colunas) e envie o arquivo
 **Coren_GO_70_Itens_Modelado.xlsx**, com o mesmo nome, para a pasta `radar` (Add file → Upload files → Commit changes).
 O site não mostra o e-mail nem o nome da chefia (itens 2 e 3 do relatório).
+
+## Painel do Atendimento (pasta `atendimento/`)
+
+Como o público avalia o atendimento do Coren-GO, a partir das avaliações do AVAT (iniciativa 31 do PPA 2025–2027).
+Endereço: `https://glaysoncampos.github.io/ppa-coren-go/atendimento/`
+
+- **Estratégica**: satisfação, Tudo Ótimo, nota média, avaliações por mês, 1º x 2º semestre e o que a nova gestão precisa saber. Link: `#estrategica`.
+- **Tática**: filtro de mês, as 4 perguntas, resultado por setor, horário das avaliações e o que as chefias precisam saber. Link: `#tatica`.
+- **Sobre**: de onde vêm os números, como ler e privacidade. Link: `#sobre`.
+
+Arquivos:
+
+- `atendimento/index.html` — o painel. Lê `atendimento/BASE_ATENDIMENTO.xlsx` e traz uma cópia de reserva dos dados embutida.
+- `atendimento/BASE_ATENDIMENTO.xlsx` — versão **pública** da base do Power BI (abas `Avaliacoes` e `Info`), só com as avaliações válidas.
+- `atendimento/manifest.json`, `atendimento/sw.js` — instalação como app e uso sem internet.
+
+Privacidade: o site não mostra nomes de atendentes, guichês, horário exato nem comentários do público. Setores com menos
+de 30 avaliações no ano aparecem juntos em "Outros setores". A página Operacional do Power BI (com nomes) é só de uso interno.
+
+Como atualizar: peça ao Claude (projeto "Transição 2027 · DADM/Controladoria") a versão pública da nova base e envie o arquivo
+**BASE_ATENDIMENTO.xlsx**, com o mesmo nome, para a pasta `atendimento` (Add file → Upload files → Commit changes).
+Nunca envie para cá a planilha do Power BI, que tem nomes e comentários.
+

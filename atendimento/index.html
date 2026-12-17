@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel do Atendimento | Coren-GO</title>
+<meta name="theme-color" content="#0B2545">
+<meta name="description" content="Painel do Atendimento do Coren-GO: como o público avalia o atendimento (avaliações do AVAT).">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#F2F5FA;color:#33445E;font-size:17px;line-height:1.45;padding-bottom:84px}
+header{background:#0B2545;color:#fff;padding:18px 18px 16px}
+header .k{font-size:12px;letter-spacing:.12em;color:#9FB3D1;font-weight:700}
+header h1{font-size:24px;line-height:1.2;margin-top:4px}
+header .s{font-size:15px;color:#C9D6EA;margin-top:2px}
+header .base{font-size:13px;color:#9FB3D1;margin-top:8px}
+main{max-width:760px;margin:0 auto;padding:16px 14px}
+section.pg{display:none}
+section.pg.on{display:block}
+h2{font-size:22px;color:#0B2545;margin:4px 2px 2px}
+.sub{font-size:15px;color:#5A6B85;margin:0 2px 14px}
+.card{background:#fff;border:1px solid #DDE3EC;border-top:6px solid #0F3D7A;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h3{font-size:18px;color:#0B2545;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #DDE3EC;border-top:6px solid #0F3D7A;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:3px}
+.kpi.fraco{border-top-color:#B54708}
+.kpi .l{font-size:13px;color:#5A6B85;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kpi .n{font-size:32px;font-weight:700;color:#0B2545;line-height:1.1}
+.kpi .n small{font-size:16px;color:#5A6B85;font-weight:600}
+.kpi .t{font-size:14px;color:#33445E}
+.kpi .m{font-size:13px;font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:#FEF0E1;color:#B54708;padding:1px 8px;border-radius:20px;text-transform:none;letter-spacing:0;margin-left:4px;vertical-align:1px}
+.ex{background:#F2F5FA;border-left:5px solid #0F3D7A;padding:9px 12px;font-size:14px;margin:4px 0 10px}
+.mini{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#EEF1F6;margin:6px 0 2px}
+.mini span{display:block;min-width:0}
+.lin{display:grid;grid-template-columns:44px 1fr 44px 72px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #F0F3F7;font-size:15px}
+.lin:last-child{border-bottom:0}
+.lin .m1{font-weight:700;color:#0B2545}
+.lin .q{text-align:right;font-weight:600;color:#5A6B85}
+.lin .p{text-align:right;font-weight:700}
+.trk{height:16px;background:#EEF1F6;border-radius:8px;overflow:hidden}
+.trk span{display:block;height:100%;background:#8FA8C8;border-radius:8px}
+.cab{display:grid;grid-template-columns:44px 1fr 44px 72px;gap:8px;font-size:12px;font-weight:700;color:#5A6B85;text-transform:uppercase;letter-spacing:.04em;padding-bottom:4px;border-bottom:1px solid #DDE3EC}
+.cab .r{text-align:right;white-space:nowrap}
+.sem{display:flex;align-items:flex-end;gap:14px;margin:6px 0 4px}
+.sem .rot{font-size:13px;font-weight:600;color:#5A6B85}
+.sem .num{font-size:36px;font-weight:700;color:#0B2545;line-height:1.05}
+.sem .antes{color:#8FA3BF}
+.sem .seta{font-size:26px;color:#8FA3BF;padding-bottom:4px}
+.pil{display:inline-block;font-size:14px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:6px}
+.baixa{background:#FDECEA;color:#B42318}.alta{background:#E7F5EC;color:#1E7B46}.neutra{background:#EEF1F6;color:#5A6B85}
+.div{height:1px;background:#E1E7EF;margin:12px 0}
+.blk{border-left:5px solid #0F3D7A;padding:2px 0 2px 12px;margin:12px 0}
+.blk h4{font-size:16px;color:#0B2545;margin-bottom:3px}
+.blk p{font-size:15px}
+.set{padding:9px 0;border-bottom:1px solid #F0F3F7}
+.set:last-child{border-bottom:0}
+.set .top{display:flex;justify-content:space-between;gap:8px;font-size:16px}
+.set .top b{color:#0B2545}
+.set .top .p{font-weight:700;color:#0B2545}
+.set .bt{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:14px;color:#5A6B85}
+.set .bt .trk{flex:1}
+.set .cmp{font-size:14px;font-weight:600;margin-top:4px}
+.f{margin-bottom:12px}
+.f label{font-size:13px;font-weight:700;color:#5A6B85;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+select{width:100%;font-size:16px;padding:10px;border:1px solid #C9D3E3;border-radius:8px;background:#fff;color:#0B2545}
+.dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.dl b{color:#0B2545;text-align:right}
+ul.reg{padding-left:18px;font-size:15px}
+ul.reg li{margin:5px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0B2545;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{color:#C9D6EA;text-decoration:none;text-align:center;font-size:14px;font-weight:600;padding:9px 2px;border-radius:10px}
+nav a.on{background:#fff;color:#0B2545}
+footer{max-width:760px;margin:0 auto;padding:4px 16px 24px;font-size:13px;color:#5A6B85}
+footer b{color:#0B2545}
+.aviso{background:#FFF4D6;color:#8A5A00;font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:12px;display:none}
+.vazio{font-size:15px;color:#5A6B85;padding:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">COREN-GO</div>
+  <h1>Painel do Atendimento</h1>
+  <div class="s">Como o público avalia o atendimento</div>
+  <div class="base" id="baseInfo"></div>
+</header>
+<main>
+  <div class="aviso" id="aviso">Mostrando a cópia de reserva dos dados (a planilha não pôde ser lida agora).</div>
+
+  <section class="pg" id="pg-estrategica">
+    <h2>Visão Estratégica</h2>
+    <p class="sub">Resultado do ano · só avaliações válidas (sem repetidas e sem testes)</p>
+    <div class="grid" id="eCards"></div>
+    <div class="card">
+      <h3>Avaliações por mês e % com tudo Ótimo</h3>
+      <div class="ex">Como ler: a barra mostra quantas avaliações houve no mês; a porcentagem mostra quantas deram Ótimo nas 4 perguntas.</div>
+      <div class="cab"><span>Mês</span><span>Avaliações</span><span></span><span class="r">Tudo Ótimo</span></div>
+      <div id="eMeses"></div>
+    </div>
+    <div class="card">
+      <h3>1º semestre x 2º semestre</h3>
+      <p class="sub" id="eSemNota" style="margin:0 0 4px"></p>
+      <div id="eSem"></div>
+    </div>
+    <div class="card">
+      <h3>O que a nova gestão precisa saber</h3>
+      <div id="eLeitura"></div>
+    </div>
+  </section>
+
+  <section class="pg" id="pg-tatica">
+    <h2>Visão Tática</h2>
+    <p class="sub">Onde o atendimento vai bem e onde precisa melhorar</p>
+    <div class="f"><label for="fMes">Filtrar por mês</label><select id="fMes"></select></div>
+    <div class="grid" id="tCards"></div>
+    <div class="card">
+      <h3>Resultado por setor</h3>
+      <div class="ex">Como ler: a barra mostra quantas avaliações o setor recebeu; à direita, o % com tudo Ótimo. Setores com menos de 30 avaliações no ano aparecem juntos em "Outros setores".</div>
+      <div id="tSetores"></div>
+    </div>
+    <div class="card">
+      <h3>Horário das avaliações</h3>
+      <div class="ex">Como ler: a barra mostra quantas avaliações houve em cada hora; à direita, o % de Ótimo no tempo de espera (só com 20 avaliações ou mais na hora).</div>
+      <div class="cab"><span>Hora</span><span>Avaliações</span><span></span><span class="r">Espera</span></div>
+      <div id="tHoras"></div>
+    </div>
+    <div class="card">
+      <h3>O que as chefias precisam saber</h3>
+      <div id="tLeitura"></div>
+    </div>
+  </section>
+
+  <section class="pg" id="pg-sobre">
+    <h2>Sobre o painel</h2>
+    <p class="sub">De onde vêm os números e como ler</p>
+    <div class="card">
+      <h3>O que é</h3>
+      <p>Depois de ser atendido, o público avalia o atendimento do Coren-GO no AVAT (no celular ou no balcão), respondendo 4 perguntas: <b>Atendimento prestado</b>, <b>Dúvidas sanadas</b>, <b>Tempo de espera</b> e <b>Compreensão do atendente</b>. Cada resposta vai de Péssimo a Ótimo.</p>
+      <p style="margin-top:8px">O AVAT é a iniciativa 31 do PPA 2025–2027 ("Avaliação do atendimento").</p>
+    </div>
+    <div class="card">
+      <h3>Números da base</h3>
+      <div class="dl" id="sBase"></div>
+    </div>
+    <div class="card">
+      <h3>Como ler os números</h3>
+      <ul class="reg">
+        <li><b>Satisfação:</b> respostas Ótimo ou Bom, nas 4 perguntas.</li>
+        <li><b>Tudo Ótimo:</b> avaliações com Ótimo nas 4 perguntas.</li>
+        <li><b>Nota média:</b> Ótimo = 5, Bom = 4, Regular = 3, Ruim = 2, Péssimo = 1.</li>
+        <li><b>Regular ou pior:</b> respostas Regular, Ruim ou Péssimo.</li>
+        <li><b>Repetidas:</b> avaliações iguais em tudo a uma anterior (mesmo dia, minuto, setor e notas). Parecem clique repetido e ficam fora das contas.</li>
+        <li><b>Teste:</b> registros de teste do sistema; ficam fora das contas.</li>
+        <li>Comparação entre semestres: só com 10 ou mais avaliações em cada semestre.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Privacidade</h3>
+      <p>Este site não mostra nomes de atendentes, guichês, horário exato nem os comentários do público. Os setores com menos de 30 avaliações no ano aparecem juntos em "Outros setores".</p>
+    </div>
+  </section>
+</main>
+<footer>
+  Elaborado pelo <b>Departamento Administrativo/Controladoria do Coren-GO</b>.<br>
+  <span id="fonte"></span>
+</footer>
+<nav>
+  <a href="#estrategica" data-pg="estrategica">Estratégica</a>
+  <a href="#tatica" data-pg="tatica">Tática</a>
+  <a href="#sobre" data-pg="sobre">Sobre</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const RESERVA = {"info":{"Base":"Avaliações do AVAT, 05/01/2026 a 16/12/2026","Ano":2026,"Primeira avaliação":"05/01/2026","Última avaliação":"16/12/2026","Registros no AVAT":1189,"Repetidas":103,"Teste":2,"Setores agrupados em Outros setores":"CRT, Fiscal de Plantão, Fiscalização, Não informado, Subseção Anápolis","Atualizado em":"17/12/2026"},"rows":[[1,9,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Negociação",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,4,5],[1,11,"Negociação",5,5,5,5],[1,12,"Negociação",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Negociação",4,4,5,4],[1,16,"Negociação",5,5,5,5],[1,7,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,15,"Negociação",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,12,"Negociação",5,5,5,5],[1,12,"Negociação",5,5,4,5],[1,12,"Negociação",5,5,5,5],[1,12,"Negociação",4,4,4,4],[1,12,"Negociação",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Negociação",5,5,5,5],[1,14,"Negociação",5,5,5,5],[1,14,"Negociação",5,4,4,4],[1,14,"Negociação",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Negociação",4,5,5,4],[1,15,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,17,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,12,"Negociação",4,4,4,4],[1,15,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Negociação",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Negociação",5,5,5,5],[1,10,"Negociação",5,5,5,5],[1,11,"Negociação",5,5,5,5],[1,12,"Negociação",5,5,5,5],[1,12,"Outros setores",5,5,5,5],[1,12,"Negociação",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Negociação",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,12,"Negociação",5,5,5,5],[1,12,"Negociação",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Negociação",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Negociação",5,5,5,5],[1,11,"Negociação",5,4,5,5],[1,12,"Negociação",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,7,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,15,"Negociação",5,5,5,5],[1,16,"Captura",1,5,4,4],[1,16,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,8,"Negociação",5,5,5,5],[1,8,"Captura",5,5,5,5],[1,9,"Captura",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,11,"Negociação",5,5,5,5],[1,12,"Atendimento",5,5,5,4],[1,12,"Outros setores",5,5,5,5],[1,14,"Captura",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,9,"Outros setores",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Outros setores",5,5,5,5],[1,10,"Outros setores",5,5,5,5],[1,11,"Outros setores",5,5,5,5],[1,11,"Captura",5,5,5,5],[1,11,"Outros setores",5,5,5,5],[1,11,"Outros setores",5,5,5,5],[1,11,"Outros setores",5,5,5,5],[1,11,"Negociação",5,5,5,5],[1,11,"Negociação",4,4,4,4],[1,11,"Atendimento",5,5,5,4],[1,11,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,4,5,5],[1,12,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,15,"Outros setores",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,7,"Captura",5,5,5,5],[1,7,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",4,4,4,4],[1,8,"Outros setores",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",4,4,4,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Negociação",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,11,"Outros setores",5,5,4,5],[1,11,"Captura",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,13,"Negociação",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",4,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Outros setores",4,4,4,4],[1,9,"Atendimento",5,5,5,5],[1,10,"Captura",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,13,"Captura",5,5,5,5],[1,13,"Captura",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,13,"Captura",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Captura",5,5,5,5],[1,14,"Atendimento",5,5,4,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,4,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,16,"Captura",5,5,5,5],[1,16,"Atendimento",5,5,5,5],[1,7,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Captura",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Captura",5,5,5,5],[1,9,"Atendimento",5,5,4,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Captura",5,5,5,5],[1,10,"Captura",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",4,4,4,4],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,4],[1,12,"Captura",4,5,5,5],[1,12,"Captura",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,15,"Captura",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,9,"Captura",5,5,5,5],[1,9,"Captura",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,4,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Negociação",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Captura",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",1,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,13,"Atendimento",4,4,4,4],[1,13,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,8,"Captura",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,8,"Atendimento",5,5,5,5],[1,9,"Outros setores",5,5,5,5],[1,9,"Captura",5,5,5,5],[1,9,"Atendimento",5,5,5,5],[1,10,"Captura",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,12,"Captura",5,5,5,5],[1,12,"Atendimento",4,4,4,4],[1,12,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,14,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[1,16,"Atendimento",3,5,5,4],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,10,"Atendimento",5,5,5,5],[1,11,"Atendimento",5,5,5,5],[1,12,"Atendimento",5,5,5,5],[1,13,"Atendimento",5,5,5,5],[1,14,"Captura",5,5,5,5],[1,14,"Atendimento",3,3,3,3],[1,15,"Atendimento",5,5,5,5],[1,15,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,16,"Captura",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Captura",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Captura",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,4,4,4],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Captura",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,16,"Captura",4,4,4,4],[2,16,"Negociação",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,7,"Atendimento",5,5,5,5],[2,7,"Atendimento",5,5,5,5],[2,7,"Atendimento",5,5,5,5],[2,8,"Negociação",5,5,5,5],[2,9,"Outros setores",3,5,5,5],[2,9,"Negociação",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,10,"Outros setores",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Negociação",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,4,4,4],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Negociação",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,7,"Atendimento",5,5,5,5],[2,7,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",4,4,4,4],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,4,5],[2,10,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,4,4,4],[2,13,"Atendimento",5,4,5,5],[2,13,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,5,3,5],[2,15,"Atendimento",5,5,5,5],[2,15,"Atendimento",2,2,2,2],[2,16,"Captura",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,10,"Outros setores",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,4,4,4],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,13,"Atendimento",4,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,4,5,4],[2,14,"Captura",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,17,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,4,5],[2,10,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,13,"Captura",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Atendimento",4,4,4,4],[2,14,"Outros setores",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,7,"Atendimento",5,5,5,5],[2,8,"Atendimento",4,4,4,4],[2,9,"Outros setores",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,4,3,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,12,"Outros setores",5,5,5,5],[2,15,"Captura",5,5,5,5],[2,15,"Atendimento",5,5,4,5],[2,15,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,8,"Negociação",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,9,"Negociação",5,5,5,5],[2,9,"Negociação",5,5,5,5],[2,11,"Negociação",5,5,5,5],[2,12,"Outros setores",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,13,"Outros setores",5,5,5,5],[2,14,"Negociação",5,5,5,5],[2,14,"Negociação",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,16,"Captura",5,5,5,4],[2,16,"Atendimento",5,5,5,5],[2,8,"Negociação",5,5,5,5],[2,10,"Captura",5,5,5,5],[2,11,"Negociação",5,5,5,5],[2,12,"Outros setores",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,14,"Captura",5,5,5,5],[2,14,"Negociação",4,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,10,"Outros setores",5,5,5,5],[2,11,"Captura",5,5,5,5],[2,11,"Atendimento",4,4,3,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Atendimento",5,4,5,5],[2,16,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,13,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,9,"Atendimento",5,5,5,5],[2,10,"Captura",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,14,"Atendimento",5,5,5,5],[2,15,"Negociação",5,5,5,5],[2,15,"Atendimento",5,5,5,5],[2,16,"Atendimento",5,5,5,5],[2,8,"Atendimento",5,5,5,5],[2,10,"Captura",5,5,5,5],[2,10,"Atendimento",5,5,5,5],[2,11,"Atendimento",5,5,5,5],[2,16,"Negociação",5,5,5,5],[2,8,"Captura",5,5,5,5],[2,9,"Outros setores",5,5,5,5],[2,10,"Captura",5,5,5,5],[2,12,"Negociação",5,5,5,5],[2,12,"Atendimento",5,5,5,5],[2,16,"Negociação",5,5,5,5],[2,16,"Negociação",5,5,5,5],[3,13,"Negociação",5,5,5,5],[3,15,"Atendimento",5,5,5,5],[3,7,"Atendimento",5,5,5,5],[3,8,"Atendimento",5,5,5,5],[3,8,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,11,"Atendimento",5,5,5,5],[3,11,"Atendimento",5,5,4,4],[3,11,"Negociação",5,5,5,5],[3,11,"Negociação",5,5,5,5],[3,11,"Outros setores",5,5,5,5],[3,13,"Atendimento",3,2,2,3],[3,13,"Outros setores",5,5,5,5],[3,14,"Atendimento",4,3,4,5],[3,15,"Atendimento",5,5,5,5],[3,8,"Atendimento",5,5,5,5],[3,8,"Captura",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,14,"Atendimento",5,5,4,5],[3,12,"Atendimento",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,14,"Atendimento",5,5,5,5],[3,15,"Atendimento",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,11,"Atendimento",5,5,5,5],[3,11,"Atendimento",5,4,4,4],[3,14,"Atendimento",5,5,5,5],[3,15,"Atendimento",5,5,5,5],[3,16,"Atendimento",5,5,5,5],[3,13,"Atendimento",5,5,5,5],[3,16,"Negociação",5,3,4,5],[3,10,"Outros setores",5,5,5,5],[3,11,"Captura",5,5,5,5],[3,11,"Atendimento",5,5,5,5],[3,13,"Atendimento",5,5,5,5],[3,14,"Captura",5,5,5,5],[3,14,"Captura",5,5,5,5],[3,7,"Atendimento",5,5,5,5],[3,8,"Outros setores",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,11,"Atendimento",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,13,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,15,"Atendimento",5,5,5,5],[3,8,"Captura",5,5,5,5],[3,11,"Negociação",5,5,5,5],[3,12,"Negociação",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,13,"Atendimento",5,5,5,5],[3,13,"Atendimento",5,5,5,5],[3,15,"Negociação",5,5,5,5],[3,16,"Atendimento",5,5,5,5],[3,7,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,11,"Negociação",5,5,5,5],[3,11,"Atendimento",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,15,"Atendimento",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,10,"Negociação",5,5,5,5],[3,15,"Atendimento",5,5,5,4],[3,8,"Atendimento",5,5,5,5],[3,13,"Atendimento",5,5,5,5],[3,8,"Captura",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,13,"Negociação",5,5,5,5],[3,15,"Atendimento",5,5,5,5],[3,17,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,9,"Atendimento",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,14,"Negociação",5,5,5,5],[3,14,"Negociação",5,5,5,5],[3,14,"Atendimento",5,5,5,5],[3,15,"Negociação",4,4,5,5],[3,11,"Atendimento",5,5,5,5],[3,12,"Atendimento",5,5,5,5],[3,14,"Atendimento",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,13,"Atendimento",1,5,5,4],[3,13,"Outros setores",5,5,5,5],[3,15,"Atendimento",5,5,5,5],[3,8,"Atendimento",5,5,5,5],[3,13,"Atendimento",5,5,5,5],[3,9,"Outros setores",5,5,5,5],[3,10,"Atendimento",5,5,5,5],[3,12,"Captura",5,5,5,5],[3,13,"Captura",5,5,5,5],[3,8,"Negociação",5,5,5,5],[3,9,"Outros setores",5,5,5,5],[3,11,"Captura",5,5,5,5],[3,16,"Outros setores",5,5,5,5],[3,12,"Negociação",5,5,5,5],[3,12,"Negociação",5,5,5,5],[3,14,"Captura",5,5,5,5],[3,8,"Captura",5,5,5,5],[3,8,"Atendimento",5,5,5,5],[3,14,"Outros setores",5,5,5,5],[4,7,"Atendimento",5,5,5,5],[4,9,"Negociação",5,5,5,5],[4,10,"Captura",5,5,5,5],[4,10,"Outros setores",5,5,5,5],[4,10,"Atendimento",5,5,5,5],[4,10,"Captura",5,5,5,5],[4,9,"Atendimento",5,5,5,5],[4,12,"Negociação",5,5,5,5],[4,16,"Atendimento",5,5,5,5],[4,16,"Atendimento",5,5,5,5],[4,16,"Atendimento",5,5,5,5],[4,10,"Captura",5,5,5,5],[4,12,"Negociação",5,5,5,5],[4,13,"Outros setores",5,5,5,5],[4,13,"Outros setores",4,4,4,5],[4,14,"Captura",5,5,5,5],[4,7,"Atendimento",5,5,5,5],[4,8,"Atendimento",5,5,5,5],[4,9,"Atendimento",5,5,5,5],[4,10,"Captura",5,5,5,5],[4,13,"Outros setores",5,5,5,5],[4,14,"Negociação",5,4,5,5],[4,14,"Negociação",5,5,5,5],[4,15,"Captura",5,5,5,5],[4,9,"Captura",5,5,5,5],[4,9,"Atendimento",5,5,5,5],[4,10,"Outros setores",5,5,5,5],[4,10,"Outros setores",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,9,"Atendimento",5,5,5,5],[4,9,"Atendimento",5,5,5,5],[4,11,"Atendimento",5,5,5,5],[4,11,"Atendimento",5,5,5,5],[4,15,"Atendimento",5,5,5,5],[4,16,"Atendimento",5,5,5,5],[4,16,"Atendimento",5,5,5,5],[4,16,"Atendimento",5,5,5,5],[4,16,"Atendimento",5,5,5,5],[4,8,"Negociação",5,5,5,5],[4,11,"Negociação",5,5,5,5],[4,14,"Atendimento",5,5,5,5],[4,10,"Atendimento",5,5,5,4],[4,12,"Atendimento",5,5,5,5],[4,13,"Atendimento",5,5,5,5],[4,14,"Atendimento",5,5,5,5],[4,15,"Atendimento",5,5,5,5],[4,9,"Outros setores",1,2,4,2],[4,10,"Atendimento",5,5,5,5],[4,10,"Atendimento",5,5,5,5],[4,11,"Atendimento",5,5,5,5],[4,14,"Atendimento",5,5,5,5],[4,14,"Atendimento",5,5,5,5],[4,9,"Atendimento",5,5,5,5],[4,10,"Captura",5,5,5,5],[4,13,"Captura",5,4,5,4],[4,11,"Atendimento",5,5,5,5],[4,12,"Captura",4,4,4,3],[4,13,"Atendimento",4,5,5,5],[4,13,"Atendimento",5,5,5,5],[4,15,"Atendimento",5,5,5,5],[4,12,"Atendimento",5,4,5,5],[4,12,"Captura",5,5,5,5],[4,12,"Negociação",5,5,5,5],[4,13,"Atendimento",5,3,5,5],[4,8,"Negociação",5,5,5,5],[4,16,"Captura",5,5,5,5],[4,7,"Atendimento",5,5,5,5],[4,9,"Captura",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,16,"Captura",5,5,5,5],[4,12,"Atendimento",5,5,5,5],[4,13,"Atendimento",5,5,5,5],[4,9,"Captura",5,5,5,5],[4,10,"Atendimento",5,5,5,5],[4,10,"Negociação",5,5,5,5],[4,11,"Captura",5,5,5,5],[4,13,"Captura",5,5,5,5],[5,11,"Atendimento",4,5,4,5],[5,13,"Atendimento",5,5,5,5],[5,14,"Atendimento",5,5,5,5],[5,14,"Negociação",5,5,5,5],[5,15,"Atendimento",5,5,5,5],[5,16,"Atendimento",5,5,5,5],[5,12,"Negociação",5,5,5,5],[5,12,"Negociação",5,5,5,5],[5,13,"Captura",5,5,5,5],[5,12,"Atendimento",5,5,5,5],[5,16,"Atendimento",5,5,5,5],[5,16,"Atendimento",5,5,5,5],[5,8,"Atendimento",5,5,5,5],[5,12,"Atendimento",5,5,5,5],[5,13,"Atendimento",5,5,5,5],[5,9,"Negociação",5,5,5,5],[5,10,"Negociação",5,5,5,5],[5,10,"Atendimento",5,5,5,5],[5,11,"Negociação",5,5,5,5],[5,11,"Negociação",5,5,5,5],[5,11,"Negociação",5,5,4,5],[5,12,"Atendimento",5,5,5,5],[5,14,"Negociação",5,5,5,5],[5,14,"Atendimento",5,5,5,5],[5,8,"Captura",5,5,5,5],[5,11,"Atendimento",5,5,5,5],[5,13,"Captura",5,5,5,5],[5,13,"Captura",5,4,4,5],[5,13,"Atendimento",5,5,5,5],[5,13,"Captura",5,4,5,5],[5,13,"Atendimento",5,5,5,5],[5,14,"Negociação",5,5,5,5],[5,14,"Captura",5,5,5,5],[5,14,"Outros setores",5,5,5,5],[5,9,"Negociação",5,5,5,5],[5,10,"Atendimento",5,5,5,5],[5,13,"Atendimento",5,5,5,5],[5,13,"Atendimento",5,5,5,5],[5,13,"Captura",5,5,5,5],[5,14,"Atendimento",5,5,5,5],[5,8,"Atendimento",5,5,5,5],[5,15,"Negociação",5,5,5,5],[5,13,"Atendimento",5,5,5,5],[5,14,"Captura",5,5,5,5],[5,13,"Captura",5,5,5,5],[5,14,"Atendimento",5,5,5,5],[5,15,"Atendimento",5,5,5,5],[5,11,"Atendimento",5,5,5,5],[5,8,"Atendimento",5,5,5,5],[5,8,"Captura",5,5,5,5],[5,10,"Atendimento",5,5,5,5],[5,10,"Atendimento",5,5,5,5],[5,10,"Captura",5,5,5,5],[5,14,"Captura",5,5,5,5],[5,14,"Atendimento",5,5,5,5],[5,9,"Atendimento",5,5,5,5],[6,16,"Atendimento",5,5,5,5],[6,14,"Atendimento",5,5,5,5],[6,9,"Atendimento",5,5,5,5],[6,14,"Atendimento",5,5,5,5],[6,13,"Captura",4,4,4,4],[6,9,"Atendimento",5,5,5,5],[6,11,"Captura",5,5,5,5],[6,12,"Atendimento",4,4,5,4],[6,14,"Captura",5,5,5,5],[6,15,"Atendimento",5,5,5,5],[6,16,"Atendimento",5,5,5,5],[6,10,"Atendimento",5,5,5,5],[6,14,"Atendimento",5,5,5,5],[6,16,"Negociação",5,5,5,5],[6,7,"Atendimento",5,5,5,5],[6,9,"Atendimento",5,5,5,5],[6,9,"Atendimento",5,5,5,5],[6,16,"Negociação",5,5,5,5],[6,9,"Negociação",5,3,5,4],[6,10,"Captura",5,5,5,5],[6,12,"Outros setores",5,5,4,5],[6,12,"Outros setores",5,5,5,5],[6,13,"Captura",5,5,5,5],[6,8,"Captura",5,5,5,5],[6,12,"Captura",5,5,5,5],[6,16,"Atendimento",5,5,5,5],[6,7,"Atendimento",5,5,5,5],[6,10,"Outros setores",5,5,5,5],[6,7,"Captura",5,5,5,5],[6,8,"Captura",5,5,5,5],[6,14,"Captura",5,5,5,5],[6,8,"Atendimento",5,5,5,5],[6,8,"Captura",5,5,5,5],[6,9,"Atendimento",5,5,5,5],[6,9,"Captura",5,5,5,5],[6,10,"Negociação",5,5,5,5],[6,11,"Atendimento",5,5,5,5],[6,12,"Atendimento",5,5,5,5],[6,8,"Captura",5,5,5,5],[6,9,"Atendimento",5,5,5,5],[6,10,"Captura",5,5,5,5],[6,12,"Atendimento",5,5,5,5],[6,13,"Atendimento",5,5,5,5],[6,8,"Negociação",5,5,5,5],[6,12,"Atendimento",5,5,5,5],[6,15,"Atendimento",5,4,5,5],[6,16,"Atendimento",5,5,5,5],[6,10,"Captura",5,5,5,5],[6,12,"Atendimento",5,5,5,5],[6,13,"Atendimento",5,5,5,5],[6,14,"Captura",5,5,5,5],[6,15,"Captura",5,5,5,5],[6,9,"Captura",5,5,5,5],[6,14,"Atendimento",5,5,5,5],[6,9,"Atendimento",5,5,5,5],[6,9,"Captura",5,5,5,5],[6,8,"Atendimento",5,5,5,5],[6,11,"Atendimento",5,5,5,5],[6,13,"Atendimento",5,5,5,5],[7,9,"Atendimento",5,5,5,5],[7,9,"Atendimento",5,4,4,4],[7,9,"Outros setores",5,5,5,5],[7,10,"Atendimento",5,5,5,5],[7,11,"Atendimento",5,5,4,5],[7,13,"Atendimento",5,5,5,5],[7,8,"Atendimento",5,5,5,5],[7,8,"Atendimento",5,5,5,5],[7,16,"Atendimento",5,5,5,5],[7,9,"Atendimento",5,5,5,5],[7,13,"Atendimento",5,5,4,5],[7,13,"Atendimento",5,5,5,5],[7,14,"Atendimento",5,5,5,5],[7,16,"Atendimento",5,5,5,5],[7,10,"Atendimento",5,4,5,5],[7,14,"Negociação",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,8,"Negociação",5,5,5,5],[7,8,"Negociação",5,5,3,5],[7,9,"Negociação",5,5,5,5],[7,13,"Atendimento",5,5,5,5],[7,10,"Negociação",5,5,5,5],[7,13,"Atendimento",5,4,5,5],[7,9,"Negociação",5,5,5,5],[7,13,"Atendimento",5,5,5,5],[7,15,"Negociação",5,5,5,5],[7,16,"Atendimento",5,5,5,5],[7,10,"Atendimento",5,5,5,5],[7,11,"Negociação",5,5,5,5],[7,15,"Negociação",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,16,"Atendimento",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,11,"Negociação",5,5,5,5],[7,11,"Negociação",5,5,5,5],[7,11,"Negociação",5,5,5,5],[7,11,"Negociação",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,16,"Atendimento",5,5,5,5],[7,9,"Atendimento",5,5,4,5],[7,10,"Atendimento",5,5,5,5],[7,14,"Atendimento",5,5,5,5],[7,9,"Atendimento",5,5,5,5],[7,12,"Atendimento",5,5,5,5],[7,14,"Atendimento",5,5,5,5],[7,15,"Negociação",5,5,5,5],[7,16,"Captura",5,5,5,5],[7,15,"Captura",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,9,"Atendimento",5,5,5,5],[7,12,"Negociação",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,8,"Atendimento",5,5,5,5],[7,10,"Negociação",5,5,5,5],[7,12,"Negociação",5,5,4,5],[7,9,"Atendimento",5,5,5,5],[7,10,"Captura",5,5,5,5],[7,16,"Captura",5,5,5,5],[7,11,"Atendimento",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,15,"Atendimento",5,5,5,5],[7,16,"Atendimento",5,5,5,5],[7,9,"Atendimento",5,4,5,3],[7,11,"Atendimento",5,5,5,5],[7,14,"Atendimento",5,5,5,5],[7,15,"Outros setores",5,5,5,5],[8,9,"Atendimento",5,5,5,5],[8,10,"Captura",5,5,5,5],[8,11,"Captura",5,5,5,5],[8,8,"Captura",5,4,5,4],[8,15,"Captura",5,5,5,5],[8,9,"Atendimento",5,5,5,5],[8,10,"Atendimento",5,5,5,5],[8,13,"Atendimento",5,5,5,5],[8,14,"Atendimento",5,5,5,5],[8,14,"Atendimento",5,5,5,5],[8,15,"Atendimento",4,5,5,5],[8,8,"Atendimento",5,5,5,4],[8,9,"Negociação",5,5,5,5],[8,10,"Outros setores",5,5,5,5],[8,14,"Atendimento",5,5,5,5],[8,17,"Outros setores",5,5,5,5],[8,12,"Atendimento",5,4,4,4],[8,7,"Atendimento",5,5,5,5],[8,10,"Atendimento",5,5,5,4],[8,11,"Negociação",5,5,5,5],[8,11,"Atendimento",5,5,5,5],[8,14,"Atendimento",5,4,5,4],[8,14,"Atendimento",5,5,5,5],[8,15,"Atendimento",5,5,5,5],[8,10,"Captura",5,5,5,5],[8,15,"Captura",5,5,5,5],[8,16,"Outros setores",5,5,5,5],[8,10,"Negociação",5,5,5,5],[8,10,"Negociação",5,5,5,5],[8,11,"Atendimento",5,5,5,5],[8,16,"Negociação",4,4,4,4],[8,9,"Captura",5,5,5,5],[8,16,"Negociação",5,5,5,5],[8,8,"Negociação",5,5,5,5],[8,10,"Atendimento",5,5,5,5],[8,13,"Atendimento",5,4,5,5],[8,15,"Negociação",5,5,5,5],[8,15,"Negociação",5,5,5,5],[8,8,"Captura",5,5,5,5],[8,11,"Outros setores",5,5,5,5],[8,15,"Negociação",5,5,5,5],[8,12,"Captura",5,3,5,5],[8,12,"Outros setores",5,5,5,5],[8,13,"Captura",5,5,5,5],[8,10,"Captura",5,5,5,5],[8,15,"Outros setores",5,5,5,5],[8,11,"Negociação",5,5,5,5],[8,13,"Captura",5,5,5,5],[8,16,"Captura",5,5,5,5],[9,10,"Negociação",5,5,5,5],[9,9,"Negociação",5,5,5,5],[9,11,"Negociação",5,5,5,4],[9,11,"Atendimento",5,4,4,5],[9,13,"Atendimento",5,5,5,5],[9,15,"Atendimento",5,5,5,5],[9,10,"Atendimento",5,5,5,5],[9,15,"Atendimento",3,4,5,4],[9,15,"Negociação",5,5,5,5],[9,9,"Atendimento",5,5,5,5],[9,15,"Atendimento",3,4,2,4],[9,8,"Atendimento",4,5,4,4],[9,8,"Atendimento",5,5,5,5],[9,13,"Atendimento",5,5,5,5],[9,7,"Atendimento",5,5,5,5],[9,10,"Atendimento",5,5,5,5],[9,13,"Atendimento",5,5,5,5],[9,15,"Atendimento",5,5,5,5],[9,15,"Atendimento",5,5,5,5],[9,10,"Atendimento",5,5,5,5],[9,11,"Negociação",5,4,5,4],[9,13,"Atendimento",5,5,5,5],[9,9,"Atendimento",5,4,5,5],[9,11,"Atendimento",5,5,5,5],[9,11,"Atendimento",5,5,5,5],[9,11,"Atendimento",5,5,5,5],[9,11,"Atendimento",5,5,5,5],[9,11,"Atendimento",5,5,5,5],[9,13,"Atendimento",5,5,5,5],[9,16,"Atendimento",5,5,5,5],[9,18,"Atendimento",5,5,5,5],[9,10,"Atendimento",5,5,5,5],[9,11,"Atendimento",5,5,5,5],[9,11,"Atendimento",5,5,5,5],[9,16,"Atendimento",5,5,5,5],[9,16,"Atendimento",5,5,5,5],[9,10,"Atendimento",5,5,5,5],[9,10,"Atendimento",4,5,3,5],[9,10,"Atendimento",5,5,5,5],[9,10,"Atendimento",5,5,5,5],[9,14,"Atendimento",5,5,5,5],[9,14,"Atendimento",5,5,5,5],[9,16,"Atendimento",4,5,4,4],[9,8,"Atendimento",5,5,5,5],[9,14,"Atendimento",5,5,5,5],[9,15,"Atendimento",5,5,5,5],[9,16,"Negociação",5,5,5,5],[9,16,"Atendimento",5,5,5,5],[9,14,"Atendimento",4,5,5,4],[9,10,"Atendimento",5,5,5,5],[9,10,"Atendimento",5,5,5,5],[9,14,"Atendimento",5,5,5,5],[9,8,"Atendimento",5,5,5,5],[9,8,"Atendimento",5,4,5,5],[9,12,"Atendimento",5,5,5,5],[9,16,"Atendimento",5,5,5,5],[10,13,"Atendimento",5,5,4,5],[10,16,"Negociação",5,5,5,5],[10,12,"Atendimento",5,5,5,5],[10,16,"Atendimento",4,4,4,5],[10,10,"Atendimento",5,5,5,5],[10,14,"Atendimento",5,5,5,5],[10,10,"Atendimento",5,5,5,5],[10,12,"Atendimento",5,5,5,5],[10,17,"Negociação",5,5,5,5],[10,10,"Atendimento",5,4,4,4],[10,10,"Atendimento",5,5,4,5],[10,12,"Atendimento",5,5,5,5],[10,17,"Atendimento",5,5,5,5],[10,16,"Negociação",4,3,4,5],[10,14,"Atendimento",5,5,5,5],[10,15,"Atendimento",5,5,5,5],[10,10,"Atendimento",5,5,5,5],[10,11,"Atendimento",5,5,5,5],[10,9,"Atendimento",5,5,5,5],[10,11,"Atendimento",5,5,5,5],[10,11,"Atendimento",5,5,5,5],[10,7,"Atendimento",5,5,5,5],[10,8,"Atendimento",5,5,5,5],[10,9,"Atendimento",3,4,5,2],[10,14,"Negociação",5,5,5,5],[11,7,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,5,5,5],[11,9,"Atendimento",5,5,5,5],[11,9,"Atendimento",5,5,5,5],[11,10,"Atendimento",5,5,5,5],[11,14,"Atendimento",5,5,5,5],[11,9,"Atendimento",5,5,5,5],[11,8,"Atendimento",5,5,5,5],[11,8,"Atendimento",5,5,5,5],[11,14,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,5,5,5],[11,8,"Atendimento",5,5,5,5],[11,8,"Atendimento",5,5,5,5],[11,9,"Atendimento",5,5,5,5],[11,9,"Negociação",5,5,5,5],[11,9,"Negociação",5,5,5,5],[11,15,"Negociação",5,5,5,5],[11,16,"Atendimento",5,5,5,5],[11,9,"Atendimento",5,5,4,5],[11,9,"Atendimento",2,4,5,4],[11,9,"Atendimento",5,5,5,5],[11,9,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,5,5,5],[11,7,"Atendimento",5,5,5,5],[11,8,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,4,5,4],[11,7,"Atendimento",5,4,4,4],[11,8,"Atendimento",5,5,5,5],[11,10,"Atendimento",5,5,5,5],[11,13,"Atendimento",5,5,5,5],[11,10,"Atendimento",5,5,5,5],[11,11,"Atendimento",5,5,5,5],[11,13,"Atendimento",5,5,5,5],[11,15,"Atendimento",5,5,5,5],[11,15,"Atendimento",5,5,5,5],[11,15,"Atendimento",5,5,5,5],[11,11,"Atendimento",5,5,5,5],[11,13,"Atendimento",5,4,4,5],[11,16,"Atendimento",5,5,5,5],[11,16,"Atendimento",3,3,3,3],[11,8,"Atendimento",5,5,5,5],[11,9,"Atendimento",4,4,5,4],[11,11,"Captura",5,5,5,5],[11,14,"Atendimento",5,5,5,5],[11,15,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,5,2,2],[11,16,"Atendimento",5,5,5,5],[11,15,"Atendimento",5,5,5,5],[11,17,"Atendimento",5,5,5,5],[11,17,"Atendimento",5,5,5,5],[11,8,"Atendimento",5,5,5,5],[11,10,"Atendimento",5,5,5,5],[11,12,"Atendimento",5,5,5,5],[11,12,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,4,4,4],[11,8,"Negociação",5,5,5,5],[11,14,"Atendimento",5,5,5,5],[11,15,"Atendimento",5,5,5,5],[11,7,"Atendimento",5,5,5,5],[11,8,"Atendimento",5,5,5,5],[11,10,"Atendimento",5,5,5,5],[11,12,"Atendimento",5,5,5,5],[11,11,"Atendimento",5,5,4,5],[11,13,"Atendimento",5,5,5,5],[11,14,"Atendimento",5,5,4,5],[11,15,"Atendimento",5,5,3,5],[11,16,"Atendimento",5,5,5,5],[11,16,"Atendimento",5,5,5,5],[12,8,"Atendimento",5,5,5,5],[12,14,"Atendimento",5,5,5,5],[12,9,"Atendimento",5,5,5,5],[12,12,"Atendimento",5,5,5,5],[12,13,"Atendimento",5,5,4,4],[12,16,"Atendimento",4,3,4,5],[12,8,"Atendimento",5,5,5,5],[12,14,"Atendimento",5,5,5,5],[12,14,"Atendimento",5,5,5,5],[12,15,"Atendimento",5,3,2,3],[12,16,"Atendimento",5,5,5,5],[12,10,"Atendimento",5,5,5,5],[12,10,"Atendimento",5,5,5,5],[12,13,"Atendimento",5,5,5,5],[12,12,"Atendimento",5,5,5,5],[12,14,"Atendimento",5,5,5,5],[12,13,"Atendimento",5,5,5,5],[12,13,"Atendimento",5,5,5,5],[12,16,"Atendimento",5,5,5,5],[12,16,"Atendimento",4,5,5,5],[12,16,"Atendimento",5,5,5,5],[12,14,"Atendimento",5,5,5,5]]};
+const ARQ = 'BASE_ATENDIMENTO.xlsx';
+const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+const PERG = ['Atendimento prestado', 'Dúvidas sanadas', 'Tempo de espera', 'Compreensão do atendente'];
+const COLS = ['Atendimento_Prestado', 'Duvidas_Sanadas', 'Tempo_Espera', 'Compreensao_Atendente'];
+const NOTA = {'Ótimo': 5, 'Bom': 4, 'Regular': 3, 'Ruim': 2, 'Péssimo': 1};
+const VERM = '#B42318', VERDE = '#1E7B46', LARANJA = '#B54708', AZUL = '#0F3D7A', CINZA = '#8A97AB';
+let D = null;
+
+const nf = new Intl.NumberFormat('pt-BR');
+const pc = (x, c = 1) => (x == null || isNaN(x)) ? '—' : (x * 100).toLocaleString('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c}) + '%';
+const pt = x => Math.abs(x * 100).toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+
+// rows: [mes, hora, setor, a1, a2, a3, a4] com notas de 1 a 5
+function resumo(rows) {
+  const n = rows.length;
+  const r = {n, tudo: 0, sat: 0, ot: 0, soma: 0, q: PERG.map(() => ({ot: 0, bom: 0, pior: 0}))};
+  for (const x of rows) {
+    let todos = true;
+    for (let i = 0; i < 4; i++) {
+      const v = x[3 + i];
+      r.soma += v;
+      if (v >= 4) r.sat++;
+      if (v === 5) { r.ot++; r.q[i].ot++; } else { todos = false; if (v === 4) r.q[i].bom++; else r.q[i].pior++; }
+    }
+    if (todos) r.tudo++;
+  }
+  const t = n * 4;
+  r.pTudo = n ? r.tudo / n : null; r.pSat = t ? r.sat / t : null; r.pOt = t ? r.ot / t : null; r.media = t ? r.soma / t : null;
+  r.q.forEach(q => { q.pOt = n ? q.ot / n : null; q.pBom = n ? q.bom / n : null; q.pPior = n ? q.pior / n : null; });
+  return r;
+}
+const s1 = rows => rows.filter(x => x[0] <= 6), s2 = rows => rows.filter(x => x[0] > 6);
+
+function kpi(l, n, t, m, cor, fraco) {
+  return `<div class="kpi${fraco ? ' fraco' : ''}"><div class="l">${l}</div><div class="n">${n}</div><div class="t">${t}</div>${m ? `<div class="m" style="color:${cor}">${m}</div>` : ''}</div>`;
+}
+function blk(cor, tit, txt) { return `<div class="blk" style="border-color:${cor}"><h4>${tit}</h4><p>${txt}</p></div>`; }
+function maisFraca(r) { let k = 0; r.q.forEach((q, i) => { if (q.pOt < r.q[k].pOt) k = i; }); return k; }
+
+function estrategica(d) {
+  const R = resumo(d.rows), A = resumo(s1(d.rows)), B = resumo(s2(d.rows));
+  const dif = (B.pTudo ?? 0) - (A.pTudo ?? 0);
+  const k = maisFraca(R);
+  const info = d.info;
+  document.getElementById('eCards').innerHTML =
+    kpi('Satisfação', pc(R.pSat), 'das respostas foram Ótimo ou Bom', `Só ${pc(1 - R.pSat)} foram Regular ou pior`, VERDE) +
+    kpi('Tudo Ótimo', pc(R.pTudo), 'deram Ótimo nas 4 perguntas', (A.n && B.n) ? `${dif < 0 ? '▼' : '▲'} ${pt(dif)} pontos no 2º semestre` : '', dif < 0 ? VERM : VERDE) +
+    kpi('Nota média', (R.media ?? 0).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '<small> de 5</small>', 'Ótimo = 5 · Péssimo = 1', `Mais fraco: ${PERG[k]} (${pc(R.q[k].pOt)})`, LARANJA) +
+    kpi('Avaliações', nf.format(R.n), `válidas, de ${nf.format(info['Registros no AVAT'] || R.n)} registros`, `Dados até ${info['Última avaliação'] || ''}`, '#5A6B85');
+
+  const meses = [];
+  for (let m = 1; m <= 12; m++) { const rr = d.rows.filter(x => x[0] === m); if (rr.length) meses.push([m, resumo(rr)]); }
+  const mx = Math.max(...meses.map(x => x[1].n));
+  document.getElementById('eMeses').innerHTML = meses.map(([m, r]) =>
+    `<div class="lin"><span class="m1">${MESES[m - 1]}</span><span class="trk"><span style="width:${Math.round(r.n / mx * 100)}%"></span></span><span class="q">${nf.format(r.n)}</span><span class="p" style="color:${r.pTudo >= 0.9 ? VERDE : r.pTudo >= 0.85 ? '#0B2545' : VERM}">${pc(r.pTudo)}</span></div>`).join('');
+
+  const ult = info['Última avaliação'] || '';
+  document.getElementById('eSemNota').textContent = ult ? `O 2º semestre vai até ${ult}.` : '';
+  const va = A.n ? (B.n - A.n) / A.n : 0;
+  const pilA = va < 0 ? `<span class="pil baixa">▼ ${pc(Math.abs(va))} a menos</span>` : `<span class="pil alta">▲ ${pc(va)} a mais</span>`;
+  const pilT = dif < 0 ? `<span class="pil baixa">▼ ${pt(dif)} pontos</span>` : `<span class="pil alta">▲ ${pt(dif)} pontos</span>`;
+  document.getElementById('eSem').innerHTML = (A.n && B.n) ?
+    `<h4 style="color:#0B2545;font-size:16px">Avaliações recebidas</h4>
+     <div class="sem"><div><div class="rot">1º semestre</div><div class="num antes">${nf.format(A.n)}</div></div><div class="seta">→</div><div><div class="rot">2º semestre</div><div class="num">${nf.format(B.n)}</div></div></div>${pilA}
+     <div class="div"></div>
+     <h4 style="color:#0B2545;font-size:16px">Avaliações com tudo Ótimo</h4>
+     <div class="sem"><div><div class="rot">1º semestre</div><div class="num antes">${pc(A.pTudo)}</div></div><div class="seta">→</div><div><div class="rot">2º semestre</div><div class="num">${pc(B.pTudo)}</div></div></div>${pilT}`
+    : '<p class="vazio">Ainda não há dados dos dois semestres.</p>';
+
+  let h = '';
+  if (A.n && B.n) {
+    h += va < 0 ? blk(VERM, 'Menos avaliações no 2º semestre', `Caíram de ${nf.format(A.n)} para ${nf.format(B.n)} (−${pc(Math.abs(va))}). Com menos respostas, o resultado fica menos representativo.`)
+                : blk(VERDE, 'Mais avaliações no 2º semestre', `Subiram de ${nf.format(A.n)} para ${nf.format(B.n)} (+${pc(va)}).`);
+    h += dif < 0 ? blk(LARANJA, 'Menos notas máximas', `Tudo Ótimo passou de ${pc(A.pTudo)} para ${pc(B.pTudo)} (−${pt(dif)} pontos). A satisfação geral está em ${pc(R.pSat)}.`)
+                 : blk(VERDE, 'Mais notas máximas', `Tudo Ótimo passou de ${pc(A.pTudo)} para ${pc(B.pTudo)} (+${pt(dif)} pontos). A satisfação geral está em ${pc(R.pSat)}.`);
+  }
+  h += blk(AZUL, 'Ponto de melhoria', `${PERG[k]} tem a menor nota entre as 4 perguntas: ${pc(R.q[k].pOt)} de Ótimo.`);
+  document.getElementById('eLeitura').innerHTML = h;
+}
+
+function tatica(d) {
+  const sel = document.getElementById('fMes').value;
+  const rows = sel === 'todos' ? d.rows : d.rows.filter(x => x[0] === +sel);
+  const R = resumo(rows), A = resumo(s1(rows)), B = resumo(s2(rows));
+  const temSem = A.n > 0 && B.n > 0;
+  if (!R.n) {
+    ['tCards', 'tSetores', 'tHoras', 'tLeitura'].forEach(id => document.getElementById(id).innerHTML = '<p class="vazio">Sem avaliações neste mês.</p>');
+    return;
+  }
+  const k = maisFraca(R);
+  document.getElementById('tCards').innerHTML = PERG.map((p, i) => {
+    const q = R.q[i];
+    const cmp = temSem ? `<div class="m" style="color:${B.q[i].pOt < A.q[i].pOt ? VERM : VERDE}">1º sem ${pc(A.q[i].pOt)} → 2º sem ${pc(B.q[i].pOt)}</div>` : '<div class="m" style="color:#5A6B85">Semestres: ver com todos os meses</div>';
+    return `<div class="kpi${i === k ? ' fraco' : ''}"><div class="l">${p}${i === k ? '<span class="tag">mais fraco</span>' : ''}</div><div class="n">${pc(q.pOt)}<small> Ótimo</small></div>
+      <div class="mini"><span style="flex:${Math.round(q.pOt * 1000)};background:#0F3D7A"></span><span style="flex:${Math.round(q.pBom * 1000)};background:#8FA8C8"></span><span style="flex:${Math.round(q.pPior * 1000)};background:#B42318"></span></div>
+      <div class="t" style="font-size:13px;color:#5A6B85">Bom ${pc(q.pBom)} · Regular ou pior ${pc(q.pPior)}</div>${cmp}</div>`;
+  }).join('');
+
+  const setores = [...new Set(rows.map(x => x[2]))].map(s => {
+    const rr = rows.filter(x => x[2] === s);
+    return {s, r: resumo(rr), a: resumo(s1(rr)), b: resumo(s2(rr))};
+  }).sort((x, y) => (x.s === 'Outros setores') - (y.s === 'Outros setores') || y.r.n - x.r.n);
+  const mx = Math.max(...setores.map(x => x.r.n));
+  document.getElementById('tSetores').innerHTML = setores.map(x => {
+    let cmp = '';
+    if (x.a.n >= 10 && x.b.n >= 10) {
+      const dd = x.b.pTudo - x.a.pTudo;
+      const cor = dd <= -0.01 ? VERM : dd >= 0.01 ? VERDE : '#5A6B85';
+      cmp = `<div class="cmp" style="color:${cor}">1º sem ${pc(x.a.pTudo)} → 2º sem ${pc(x.b.pTudo)}</div>`;
+    }
+    return `<div class="set"><div class="top"><b>${esc(x.s)}</b><span class="p">${pc(x.r.pTudo)}</span></div><div class="bt"><span class="trk"><span style="width:${Math.round(x.r.n / mx * 100)}%"></span></span><span>${nf.format(x.r.n)} aval.</span></div>${cmp}</div>`;
+  }).join('');
+
+  const horas = [];
+  for (let h = 7; h <= 17; h++) {
+    const rr = rows.filter(x => x[1] === h);
+    if (rr.length) horas.push({h, n: rr.length, e: rr.filter(x => x[5] === 5).length / rr.length});
+  }
+  const mh = Math.max(...horas.map(x => x.n), 1);
+  document.getElementById('tHoras').innerHTML = horas.map(x =>
+    `<div class="lin"><span class="m1">${x.h}h</span><span class="trk"><span style="width:${Math.round(x.n / mh * 100)}%"></span></span><span class="q">${nf.format(x.n)}</span><span class="p" style="color:${x.n >= 20 ? LARANJA : CINZA}">${x.n >= 20 ? pc(x.e, 0) : '—'}</span></div>`).join('') || '<p class="vazio">Sem avaliações no horário de 7h às 17h.</p>';
+
+  let h = '';
+  const comp = setores.filter(x => x.a.n >= 10 && x.b.n >= 10);
+  if (!comp.length) h += blk(CINZA, 'Comparação por setor', 'Para comparar os setores entre os semestres, deixe "Todos os meses" no filtro.');
+  else {
+    const p = comp.reduce((m, x) => (x.b.pTudo - x.a.pTudo) < (m.b.pTudo - m.a.pTudo) ? x : m);
+    const dd = p.b.pTudo - p.a.pTudo;
+    h += dd < 0 ? blk(VERM, 'Onde a nota mais caiu', `${esc(p.s)}: Tudo Ótimo passou de ${pc(p.a.pTudo)} para ${pc(p.b.pTudo)} (−${pt(dd)} pontos). Esse setor recebeu ${nf.format(p.r.n)} das ${nf.format(R.n)} avaliações.`)
+                : blk(VERDE, 'Nenhum setor caiu', 'Os setores com 10 ou mais avaliações em cada semestre mantiveram ou melhoraram o Tudo Ótimo.');
+  }
+  if (!temSem) h += blk(CINZA, 'Comparação por pergunta', 'Para comparar as perguntas entre os semestres, deixe "Todos os meses" no filtro.');
+  else {
+    const dif = PERG.map((p, i) => B.q[i].pOt - A.q[i].pOt);
+    let iM = 0, iN = 0;
+    dif.forEach((v, i) => { if (v < dif[iM]) iM = i; if (Math.abs(v) < Math.abs(dif[iN])) iN = i; });
+    h += dif[iM] < 0 ? blk(LARANJA, 'Pergunta que mais caiu', `${PERG[iM]}: ${pc(A.q[iM].pOt)} → ${pc(B.q[iM].pOt)} de Ótimo (−${pt(dif[iM])} pontos). A que menos mudou foi ${PERG[iN]} (${dif[iN] < 0 ? '−' : '+'}${pt(dif[iN])} pontos).`)
+                     : blk(VERDE, 'Nenhuma pergunta caiu', 'As 4 perguntas mantiveram ou melhoraram o % de Ótimo no 2º semestre.');
+  }
+  const h20 = horas.filter(x => x.n >= 20);
+  if (!h20.length) h += blk(CINZA, 'Horários', 'Poucas avaliações no período para analisar os horários.');
+  else {
+    const pico = h20.reduce((m, x) => x.n > m.n ? x : m), baixa = h20.reduce((m, x) => x.e < m.e ? x : m);
+    h += blk(AZUL, 'Horários', `Mais avaliações às ${pico.h}h (${nf.format(pico.n)}). O tempo de espera tem menos Ótimo às ${baixa.h}h (${pc(baixa.e, 0)}).`);
+  }
+  document.getElementById('tLeitura').innerHTML = h;
+}
+
+function sobre(d) {
+  const i = d.info, n = d.rows.length;
+  const linhas = [
+    ['Período', i['Base'] ? i['Base'].replace('Avaliações do AVAT, ', '') : ''],
+    ['Registros no AVAT', nf.format(i['Registros no AVAT'] || n)],
+    ['Avaliações válidas', nf.format(n)],
+    ['Repetidas (fora das contas)', nf.format(i['Repetidas'] || 0)],
+    ['Teste (fora das contas)', nf.format(i['Teste'] || 0)],
+    ['Base atualizada em', i['Atualizado em'] || '']
+  ];
+  document.getElementById('sBase').innerHTML = linhas.map(([a, b]) => `<span>${a}</span><b>${esc(b)}</b>`).join('');
+}
+
+function mostra() {
+  const pg = (location.hash || '#estrategica').slice(1);
+  const ok = ['estrategica', 'tatica', 'sobre'].includes(pg) ? pg : 'estrategica';
+  document.querySelectorAll('section.pg').forEach(s => s.classList.toggle('on', s.id === 'pg-' + ok));
+  document.querySelectorAll('nav a').forEach(a => { a.classList.toggle('on', a.dataset.pg === ok); a.toggleAttribute('aria-current', a.dataset.pg === ok); });
+  window.scrollTo(0, 0);
+}
+
+function monta(d, reserva) {
+  D = d;
+  document.getElementById('baseInfo').textContent = d.info['Base'] ? 'Base: ' + d.info['Base'] : '';
+  document.getElementById('aviso').style.display = reserva ? 'block' : 'none';
+  document.getElementById('fonte').textContent = reserva ? 'Dados: cópia de reserva guardada no site.' : 'Dados: planilha ' + ARQ + '.';
+  const sel = document.getElementById('fMes');
+  const meses = [...new Set(d.rows.map(x => x[0]))].sort((a, b) => a - b);
+  sel.innerHTML = '<option value="todos">Todos os meses</option>' + meses.map(m => `<option value="${m}">${MESES[m - 1]}</option>`).join('');
+  estrategica(d); tatica(d); sobre(d); mostra();
+}
+
+async function inicia() {
+  try {
+    if (typeof XLSX === 'undefined') throw new Error('sem leitor');
+    const r = await fetch(ARQ, {cache: 'no-cache'});
+    if (!r.ok) throw new Error('sem planilha');
+    const wb = XLSX.read(await r.arrayBuffer(), {type: 'array'});
+    const ler = n => XLSX.utils.sheet_to_json(wb.Sheets[n], {defval: ''});
+    const linhas = ler('Avaliacoes');
+    const rows = linhas.map(x => [+x.Mes, +x.Hora_Cheia, String(x.Departamento || 'Não informado')].concat(COLS.map(c => NOTA[String(x[c]).trim()]))).filter(x => x[0] >= 1 && x[0] <= 12 && x.slice(3).every(v => v >= 1));
+    const info = {};
+    ler('Info').forEach(x => { info[x.Campo] = x.Valor; });
+    if (!rows.length) throw new Error('planilha vazia');
+    monta({info, rows}, false);
+  } catch (e) { monta(RESERVA, true); }
+}
+document.getElementById('fMes').addEventListener('change', () => tatica(D));
+window.addEventListener('hashchange', mostra);
+inicia();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
