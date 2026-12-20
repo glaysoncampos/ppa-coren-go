@@ -79,10 +79,27 @@ main{max-width:1180px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-
 .visor iframe{display:block;width:100%;height:760px;border:0}
 .rodape{font-size:12px;color:var(--t4);line-height:1.6;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .rodape b{color:var(--t3);font-weight:600}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#081726;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#081726;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
 .nav button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--t3);padding:4px 0}
 .nav svg{width:22px;height:22px}
 .nav button.ativo{color:var(--azul)}
+.grupo{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.grupo summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;font-size:15px;font-weight:600}
+.grupo summary::-webkit-details-marker{display:none}
+.grupo summary .q{margin-left:auto;font-size:12px;color:var(--t3);font-weight:400;white-space:nowrap}
+.grupo summary svg{width:18px;height:18px;flex:none;color:var(--t3);transition:transform .15s}
+.grupo[open] summary svg{transform:rotate(180deg)}
+.grupo summary .pasta{width:18px;height:18px;color:var(--azul);transform:none!important}
+.tapl{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px 10px;padding:10px 14px;border-top:1px solid var(--line)}
+.tapl .n{font-size:12px;color:#7FB3F0;font-weight:600;padding-top:2px}
+.tapl .t{font-size:14px;line-height:1.3}
+.tapl .m{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px;font-size:12px;color:var(--t3)}
+.tapl .ac{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}
+.tapl .ac .btn{padding:6px 12px;font-size:12.5px}
+@media (min-width:760px){
+  .tapl{grid-template-columns:64px minmax(0,1fr) auto;align-items:center}
+  .tapl .ac{grid-column:auto}
+}
 @media (min-width:760px){
   .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
   .kpi.largo{grid-column:auto / span 4}
@@ -143,6 +160,19 @@ main{max-width:1180px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-
     </div>
   </section>
 
+  <section class="tela" id="tela-taps">
+    <div class="secao">
+      <h2>Termos de Abertura de Projeto (TAP)</h2><p class="sub">Os TAPs dos projetos do PPA 2025–2027, separados por objetivo estratégico</p>
+      <div class="filtros">
+        <label class="largo">Buscar<input class="busca" id="t-busca" type="search" placeholder="Nome do projeto ou nº do TAP"></label>
+        <label>Objetivo estratégico<select id="t-oe"></select></label>
+        <label>Situação<select id="t-st"></select></label>
+      </div>
+      <div class="acoes"><span id="t-contagem"></span><button class="btn" id="t-limpar" type="button">Limpar filtros</button></div>
+    </div>
+    <div id="t-grupos"></div>
+  </section>
+
   <footer class="rodape">
     <div><b>Elaboração:</b> Departamento Administrativo e Controladoria · Coren-GO</div>
     <div><b>Fontes:</b> relatórios quadrimestrais do PPA 2025–2027 e simulação financeira do PPA (valores estimados).</div>
@@ -154,6 +184,7 @@ main{max-width:1180px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-
   <button type="button" data-tela="estrategica" class="ativo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Estratégica</button>
   <button type="button" data-tela="tatica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>Tática</button>
   <button type="button" data-tela="operacional"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Projeto</button>
+  <button type="button" data-tela="taps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 16h5"/></svg>TAPs</button>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
@@ -185,7 +216,7 @@ function aplica(projetos, config, origem){
   const cfg = (config || []).find(c => String(c['Parâmetro']||'').toLowerCase() === 'mostrar valor');
   mostrarValor = !cfg || String(cfg['Valor']||'').trim().toLowerCase() !== 'não';
   $('origem').textContent = origem;
-  montaFiltros(); estrategica(); tatica(); montaEscolha(); rota();
+  montaFiltros(); estrategica(); tatica(); montaTaps(); taps(); montaEscolha(); rota();
 }
 async function carrega(){
   try {
@@ -290,6 +321,34 @@ $('f-busca').addEventListener('input', tatica);
 $('limpar').addEventListener('click', () => { ['f-oe', 'f-st', 'f-area', 'f-busca'].forEach(id => $(id).value = ''); tatica(); });
 $('lista').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) location.hash = 'projeto/' + b.dataset.n; });
 
+// ---------- TAPs ----------
+const semAcento = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const PASTA = '<svg class="pasta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+function montaTaps(){
+  opcoes($('t-oe'), [...new Set(P.map(p => p.OE + ' · ' + p['OE Curto']))].sort(), 'Todos');
+  opcoes($('t-st'), ORDEM_ST.filter(s => P.some(p => p.Status === s)), 'Todas');
+}
+function taps(){
+  const oe = $('t-oe').value, st = $('t-st').value, q = semAcento($('t-busca').value.trim());
+  const F = P.filter(p => (!oe || (p.OE + ' · ' + p['OE Curto']) === oe) && (!st || p.Status === st)
+    && (!q || semAcento(p['Nome do Projeto'] + ' ' + p['Código TAP'] + ' ' + p['Nº']).includes(q)));
+  const filtrando = !!(oe || st || q);
+  $('t-contagem').textContent = F.length + (F.length === 1 ? ' TAP' : ' TAPs') + (filtrando ? ' no filtro' : '');
+  const oes = [...new Set(F.map(p => p.OE))].sort();
+  $('t-grupos').innerHTML = oes.length ? oes.map(o => {
+    const g = F.filter(p => p.OE === o);
+    const linhas = g.map(p => `<div class="tapl"><div class="n">${esc(p['Código TAP'])}</div>`
+      + `<div><div class="t">${esc(p['Nome do Projeto'])}</div><div class="m">${pill(p.Status)}<span>${esc(p['Gerente do Projeto'])}</span></div></div>`
+      + `<div class="ac"><a class="btn forte" href="${linkTap(p)}" target="_blank" rel="noopener">Abrir PDF</a><a class="btn" href="#projeto/${p['Nº']}">Ver ficha</a></div></div>`).join('');
+    return `<details class="grupo"${filtrando || oes.length === 1 ? ' open' : ''}><summary>${PASTA}<span>${esc(o)} · ${esc(g[0]['OE Curto'])}</span>`
+      + `<span class="q">${g.length} ${g.length === 1 ? 'TAP' : 'TAPs'}</span>${SETA}</summary>${linhas}</details>`;
+  }).join('') : '<div class="secao vazio">Nenhum TAP com esses filtros.</div>';
+}
+['t-oe', 't-st'].forEach(id => $(id).addEventListener('change', taps));
+$('t-busca').addEventListener('input', taps);
+$('t-limpar').addEventListener('click', () => { ['t-oe', 't-st', 't-busca'].forEach(id => $(id).value = ''); taps(); });
+
 // ---------- operacional ----------
 function montaEscolha(){
   $('escolha').innerHTML = '<option value="">Escolha um projeto</option>' + P.map(p => `<option value="${p['Nº']}">${esc(p['Código TAP'])} · ${esc(p['Nome do Projeto'])}</option>`).join('');
@@ -331,11 +390,12 @@ function rota(){
   const h = location.hash.replace('#', '');
   if (h.startsWith('projeto')){ mostra('operacional'); ficha(h.split('/')[1]); }
   else if (h === 'tatica') mostra('tatica');
+  else if (h === 'taps') mostra('taps');
   else mostra('estrategica');
 }
 document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => {
   const t = b.dataset.tela;
-  location.hash = t === 'operacional' ? 'projeto' + ($('escolha').value ? '/' + $('escolha').value : '') : (t === 'tatica' ? 'tatica' : '');
+  location.hash = t === 'operacional' ? 'projeto' + ($('escolha').value ? '/' + $('escolha').value : '') : (t === 'tatica' || t === 'taps' ? t : '');
   if (t === 'estrategica') rota();
 }));
 window.addEventListener('hashchange', rota);

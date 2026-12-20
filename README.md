@@ -37,6 +37,7 @@ Endereço: `https://glaysoncampos.github.io/ppa-coren-go/egp/`
 - **Estratégica**: cartões de resumo, projetos por situação, por objetivo estratégico e por área gerente.
 - **Tática**: filtros (objetivo, situação, área), busca, lista de projetos, entregas por quadrimestre e valor estimado por OE.
 - **Projeto**: ficha do projeto e o PDF do TAP. Link direto: `#projeto/30` abre o projeto 30.
+- **TAPs**: todos os TAPs separados por objetivo estratégico, com busca, filtro por situação, botão para abrir o PDF e atalho para a ficha. Link direto: `#taps`.
 
 Arquivos:
 
