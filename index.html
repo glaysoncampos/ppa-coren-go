@@ -314,13 +314,7 @@ function rodape(){
   $('rodape').innerHTML = `Fonte: Relatório de Acompanhamento do PPA 2025–2027, ${esc(D.periodo)}.<br>
     <b>Painel desenvolvido pelo Departamento Administrativo/Controladoria · Coren-GO</b><br>
     <details><summary>Atualizar dados</summary>Dados lidos de: ${esc(origem)}.<br>
-    Para atualizar, substitua o arquivo <b>${ARQUIVO}</b> no mesmo local desta página, ou abra uma planilha agora:
-    <input type="file" id="arquivo" accept=".xlsx" style="display:block;margin-top:6px"></details>`;
-  $('arquivo').addEventListener('change', async e => {
-    const f = e.target.files[0]; if(!f) return;
-    try { D = normaliza(lePlanilha(await f.arrayBuffer())); origem = 'planilha aberta agora ('+f.name+')'; rodape(); rotaInicial(); }
-    catch(err){ alert('Não consegui ler essa planilha. Confira se é a base do PPA com as abas Base_PPA, OE e Destaques.'); }
-  });
+    A atualização é feita pela equipe do Departamento Administrativo/Controladoria, trocando o arquivo <b>${ARQUIVO}</b> no repositório do site.</details>`;
 }
 
 document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => { if(b.dataset.tela==='ficha') telaAnterior = document.querySelector('.tela.ativa').id.replace('tela-',''); mostra(b.dataset.tela); }));
