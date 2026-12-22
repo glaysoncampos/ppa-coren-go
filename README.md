@@ -115,3 +115,21 @@ Como atualizar: peça ao Claude (projeto "Transição 2027 · DADM/Controladoria
 **BASE_ATENDIMENTO.xlsx**, com o mesmo nome, para a pasta `atendimento` (Add file → Upload files → Commit changes).
 Nunca envie para cá a planilha do Power BI, que tem nomes e comentários.
 
+## Painel da Ouvidoria (pasta `ouvidoria/`)
+
+Os números da Ouvidoria do Coren-GO, a partir dos relatórios publicados no Portal da Transparência.
+Endereço: `https://glaysoncampos.github.io/ppa-coren-go/ouvidoria/`
+
+- **Estratégica**: manifestações, conclusão, comparação com o ano anterior, tipo, quem procurou e leitura para a gestão. Link: `#estrategica`.
+- **Tática**: situação, pendências e tipo em cada mês, e como as manifestações chegam. Link: `#tatica`.
+- **Operacional**: consulta por mês, com análise em palavras e satisfação. Link: `#operacional`.
+- **Analista**: seis perguntas respondidas e a origem dos números. Link: `#analista`.
+
+Arquivos:
+
+- `ouvidoria/index.html` — o painel. Lê `ouvidoria/BASE_OUVIDORIA.xlsx` e traz uma cópia de reserva dos dados embutida.
+- `ouvidoria/BASE_OUVIDORIA.xlsx` — a mesma base do Power BI. Tem só números, sem nomes, protocolos ou comentários.
+- `ouvidoria/manifest.json`, `ouvidoria/sw.js` — instalação como app e uso sem internet.
+
+Como atualizar: envie a nova **BASE_OUVIDORIA.xlsx**, com o mesmo nome, para a pasta `ouvidoria` (Add file → Upload files → Commit changes).
+O filtro de ano abre sempre no ano mais recente.

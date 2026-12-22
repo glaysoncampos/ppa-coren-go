@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel da Ouvidoria | Coren-GO</title>
+<meta name="theme-color" content="#0B2545">
+<meta name="description" content="Painel da Ouvidoria do Coren-GO: quantas manifestações chegaram, do que tratam e quanto já foi concluído.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',Roboto,Arial,sans-serif;background:#F2F5FA;color:#33445E;font-size:17px;line-height:1.45;padding-bottom:84px}
+header{background:#0B2545;color:#fff;padding:18px 18px 16px}
+header .k{font-size:12px;letter-spacing:.12em;color:#9FB3D1;font-weight:700}
+header h1{font-size:24px;line-height:1.2;margin-top:4px}
+header .s{font-size:15px;color:#C9D6EA;margin-top:2px}
+header .base{font-size:13px;color:#9FB3D1;margin-top:8px}
+main{max-width:760px;margin:0 auto;padding:16px 14px}
+section.pg{display:none}
+section.pg.on{display:block}
+h2{font-size:22px;color:#0B2545;margin:4px 2px 2px}
+.sub{font-size:15px;color:#5A6B85;margin:0 2px 14px}
+.card{background:#fff;border:1px solid #DDE3EC;border-top:6px solid #0F3D7A;border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.card h3{font-size:18px;color:#0B2545;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid #DDE3EC;border-top:6px solid #0F3D7A;border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:3px}
+.kpi.fraco{border-top-color:#B54708}
+.kpi .l{font-size:13px;color:#5A6B85;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.kpi .n{font-size:32px;font-weight:700;color:#0B2545;line-height:1.1}
+.kpi .n small{font-size:16px;color:#5A6B85;font-weight:600}
+.kpi .t{font-size:14px;color:#33445E}
+.kpi .m{font-size:13px;font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;background:#FEF0E1;color:#B54708;padding:1px 8px;border-radius:20px;text-transform:none;letter-spacing:0;margin-left:4px;vertical-align:1px}
+.ex{background:#F2F5FA;border-left:5px solid #0F3D7A;padding:9px 12px;font-size:14px;margin:4px 0 10px}
+.mini{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#EEF1F6;margin:6px 0 2px}
+.mini span{display:block;min-width:0}
+.lin{display:grid;grid-template-columns:44px 1fr 44px 72px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #F0F3F7;font-size:15px}
+.lin:last-child{border-bottom:0}
+.lin .m1{font-weight:700;color:#0B2545}
+.lin .q{text-align:right;font-weight:600;color:#5A6B85}
+.lin .p{text-align:right;font-weight:700}
+.trk{height:16px;background:#EEF1F6;border-radius:8px;overflow:hidden}
+.trk span{display:block;height:100%;background:#8FA8C8;border-radius:8px}
+.cab{display:grid;grid-template-columns:44px 1fr 44px 72px;gap:8px;font-size:12px;font-weight:700;color:#5A6B85;text-transform:uppercase;letter-spacing:.04em;padding-bottom:4px;border-bottom:1px solid #DDE3EC}
+.cab .r{text-align:right;white-space:nowrap}
+.sem{display:flex;align-items:flex-end;gap:14px;margin:6px 0 4px}
+.sem .rot{font-size:13px;font-weight:600;color:#5A6B85}
+.sem .num{font-size:36px;font-weight:700;color:#0B2545;line-height:1.05}
+.sem .antes{color:#8FA3BF}
+.sem .seta{font-size:26px;color:#8FA3BF;padding-bottom:4px}
+.pil{display:inline-block;font-size:14px;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:6px}
+.baixa{background:#FDECEA;color:#B42318}.alta{background:#E7F5EC;color:#1E7B46}.neutra{background:#EEF1F6;color:#5A6B85}
+.div{height:1px;background:#E1E7EF;margin:12px 0}
+.blk{border-left:5px solid #0F3D7A;padding:2px 0 2px 12px;margin:12px 0}
+.blk h4{font-size:16px;color:#0B2545;margin-bottom:3px}
+.blk p{font-size:15px}
+.set{padding:9px 0;border-bottom:1px solid #F0F3F7}
+.set:last-child{border-bottom:0}
+.set .top{display:flex;justify-content:space-between;gap:8px;font-size:16px}
+.set .top b{color:#0B2545}
+.set .top .p{font-weight:700;color:#0B2545}
+.set .bt{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:14px;color:#5A6B85}
+.set .bt .trk{flex:1}
+.set .cmp{font-size:14px;font-weight:600;margin-top:4px}
+.f{margin-bottom:12px}
+.f label{font-size:13px;font-weight:700;color:#5A6B85;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+select{width:100%;font-size:16px;padding:10px;border:1px solid #C9D3E3;border-radius:8px;background:#fff;color:#0B2545}
+.dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}
+.dl b{color:#0B2545;text-align:right}
+ul.reg{padding-left:18px;font-size:15px}
+ul.reg li{margin:5px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:#0B2545;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav a{color:#C9D6EA;text-decoration:none;text-align:center;font-size:13px;font-weight:600;padding:9px 2px;border-radius:10px}
+nav a.on{background:#fff;color:#0B2545}
+footer{max-width:760px;margin:0 auto;padding:4px 16px 24px;font-size:13px;color:#5A6B85}
+footer b{color:#0B2545}
+.aviso{background:#FFF4D6;color:#8A5A00;font-size:13px;padding:8px 12px;border-radius:8px;margin-bottom:12px;display:none}
+.vazio{font-size:15px;color:#5A6B85;padding:6px 0}
+.nota{font-size:14px;color:#5A6B85;margin-top:8px}
+header .ln{max-width:760px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+header label{font-size:13px;color:#C9D6EA;font-weight:700;display:block;margin-bottom:3px}
+header select{width:104px;font-weight:700}
+.leg{font-size:14px;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.leg i{width:14px;height:14px;border-radius:4px;margin-left:8px}.leg i:first-child{margin-left:0}
+.m1{font-weight:700;color:#0B2545;font-size:15px}
+.mes{display:grid;grid-template-columns:38px 1fr;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #F0F3F7}
+.b2{display:flex;align-items:center;gap:7px;font-size:15px;line-height:1.25}
+.b2 span{height:15px;border-radius:0 5px 5px 0;flex-shrink:0}
+.b2 b{color:#0B2545}.b2.an{font-size:13px;color:#5A6B85}.b2.an span{height:11px}.b2 em{font-style:normal}
+.bar{padding:6px 0}.bar .top{display:flex;justify-content:space-between;gap:10px;font-size:16px;margin-bottom:4px}.bar b{color:#0B2545}
+.bar .trk span{background:#0F3D7A}
+.pl,.plc{display:grid;grid-template-columns:36px 1fr 58px;gap:6px;align-items:center;padding:3px 0}
+.plc,.pnc{font-size:13px;font-weight:700;color:#5A6B85}.plc span:last-child{text-align:right;margin-left:-20px}
+.pl .p,.pn .p{text-align:right;font-weight:700;color:#0B2545;font-size:15px}
+.pb{display:flex;height:25px;line-height:25px;border-radius:5px;overflow:hidden;background:#E9EEF5;font-size:13px;font-weight:600;text-align:center}
+.pb span{display:block;white-space:nowrap;overflow:hidden}.pb .sem{display:block;width:100%;margin:0;color:#51627A;font-weight:600}
+.pb.alta{height:36px;line-height:36px;font-size:14px;border-radius:7px}
+.pn,.pnc{display:grid;grid-template-columns:38px 1fr 74px;gap:6px;align-items:center;padding:5px 0}.pnc span:last-child{text-align:right;margin-left:-40px}
+.nw{white-space:nowrap}.pb small{font-size:12px;letter-spacing:-.02em}
+.dup{display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px}.dup b{color:#0B2545;font-size:19px}
+.listas{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.lst h4{font-size:15px;color:#0F3D7A;border-bottom:2px solid #0F3D7A;margin-bottom:4px}
+.lst div{display:flex;justify-content:space-between;font-size:15px;padding:2px 0}.lst b{color:#0B2545}
+.dst{display:flex;align-items:center;gap:14px;background:#F2F5FA;border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:15px}.dst b{font-size:30px;color:#0B2545}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:6px 2px;border-bottom:1px solid #E6ECF4}th{font-size:12px;color:#0F3D7A;border-bottom:2px solid #0F3D7A}
+th:first-child,td:first-child{text-align:left}td b{color:#0B2545}tr.on td{background:#D6E5F8;font-weight:700}
+.rsp{display:flex;gap:14px;align-items:center}.cx{width:116px;flex-shrink:0;background:#F2F5FA;border-radius:10px;padding:12px 6px;text-align:center}
+.cx b{display:block;font-size:25px;color:#0F3D7A;line-height:1.2;white-space:nowrap}.cx span{display:block;font-size:13px;color:#5A6B85;line-height:1.3}.rsp p{font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">COREN-GO</div>
+  <h1>Painel da Ouvidoria</h1>
+  <div class="ln"><div><div class="s">Escuta e transparência a serviço da sociedade</div><div class="base" id="baseInfo"></div></div>
+  <div><label for="fAno">Ano</label><select id="fAno"></select></div></div>
+</header>
+<main>
+  <div class="aviso" id="aviso">Mostrando a cópia de reserva dos dados (a planilha não pôde ser lida agora).</div>
+  <section class="pg" id="pg-estrategica">
+    <h2>Visão Estratégica</h2><p class="sub">Quantas manifestações chegaram, do que tratam e quanto já foi concluído</p>
+    <div class="grid" id="eCards"></div>
+    <div class="card"><h3>Manifestações por mês</h3><p class="sub" id="eMesT" style="margin:0 0 4px"></p><div class="ex" id="eRes"></div><div id="eMeses"></div></div>
+    <div class="card"><h3>Tipo de manifestação</h3><div id="eTipos"></div></div>
+    <div class="card"><h3>Quem procurou a Ouvidoria</h3><div id="eQuem"></div></div>
+    <div class="card"><h3>Leitura para a gestão</h3><div id="eLeitura"></div></div>
+  </section>
+  <section class="pg" id="pg-tatica">
+    <h2>Visão Tática</h2><p class="sub">Situação, pendências e tipos em cada mês</p>
+    <div class="card"><h3>Situação em cada mês</h3><div class="ex">Como ler: cada barra é um mês, dividida pela situação no dia do relatório. À direita, a parte concluída.</div><div id="tSit"></div></div>
+    <div class="card"><h3>Não concluídas</h3><div id="tPend"></div></div>
+    <div class="card"><h3>Tipo de manifestação por mês</h3><div class="ex">Como ler: cada barra é um mês, dividida pelo tipo. À direita, a parte de denúncias.</div><div id="tTipo"></div></div>
+    <div class="card"><h3>Como as manifestações chegam</h3><div id="tChega"></div></div>
+  </section>
+  <section class="pg" id="pg-operacional">
+    <h2>Consulta por mês</h2><p class="sub">Escolha um mês para ver os números dele</p>
+    <div class="f"><label for="fMes">Mês</label><select id="fMes"></select></div>
+    <div class="grid" id="oCards"></div>
+    <div class="card"><h3 id="oNome"></h3><div class="listas" id="oListas"></div></div>
+    <div class="card"><h3>Análise do período</h3><div id="oAnalise"></div></div>
+    <div class="card"><h3>Satisfação</h3><div id="oNota"></div></div>
+    <div class="card"><h3>Todos os meses</h3><table id="oTab"></table><p class="nota">Traço (–): não informado no relatório.</p></div>
+  </section>
+  <section class="pg" id="pg-analista">
+    <h2>Perguntas que a gestão faria</h2><p class="sub">Seis respostas curtas, com os números do ano escolhido</p>
+    <div id="aPerg"></div>
+    <div class="card"><h3>De onde vêm os números</h3><p>Dos relatórios da Ouvidoria publicados no Portal da Transparência do Coren-GO. Contam só as manifestações do Coren-GO. Quando o relatório não traz um dado, o painel mostra "não informado", nunca zero.</p><p style="margin-top:8px">Este site mostra somente números. Não há nomes, protocolos nem comentários de cidadãos.</p></div>
+  </section>
+</main>
+<footer>Elaborado pelo <b>Departamento Administrativo/Controladoria do Coren-GO</b>.<br><span id="fonte"></span></footer>
+<nav aria-label="Páginas">
+  <a href="#estrategica" data-pg="estrategica">Estratégica</a>
+  <a href="#tatica" data-pg="tatica">Tática</a>
+  <a href="#operacional" data-pg="operacional">Operacional</a>
+  <a href="#analista" data-pg="analista">Analista</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const RESERVA = {"P":[{"id":"2026-M01","ano":2026,"mes":1,"nome":"jan/2026","total":90,"con":69,"enc":13,"tra":8,"out":0,"pend":null,"dias":null,"abe":null,"sig":null,"pf":null,"pj":null,"sit":90},{"id":"2026-M02","ano":2026,"mes":2,"nome":"fev/2026","total":96,"con":72,"enc":15,"tra":8,"out":1,"pend":null,"dias":null,"abe":null,"sig":null,"pf":null,"pj":null,"sit":96},{"id":"2026-M03","ano":2026,"mes":3,"nome":"mar/2026","total":122,"con":93,"enc":17,"tra":12,"out":0,"pend":null,"dias":null,"abe":null,"sig":null,"pf":null,"pj":null,"sit":122},{"id":"2026-M04","ano":2026,"mes":4,"nome":"abr/2026","total":82,"con":59,"enc":19,"tra":4,"out":0,"pend":null,"dias":null,"abe":null,"sig":null,"pf":null,"pj":null,"sit":82},{"id":"2026-M05","ano":2026,"mes":5,"nome":"mai/2026","total":71,"con":null,"enc":null,"tra":null,"out":null,"pend":null,"dias":null,"abe":null,"sig":null,"pf":66,"pj":5,"sit":null},{"id":"2026-M06","ano":2026,"mes":6,"nome":"jun/2026","total":79,"con":59,"enc":8,"tra":12,"out":0,"pend":null,"dias":null,"abe":null,"sig":null,"pf":null,"pj":null,"sit":79},{"id":"2026-M07","ano":2026,"mes":7,"nome":"jul/2026","total":68,"con":58,"enc":4,"tra":6,"out":0,"pend":13,"dias":19,"abe":22,"sig":46,"pf":58,"pj":10,"sit":68},{"id":"2026-M08","ano":2026,"mes":8,"nome":"ago/2026","total":62,"con":48,"enc":6,"tra":7,"out":1,"pend":20,"dias":23,"abe":28,"sig":34,"pf":57,"pj":5,"sit":62},{"id":"2026-M09","ano":2026,"mes":9,"nome":"set/2026","total":110,"con":94,"enc":10,"tra":6,"out":0,"pend":22,"dias":28,"abe":62,"sig":48,"pf":105,"pj":5,"sit":110},{"id":"2026-M10","ano":2026,"mes":10,"nome":"out/2026","total":109,"con":82,"enc":17,"tra":10,"out":0,"pend":33,"dias":33,"abe":54,"sig":55,"pf":95,"pj":14,"sit":109},{"id":"2026-M11","ano":2026,"mes":11,"nome":"nov/2026","total":171,"con":154,"enc":7,"tra":10,"out":0,"pend":22,"dias":55,"abe":114,"sig":57,"pf":159,"pj":12,"sit":171}],"T":{"2026-M05":{"Denúncia":51,"Informação":13,"Reclamação":6,"Sugestão":1},"2026-M07":{"Denúncia":43,"Informação":12,"Reclamação":13},"2026-M08":{"Denúncia":36,"Informação":14,"Reclamação":11,"Sugestão":1},"2026-M09":{"Denúncia":41,"Informação":30,"Reclamação":39},"2026-M10":{"Denúncia":43,"Informação":29,"Reclamação":37},"2026-M11":{"Denúncia":53,"Elogios":1,"Informação":53,"Reclamação":62,"Sugestão":2}},"A":{"2026-M01":{"Excelente":2,"Não atendeu":1,"Não avaliado":87},"2026-M02":{"Excelente":1,"Não avaliado":95},"2026-M03":{"Excelente":1,"Não avaliado":121},"2026-M04":{"Não avaliado":82},"2026-M06":{"Atendeu parcialmente":1,"Não atendeu":1,"Não avaliado":77}},"C":{"2026-M07":{"Técnico(a) de Enfermagem":27,"Enfermeiro(a)":25,"Outros":11,"Colaborador(a) do Sistema Cofen/Corens":3,"Comunidade":1,"Estudante":1},"2026-M08":{"Técnico(a) de Enfermagem":26,"Enfermeiro(a)":22,"Outros":10,"Estudante":2,"Comunidade":1,"Auxiliar de Enfermagem":1},"2026-M09":{"Técnico(a) de Enfermagem":59,"Enfermeiro(a)":36,"Outros":11,"Comunidade":2,"Auxiliar de Enfermagem":2},"2026-M10":{"Técnico(a) de Enfermagem":56,"Enfermeiro(a)":35,"Outros":9,"Auxiliar de Enfermagem":5,"Comunidade":4},"2026-M11":{"Técnico(a) de Enfermagem":94,"Enfermeiro(a)":54,"Outros":16,"Comunidade":3,"Auxiliar de Enfermagem":2,"Colaborador(a) do Sistema Cofen/Corens":1,"Estudante":1}},"H":[[2024,1,117],[2024,2,110],[2024,3,82],[2024,4,52],[2024,5,86],[2024,6,121],[2024,8,77],[2024,9,75],[2024,10,67],[2024,11,71],[2024,12,43],[2025,1,102],[2025,2,120],[2025,3,133],[2025,4,95],[2025,5,100],[2025,6,99],[2025,7,130],[2025,8,82],[2025,9,93],[2025,10,123],[2025,11,84],[2025,12,72]]};
+const ARQ = 'BASE_OUVIDORIA.xlsx';
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const PAGS = ['estrategica', 'tatica', 'operacional', 'analista'];
+let D = null, ANO = null;
+const $ = id => document.getElementById(id);
+const nf = x => Number(x).toLocaleString('pt-BR');
+const pc = x => (x * 100).toLocaleString('pt-BR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '%';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const num = v => (v === '' || v == null || isNaN(+v)) ? null : +v;
+const soma = l => { const v = l.filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
+const ou = (v, alt = '–') => v == null ? alt : nf(v);
+
+// Transforma as abas da planilha no formato usado pelo painel
+function prepara(ab) {
+  const grupo = (linhas, campo) => { const o = {}; linhas.forEach(x => { const q = num(x.quantidade); if (!x.periodo_id || q == null || !x[campo]) return; (o[x.periodo_id] ||= {})[x[campo]] = (o[x.periodo_id][x[campo]] || 0) + q; }); return o; };
+  const P = ab.periodos.filter(x => x.periodo_id && num(x.coren_total) != null).map(x => ({
+    id: x.periodo_id, ano: +x.ano, mes: +x.mes_numero, nome: MES[+x.mes_numero - 1] + '/' + x.ano, total: num(x.coren_total),
+    con: num(x.concluidas), enc: num(x.encaminhadas), tra: num(x.tramitando), out: soma([num(x.respondidas), num(x.a_distribuir)]),
+    pend: num(x.pendentes_carteira), dias: num(x.mais_antiga_dias), abe: num(x.abertas), sig: num(x.sigilosas), pf: num(x.pessoa_fisica), pj: num(x.pessoa_juridica)
+  })).sort((a, b) => a.ano - b.ano || a.mes - b.mes);
+  P.forEach(p => { p.sit = p.con == null ? null : soma([p.con, p.enc, p.tra, p.out]); });
+  return {P, T: grupo(ab.tipos.filter(x => x.conselho === 'COREN-GO'), 'tipo'), A: grupo(ab.avaliacoes, 'avaliacao'), C: grupo(ab.clientela, 'clientela'),
+    H: ab.historico.filter(x => num(x.total_coren_go) != null).map(x => [+x.ano, +x.mes_numero, +x.total_coren_go])};
+}
+
+const doAno = a => D.P.filter(p => p.ano === a);
+function totalDe(ano, mes) {
+  const p = D.P.find(x => x.ano === ano && x.mes === mes); if (p) return p.total;
+  const h = D.H.find(x => x[0] === ano && x[1] === mes); return h ? h[2] : null;
+}
+function junta(L, M) { // soma por categoria nos meses pedidos
+  const o = {}; let t = 0; const com = [], sem = [];
+  L.forEach(p => { const g = M[p.id]; if (!g) { sem.push(p); return; } com.push(p); for (const k in g) { o[k] = (o[k] || 0) + g[k]; t += g[k]; } });
+  return {o, t, com, sem, lista: Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))};
+}
+function resumo(L) {
+  const s = k => soma(L.map(p => p[k])), sit = s('sit'), com = L.filter(p => p.pend != null);
+  return {L, total: s('total'), ant: soma(L.map(p => totalDe(p.ano - 1, p.mes))), sit, con: s('con'), enc: s('enc'), tra: s('tra'), out: s('out'), taxa: sit ? s('con') / sit : null,
+    abe: s('abe'), sig: s('sig'), pf: s('pf'), pj: s('pj'), ult: com[com.length - 1] || null, pri: com[0] || null, semSit: L.filter(p => p.sit == null),
+    tipo: junta(L, D.T), quem: junta(L, D.C), nota: junta(L, D.A)};
+}
+const curtos = l => l.map(p => MES[p.mes - 1]).join(', ');
+const varia = (a, b) => { const v = (a - b) / b; return v === 0 ? 'igual' : pc(Math.abs(v)) + (v < 0 ? ' a menos' : ' a mais'); };
+const kpi = (l, n, t) => `<div class="kpi"><div class="l">${l}</div><div class="n">${n}</div><div class="t">${t}</div></div>`;
+const blk = (t, x) => `<div class="blk"><h4>${t}</h4><p>${x}</p></div>`;
+const nota = x => `<p class="nota">${x}</p>`;
+function barras(lista, total) {
+  const mx = Math.max(...lista.map(x => x[1]), 1);
+  return lista.map(([k, q]) => `<div class="bar"><div class="top"><span>${esc(k)}</span><span class="nw"><b>${nf(q)}</b> (${pc(q / total)})</span></div><div class="trk"><span style="width:${q / mx * 100}%"></span></div></div>`).join('');
+}
+const base = (g, R, nome) => g.sem.length ? nota(`Base: ${nf(g.t)} de ${nf(R.total)} manifestações. ${nome} não informado em: ${curtos(g.sem)}.`) : nota(`Base: todas as ${nf(g.t)} manifestações do período.`);
+
+function estrategica() {
+  const L = doAno(ANO), R = resumo(L), prim = L[0], ulti = L[L.length - 1];
+  $('eCards').innerHTML = kpi('Manifestações', nf(R.total), prim === ulti ? prim.nome : `${prim.nome} a ${ulti.nome}`)
+    + kpi('Concluídas', ou(R.con), R.sit ? `de ${nf(R.sit)} com situação informada` : 'não informado')
+    + kpi('Taxa de conclusão', R.taxa == null ? '–' : pc(R.taxa), R.semSit.length ? `não inclui ${curtos(R.semSit)}` : 'no dia de cada relatório')
+    + kpi('Em aberto', R.ult ? nf(R.ult.pend) : '–', R.ult ? 'no relatório mais recente' : 'não informado');
+  $('eMesT').textContent = `${ANO} comparado com ${ANO - 1}`;
+  $('eRes').innerHTML = R.ant ? `${prim === ulti ? 'Em ' + MES[prim.mes - 1] : `De ${MES[prim.mes - 1]} a ${MES[ulti.mes - 1]}`}: <b>${nf(R.total)}</b> em ${ANO} e ${nf(R.ant)} em ${ANO - 1} (${varia(R.total, R.ant)}).` : '';
+  const M = MES.map((m, i) => [m, (L.find(p => p.mes === i + 1) || {}).total ?? null, totalDe(ANO - 1, i + 1)]), mx = Math.max(...M.flatMap(x => [x[1] || 0, x[2] || 0]));
+  $('eMeses').innerHTML = `<div class="leg"><i style="background:#0F3D7A"></i>${ANO}<i style="background:#B4C3D8"></i>${ANO - 1}</div>` + M.filter(x => x[1] != null || x[2] != null).map(([m, a, b]) =>
+    `<div class="mes"><span class="m1">${m}</span><div><div class="b2"><span style="width:${(a || 0) / mx * 82}%;background:#0F3D7A"></span>${a == null ? '<em>sem relatório</em>' : `<b>${nf(a)}</b>`}</div><div class="b2 an"><span style="width:${(b || 0) / mx * 82}%;background:#B4C3D8"></span><em>${ou(b)}</em></div></div></div>`).join('');
+  $('eTipos').innerHTML = R.tipo.t ? barras(R.tipo.lista, R.tipo.t) + base(R.tipo, R, 'Tipo') : nota('Não informado nos relatórios do período.');
+  $('eQuem').innerHTML = R.quem.t ? barras(R.quem.lista, R.quem.t) + base(R.quem, R, 'Perfil') : nota('Não informado nos relatórios do período.');
+  const pico = L.reduce((a, b) => b.total >= a.total ? b : a), pa = totalDe(ANO - 1, pico.mes);
+  $('eLeitura').innerHTML = (R.ant ? blk(R.total < R.ant ? 'Procura menor' : 'Procura maior', `${varia(R.total, R.ant)} que ${ANO - 1}, até ${MES[ulti.mes - 1]}.`) : '')
+    + blk(`Pico em ${MES[pico.mes - 1]}`, `${nf(pico.total)} manifestações${pa != null ? `, contra ${nf(pa)} em ${MES[pico.mes - 1]}/${ANO - 1}` : ''}.`)
+    + (R.tipo.t ? blk(`${esc(R.tipo.lista[0][0])} lidera`, `${pc(R.tipo.lista[0][1] / R.tipo.t)} das que têm tipo informado.`) : '')
+    + (R.ult ? blk(`${nf(R.ult.pend)} em aberto`, `A mais antiga esperava há ${nf(R.ult.dias)} dias.`) : '')
+    + (R.taxa != null ? blk(`Sobre a taxa de ${pc(R.taxa)}`, 'É a situação no dia de cada relatório. Parte foi concluída depois.') : '');
+}
+
+function pilha(L, partes, falta, dir) {
+  return L.map(p => {
+    const v = partes(p), t = v ? soma(v.map(x => x[0])) : null;
+    const barra = t ? v.map(([q, c, f]) => q ? `<span style="width:${q / t * 100}%;background:${c};color:${f}">${q / t >= .07 ? nf(q) : ''}</span>` : '').join('') : `<span class="sem">${falta}</span>`;
+    return `<div class="pl"><span class="m1">${MES[p.mes - 1]}</span><div class="pb">${barra}</div><span class="p">${t ? pc(v[0][0] / t) : '–'}</span></div>`;
+  }).join('');
+}
+function tatica() {
+  const L = doAno(ANO), R = resumo(L), C = '#0F3D7A', E = '#3F78BF', W = '#fff', K = '#0B2545';
+  $('tSit').innerHTML = `<div class="leg"><i style="background:${C}"></i>Concluída<i style="background:${E}"></i>Encaminhada<i style="background:#EBB03A"></i>Tramitando<i style="background:#9AA8BA"></i>Outras</div><div class="plc"><span></span><span></span><span>Concluída</span></div>`
+    + pilha(L, p => p.sit == null ? null : [[p.con, C, W], [p.enc, E, W], [p.tra, '#EBB03A', K], [p.out, '#9AA8BA', K]], 'situação não informada');
+  const N = L.filter(p => p.pend != null), mx = Math.max(...N.map(p => p.pend), 1);
+  $('tPend').innerHTML = N.length ? '<div class="pnc"><span></span><span>Em aberto</span><span>Mais antiga há</span></div>' + N.map(p => `<div class="pn"><span class="m1">${MES[p.mes - 1]}</span><div class="b2"><span style="width:${p.pend / mx * 80}%;background:${C}"></span><b>${nf(p.pend)}</b></div><span class="p">${ou(p.dias)} dias</span></div>`).join('')
+    + nota(`Posição no dia de cada relatório. Os meses não se somam: a mesma manifestação pode aparecer em mais de um. Informado desde ${N[0].nome}.`) : nota('Não informado nos relatórios do período.');
+  $('tTipo').innerHTML = `<div class="leg"><i style="background:${C}"></i>Denúncia<i style="background:${E}"></i>Reclamação<i style="background:#B5D0F0"></i>Informação<i style="background:#9AA8BA"></i>Sugestão e elogio</div><div class="plc"><span></span><span></span><span>Denúncia</span></div>`
+    + pilha(L, p => { const g = D.T[p.id]; if (!g) return null; const t = soma(Object.values(g)), d = g['Denúncia'] || 0, r = g['Reclamação'] || 0, i = g['Informação'] || 0; return [[d, C, W], [r, E, W], [i, '#B5D0F0', K], [t - d - r - i, '#9AA8BA', K]]; }, 'tipo não informado');
+  const dupla = (a, b, la, lb, meses) => a == null ? nota('Não informado nos relatórios do período.') : `<div class="dup"><span><b>${nf(a)}</b> ${la}</span><span><b>${nf(b)}</b> ${lb}</span></div><div class="pb alta"><span style="width:${a / (a + b) * 100}%;background:${C};color:#fff">${pc(a / (a + b))}</span><span style="width:${b / (a + b) * 100}%;background:#B5D0F0;color:${K}"><small>${pc(b / (a + b))}</small></span></div>` + nota(`Informado em: ${curtos(meses)}.`);
+  $('tChega').innerHTML = dupla(R.abe, R.sig, 'abertas', 'sigilosas', L.filter(p => p.sig != null)) + '<div class="div"></div>' + dupla(R.pf, R.pj, 'pessoa física', 'pessoa jurídica', L.filter(p => p.pf != null));
+}
+
+function operacional() {
+  const T = doAno(ANO), sel = $('fMes').value, L = sel === 'todos' ? T : T.filter(p => p.mes === +sel), R = resumo(L), um = L.length === 1, p0 = L[0];
+  $('oNome').textContent = um ? 'Ficha de ' + p0.nome : `Ficha do ano (${T.length} ${T.length === 1 ? 'mês' : 'meses'})`;
+  $('oCards').innerHTML = kpi('Manifestações', nf(R.total), um ? p0.nome : 'soma dos meses') + kpi('Um ano antes', ou(R.ant), 'mesmo período')
+    + kpi('Taxa de conclusão', R.taxa == null ? '–' : pc(R.taxa), R.taxa == null ? 'não informado' : 'no dia do relatório') + kpi('Em aberto', R.ult ? nf(R.ult.pend) : '–', R.ult ? `${R.ult.nome}, até ${nf(R.ult.dias)} dias` : 'não informado');
+  const lst = (t, l) => `<div class="lst"><h4>${t}</h4>${l ? l.map(([a, b]) => `<div><span>${a}</span><b>${ou(b)}</b></div>`).join('') : '<p class="nota">Não informado</p>'}</div>`;
+  const g = R.tipo.o, c = R.quem.o, tz = k => g[k] || 0, cz = k => c[k] || 0, te = 'Técnico(a) de Enfermagem', en = 'Enfermeiro(a)', au = 'Auxiliar de Enfermagem';
+  $('oListas').innerHTML = lst('Situação', R.sit && [['Concluída', R.con], ['Encaminhada', R.enc], ['Tramitando', R.tra], ['Outras', R.out]])
+    + lst('Tipo', R.tipo.t && [['Denúncia', tz('Denúncia')], ['Reclamação', tz('Reclamação')], ['Informação', tz('Informação')], ['Sugestão e elogio', R.tipo.t - tz('Denúncia') - tz('Reclamação') - tz('Informação')]])
+    + lst('Quem procurou', R.quem.t && [['Técnico(a)', cz(te)], ['Enfermeiro(a)', cz(en)], ['Auxiliar', cz(au)], ['Demais', R.quem.t - cz(te) - cz(en) - cz(au)]])
+    + lst('Como chegou', (R.abe != null || R.pf != null) && [['Aberta', R.abe], ['Sigilosa', R.sig], ['Pessoa física', R.pf], ['Pessoa jurídica', R.pj]]);
+  const nn = R.nota.lista.filter(x => x[0] !== 'Não avaliado'), na = soma(nn.map(x => x[1])) || 0;
+  $('oNota').innerHTML = R.nota.t ? `<div class="dst"><b>${pc(na / R.nota.t)}</b><span>deram nota:<br>${nf(na)} de ${nf(R.nota.t)} manifestações</span></div>` + nn.map(([k, q]) => `<div class="bar"><div class="top"><span>${esc(k === 'Atendeu parcialmente' ? 'Atendeu em parte' : k)}</span><b>${nf(q)}</b></div><div class="trk"><span style="width:${q / nn[0][1] * 100}%"></span></div></div>`).join('')
+    + nota((na < 30 ? '<b>Poucas notas: não representam todos os atendidos.</b> ' : '') + `Informado em: ${curtos(R.nota.com)}.`) : nota('Satisfação não informada no relatório deste período.');
+  // análise em palavras
+  const RT = resumo(T), mT = T.map(p => p.total), media = RT.total / T.length, f = [];
+  if (um) {
+    const ma = p0.mes === 1 ? totalDe(p0.ano - 1, 12) : totalDe(p0.ano, p0.mes - 1);
+    f.push(['Volume', `${nf(R.total)} manifestações em ${p0.nome}${R.ant ? `, ${varia(R.total, R.ant)} que um ano antes (${nf(R.ant)})` : ''}${ma ? ` e ${varia(R.total, ma)} que no mês anterior (${nf(ma)})` : ''}.`]);
+    f.push(['No ano', R.total === Math.max(...mT) ? 'Foi o mês com mais manifestações.' : R.total === Math.min(...mT) ? 'Foi o mês com menos manifestações.' : `${R.total > media ? 'Acima' : 'Abaixo'} da média mensal (${nf(Math.round(media))}).`]);
+  } else {
+    const a = T.reduce((x, y) => y.total >= x.total ? y : x), b = T.reduce((x, y) => y.total <= x.total ? y : x);
+    f.push(['Volume', `${nf(R.total)} manifestações em ${T.length} meses${R.ant ? `, ${varia(R.total, R.ant)} que no mesmo período do ano anterior (${nf(R.ant)})` : ''}.`]);
+    f.push(['No ano', `O maior mês foi ${a.nome} (${nf(a.total)}) e o menor, ${b.nome} (${nf(b.total)}).`]);
+  }
+  if (R.taxa != null) f.push(['Conclusão', `${pc(R.taxa)} no dia do relatório${um ? `, ${R.taxa >= RT.taxa ? 'acima' : 'abaixo'} da taxa do ano (${pc(RT.taxa)})` : ''}.`]);
+  if (R.tipo.t) f.push(['Tipo mais comum', `${esc(R.tipo.lista[0][0])}, com ${nf(R.tipo.lista[0][1])} (${pc(R.tipo.lista[0][1] / R.tipo.t)}).`]);
+  if (R.quem.t) f.push(['Quem mais procurou', `${esc(R.quem.lista[0][0])}, com ${nf(R.quem.lista[0][1])} (${pc(R.quem.lista[0][1] / R.quem.t)}).`]);
+  if (R.ult) f.push(['Em aberto', `${nf(R.ult.pend)} em ${R.ult.nome}, a mais antiga há ${nf(R.ult.dias)} dias.`]);
+  const falta = [[R.sit, 'situação'], [R.tipo.t, 'tipo'], [R.quem.t, 'quem procurou'], [R.ult, 'em aberto']].filter(x => !x[0]).map(x => x[1]);
+  $('oAnalise').innerHTML = f.map(x => blk(...x)).join('') + (falta.length ? nota(`Não informado no relatório: ${falta.join('; ')}.`) : '');
+  $('oTab').innerHTML = '<tr><th>Mês</th><th>Total</th><th>Concl.</th><th>Aberto</th><th>Denún.</th><th>Recl.</th><th>Inform.</th></tr>' + T.map(p => { const t = D.T[p.id], q = k => t ? nf(t[k] || 0) : '–'; return `<tr${um && p === p0 ? ' class="on"' : ''}><td>${MES[p.mes - 1]}</td><td><b>${nf(p.total)}</b></td><td>${ou(p.con)}</td><td>${ou(p.pend)}</td><td>${q('Denúncia')}</td><td>${q('Reclamação')}</td><td>${q('Informação')}</td></tr>`; }).join('');
+}
+
+function analista() {
+  const L = doAno(ANO), R = resumo(L), Q = [];
+  const a = L.reduce((x, y) => y.total >= x.total ? y : x), b = L.reduce((x, y) => y.total <= x.total ? y : x), ni = 'não informado';
+  const v = R.ant ? (R.total - R.ant) / R.ant : null;
+  Q.push(['A procura aumentou ou diminuiu?', v == null ? '–' : (v < 0 ? '−' : '+') + pc(Math.abs(v)), 'em relação ao ano anterior', `${v == null ? '' : v < 0 ? '<b>Diminuiu.</b> ' : v > 0 ? '<b>Aumentou.</b> ' : '<b>Ficou igual.</b> '}Foram ${nf(R.total)} manifestações em ${L.length} ${L.length === 1 ? 'mês' : 'meses'}${R.ant ? `, contra ${nf(R.ant)} no mesmo período do ano anterior` : ''}. O maior mês foi ${a.nome} (${nf(a.total)}) e o menor, ${b.nome} (${nf(b.total)}).`]);
+  if (R.tipo.t) {
+    const [k, q] = R.tipo.lista[0], i = R.tipo.com[0], u = R.tipo.com[R.tipo.com.length - 1], g = (p, z) => nf(D.T[p.id][z] || 0);
+    Q.push(['O que as pessoas mais trazem?', pc(q / R.tipo.t), 'das que têm tipo informado', `<b>${esc(k)}.</b> São ${nf(q)} de ${nf(R.tipo.t)}.${i === u ? '' : ` De ${i.nome} a ${u.nome}, as reclamações foram de ${g(i, 'Reclamação')} para ${g(u, 'Reclamação')} no mês, e os pedidos de informação, de ${g(i, 'Informação')} para ${g(u, 'Informação')}.`}`]);
+  } else Q.push(['O que as pessoas mais trazem?', '–', ni, 'Os relatórios do período não informam o tipo.']);
+  if (R.quem.t) { const z = (R.quem.o['Técnico(a) de Enfermagem'] || 0) + (R.quem.o['Enfermeiro(a)'] || 0), c = R.quem.o['Comunidade'] || 0; Q.push(['Quem mais procura a Ouvidoria?', pc(z / R.quem.t), 'das que têm perfil informado', `<b>Técnicos(as) e enfermeiros(as).</b> São ${nf(z)} de ${nf(R.quem.t)}. A comunidade aparece em ${nf(c)} ${c === 1 ? 'manifestação' : 'manifestações'}.`]); }
+  else Q.push(['Quem mais procura a Ouvidoria?', '–', ni, 'Os relatórios do período não informam o perfil.']);
+  if (R.taxa != null) { const S = L.filter(p => p.sit), t = p => p.con / p.sit, m = S.reduce((x, y) => t(y) >= t(x) ? y : x), n = S.reduce((x, y) => t(y) <= t(x) ? y : x); Q.push(['A Ouvidoria conclui o que recebe?', pc(R.taxa), 'concluídas no dia do relatório', `<b>Na maior parte, ${R.taxa > .5 ? 'sim' : 'não'}.</b> A melhor taxa foi em ${m.nome} (${pc(t(m))}) e a menor, em ${n.nome} (${pc(t(n))}). Parte foi concluída depois do relatório.`]); }
+  else Q.push(['A Ouvidoria conclui o que recebe?', '–', ni, 'Os relatórios do período não informam a situação.']);
+  if (R.ult) Q.push(['Quanto espera quem está em aberto?', nf(R.ult.dias) + ' dias', 'espera da mais antiga', `<b>${nf(R.ult.pend)} em aberto em ${R.ult.nome}.</b>${R.pri === R.ult ? '' : ` Em ${R.pri.nome} eram ${nf(R.pri.pend)}, e a mais antiga esperava há ${nf(R.pri.dias)} dias.`}`]);
+  else Q.push(['Quanto espera quem está em aberto?', '–', ni, 'Os relatórios do período não informam as pendências.']);
+  const nt = R.nota.t, na = nt - (R.nota.o['Não avaliado'] || 0);
+  Q.push(['As pessoas pedem sigilo? Avaliam o serviço?', R.sig == null ? '–' : pc(R.sig / (R.abe + R.sig)), R.sig == null ? ni : 'são sigilosas', `${R.sig == null ? '' : `<b>${nf(R.sig)} de ${nf(R.abe + R.sig)} são sigilosas.</b> `}${nt ? `Só ${nf(na)} de ${nf(nt)} receberam nota (${pc(na / nt)})${na < 30 ? ', pouco para medir a satisfação' : ''}.` : 'A nota do serviço não foi informada.'}`]);
+  $('aPerg').innerHTML = Q.map((q, i) => `<div class="card"><h3>${i + 1}. ${q[0]}</h3><div class="rsp"><div class="cx"><b>${q[1]}</b><span>${q[2]}</span></div><p>${q[3]}</p></div></div>`).join('');
+}
+
+function mostra() {
+  const h = location.hash.slice(1), ok = PAGS.includes(h) ? h : 'estrategica';
+  document.querySelectorAll('section.pg').forEach(s => s.classList.toggle('on', s.id === 'pg-' + ok));
+  document.querySelectorAll('nav a').forEach(a => { const on = a.dataset.pg === ok; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+}
+function trocaAno() {
+  ANO = +$('fAno').value; const L = doAno(ANO);
+  $('fMes').innerHTML = '<option value="todos">Ano todo</option>' + L.map(p => `<option value="${p.mes}">${p.nome}</option>`).join('');
+  $('baseInfo').textContent = `Dados de ${L[0].nome}${L.length > 1 ? ' a ' + L[L.length - 1].nome : ''}`;
+  estrategica(); tatica(); operacional(); analista();
+}
+function monta(d, reserva) {
+  D = d; const anos = [...new Set(d.P.map(p => p.ano))].sort((a, b) => b - a);
+  $('fAno').innerHTML = anos.map(a => `<option>${a}</option>`).join('');
+  $('aviso').style.display = reserva ? 'block' : 'none';
+  $('fonte').textContent = reserva ? 'Dados: cópia de reserva guardada no site.' : 'Dados: planilha ' + ARQ + '.';
+  trocaAno(); mostra();
+}
+async function inicia() {
+  let d = null;
+  try {
+    if (typeof XLSX === 'undefined') throw new Error('sem leitor');
+    const r = await fetch(ARQ, {cache: 'no-cache'}); if (!r.ok) throw new Error('sem planilha');
+    const wb = XLSX.read(await r.arrayBuffer(), {type: 'array'}), ab = {};
+    ['periodos', 'tipos', 'avaliacoes', 'clientela', 'historico'].forEach(n => { ab[n] = XLSX.utils.sheet_to_json(wb.Sheets[n], {defval: ''}); });
+    d = prepara(ab); if (!d.P.length) throw new Error('planilha vazia');
+  } catch (e) { d = null; }
+  monta(d || RESERVA, !d);
+}
+$('fAno').addEventListener('change', trocaAno);
+$('fMes').addEventListener('change', operacional);
+window.addEventListener('hashchange', mostra);
+inicia();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
