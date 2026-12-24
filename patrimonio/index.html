@@ -39,9 +39,16 @@ header button{background:transparent;color:#fff;border-color:#7f9abf}
   <p id="subt">Coren-GO</p>
 </div></header>
 <main class="w">
+<button id="inst" style="margin-bottom:20px" hidden>Instalar no celular</button>
 
 <section id="v-entrar" class="pil">
   <img src="icon-192.png" alt="" width="112" height="112" style="justify-self:center;border-radius:24px">
+  <form id="fLink" class="pil" hidden>
+    <div><label for="lk">Cole aqui o link que você recebeu</label><input id="lk" autocomplete="off" autocapitalize="off" required></div>
+    <p class="sub">Só precisa fazer isso uma vez neste celular.</p>
+    <p id="erL" role="alert" style="color:var(--er)"></p>
+    <button class="pri">Continuar</button>
+  </form>
   <form id="fEntrar" class="pil">
     <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" required maxlength="60"></div>
     <div class="falta" style="border-radius:12px;padding:14px;text-align:center"><p>Seu código de acesso</p><p id="codG" style="font-size:40px;font-weight:800;letter-spacing:.15em;line-height:1.2"></p></div>
@@ -190,7 +197,9 @@ const usaBase = b => { BENS = new Map(); porPlaca = new Map(); SETORES = b.setor
     let k = x[0] + '|' + x[1], q = 1; while (BENS.has(k)) k = x[0] + '|' + x[1] + '#' + ++q; BENS.set(k, x); porPlaca.has(x[0]) ? porPlaca.get(x[0]).push(k) : porPlaca.set(x[0], [k]) }); carregou = true };
 
 let enviando = false, situacao = '', ocupado = false;
-const faixa = () => { if (TESTE) return; const n = S.fila.length, f = S.falhas || [];
+const faixa = () => { if (TESTE) return; const semAcesso = !S.chave || /link não vale/.test(situacao);
+  $('fLink').hidden = !semAcesso; $('fEntrar').hidden = semAcesso; if (semAcesso && tela && tela !== 'entrar') $('v-' + tela).prepend($('fLink')); else if (!semAcesso || tela === 'entrar') $('fEntrar').before($('fLink'));
+  const n = S.fila.length, f = S.falhas || [];
   const ruim = situacao || (f.length ? `A transferência ${f.map(o => o.r.n).join(', ')} não entrou na planilha. Guarde o PDF e avise o Glayson.` : semEspaco ? 'Este celular não está guardando os dados. Não feche a página.' : '');
   $('faixa').textContent = ruim || (ocupado && n ? 'A planilha está ocupada. O envio continua sozinho.' : '') || (n ? `Sem sinal: ${pl(n, 'registro aguardando', 'registros aguardando')} envio. Pode continuar.` : 'Tudo salvo na planilha');
   $('faixa').style.cssText = ruim ? 'background:var(--erb);color:var(--er)' : n ? '' : 'background:var(--okb);color:var(--ok)' };
@@ -225,19 +234,38 @@ const mostra = () => {
   for (const k in T) $('v-' + k).hidden = k !== v;
   $('tit').textContent = T[v][0]; $('subt').textContent = T[v][1](); $('volta').hidden = !volta[v];
   ({salas:pSalas, placas:pPlacas, conferir:pConferir, relatorio:pRelatorio, feita:pFeita}[v] || (() => {}))();
-  scrollTo(0, 0);
+  pInst(); if (!TESTE) faixa(); scrollTo(0, 0);
 };
 $('volta').onclick = () => ir(volta[tela]);
 
 // Caixa de pergunta: devolve o valor do botão tocado e o texto digitado
 const pergunta = (tit, txt, bts, campo) => new Promise(ok => {
-  $('dForm').innerHTML = `<h2>${esc(tit)}</h2>${txt ? `<p>${esc(txt)}</p>` : ''}` +
+  $('dForm').innerHTML = `<h2>${esc(tit)}</h2>${txt ? `<p style="white-space:pre-line">${esc(txt)}</p>` : ''}` +
     (campo ? `<div><label for="dCampo">${esc(campo)}</label><input id="dCampo" maxlength="80" autocomplete="off"></div>` : '') +
     bts.map(([v, r], i) => `<button value="${esc(v)}" class="${i ? '' : 'pri'}">${esc(r)}</button>`).join('');
   const d = $('dlg'); d.returnValue = '';
   d.onclose = () => ok([d.returnValue, $('dCampo')?.value.trim() || '']);
   d.showModal();
 });
+
+// ===== Instalar no celular =====
+const INST = CHAVE + '-inst', iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const noIcone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+let convite = null; // o Chrome avisa quando o sistema pode ser instalado
+const pInst = () => { $('inst').hidden = noIcone() || !S.chave || !/entrar|salas/.test(tela) || (!convite && (le(INST) || !matchMedia('(pointer:coarse)').matches)) };
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); convite = e; grava(INST, false); pInst() });
+addEventListener('appinstalled', () => { convite = null; grava(INST, true); pInst() });
+$('inst').onclick = async () => {
+  if (convite) { const c = convite; convite = null; c.prompt(); const r = await c.userChoice.catch(() => ({})); if (r.outcome === 'accepted') grava(INST, true); return pInst() }
+  if (!iOS) return pergunta('Instalar no celular', '1. Abra este link no Chrome.\n2. Toque nos três pontinhos, no alto da tela.\n3. Role a lista até o fim.\n4. Toque em "Adicionar à tela inicial" ou "Instalar app".', [['ok', 'Entendi']]);
+  const [v] = await pergunta('Instalar no iPhone', '1. Toque em "Copiar o link", aqui embaixo.\n2. Toque no botão Compartilhar do Safari (quadrado com seta para cima).\n3. Escolha "Adicionar à Tela de Início".\n4. Abra pelo ícone novo e cole o link quando ele pedir.\nÉ só na primeira vez.', [['copiar', 'Copiar o link'], ['', 'Fechar']]);
+  if (v !== 'copiar') return;
+  const l = location.origin + location.pathname + '#acesso-' + S.chave;
+  try { await navigator.clipboard.writeText(l); $('inst').textContent = 'Link copiado. Agora toque em Compartilhar' } catch { pergunta('Copie o link pelo WhatsApp', 'Não consegui copiar por aqui. Copie o link na mensagem que você recebeu e cole quando o ícone pedir.', [['ok', 'Entendi']]) } };
+$('fLink').onsubmit = e => { e.preventDefault(); const m = $('lk').value.match(/acesso-(\w+)/);
+  if (!m) return $('erL').textContent = 'Este não é o link completo. Copie a mensagem inteira que você recebeu.';
+  try { localStorage.removeItem(CHAVE + '-base') } catch {}
+  S.chave = m[1]; salvar(); location.reload() };
 
 // ===== Entrar =====
 $('nome').value = S.op; $('codG').textContent = CODIGO;
@@ -404,7 +432,7 @@ const cache = !TESTE && le(CHAVE + '-base'); if (cache) usaBase(cache);
 addEventListener('hashchange', mostra); mostra(); faixa(); if (cache) comBase(cache);
 const semLista = () => { if (!carregou) { situacao = 'Não consegui abrir a lista de bens. Confira a internet e abra o sistema de novo.'; TESTE ? $('faixa').textContent = situacao : faixa() } };
 if (TESTE) fetch('teste.json').then(r => r.json()).then(comBase).catch(semLista);
-else if (!S.chave) { situacao = 'Abra o sistema pelo link completo que você recebeu.'; faixa() }
+else if (!S.chave) { situacao = 'Falta o acesso. Cole o link que você recebeu.'; faixa() }
 else { chama({a:'base'}).then(d => { if (d.erro) { situacao = d.erro; return faixa() } grava(CHAVE + '-base', d); comBase(d); sincroniza() }).catch(semLista);
   addEventListener('online', sincroniza); setInterval(() => { if (!document.hidden && (tela === 'salas' || S.fila.length)) sincroniza() }, 30000);
   navigator.serviceWorker?.register('sw.js').catch(() => {}) }
