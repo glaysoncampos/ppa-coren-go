@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transferência de patrimônio</title>
+<meta name="claude:search" content="Sistema de celular para transferir bens móveis entre setores do Coren-GO. A pessoa escolhe a sala, digita as placas uma a uma, confere o relatório com nome, setor e total, marca para quem transferir e gera o relatório para WhatsApp ou PDF. Azul-escuro, letras grandes. Versão de teste.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json"><meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B2545">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0B2545;--sub:#475a75;--az:#0B2545;--az2:#0F3D7A;--cl:#e9f0fa;--li:#cfdbea;--ok:#14713d;--okb:#dff3e6;--an:#7a5200;--anb:#fff0c9;--er:#a3221b;--erb:#fde7e5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:26px;line-height:1.15}h2{font-size:22px;line-height:1.2}h3{font-size:18px}
+button,input,select{font:inherit;color:inherit}
+button,.bt{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;padding:12px 18px;border:2px solid var(--az2);border-radius:12px;background:#fff;color:var(--az2);font-weight:700;text-decoration:none;cursor:pointer}
+.pri{background:var(--az2);color:#fff}.peq{width:auto;min-height:44px;padding:6px 14px;font-size:16px;border-width:1px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #f0a400;outline-offset:2px}
+input,select{width:100%;min-height:56px;padding:10px 14px;border:2px solid #8aa0bd;border-radius:12px;background:#fff}
+label{display:block;font-weight:700;margin-bottom:6px}
+.w{max-width:640px;margin:0 auto;padding:20px 16px}
+.pil{display:grid;gap:16px}.sub{color:var(--sub);font-size:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--az);color:#fff}header .w{padding-block:16px;display:grid;gap:4px}
+header p{font-size:16px;color:#c9d8ec}.lin{display:flex;gap:12px;align-items:center;justify-content:space-between}
+header button{background:transparent;color:#fff;border-color:#7f9abf}
+.teste{background:var(--anb);color:var(--an);font-size:15px;text-align:center;padding:6px 16px;font-weight:600}
+</style>
+<div class="teste" id="faixa" role="status">Versão de teste: nada é gravado na planilha nem no Implanta</div>
+<header><div class="w">
+  <div class="lin"><h1 id="tit">Transferência de patrimônio</h1><button class="peq" id="volta" hidden>Voltar</button></div>
+  <p id="subt">Coren-GO</p>
+</div></header>
+<main class="w">
+
+<section id="v-entrar" class="pil">
+  <img src="icon-192.png" alt="" width="112" height="112" style="justify-self:center;border-radius:24px">
+  <form id="fEntrar" class="pil">
+    <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" required maxlength="60"></div>
+    <div class="falta" style="border-radius:12px;padding:14px;text-align:center"><p>Seu código de acesso</p><p id="codG" style="font-size:40px;font-weight:800;letter-spacing:.15em;line-height:1.2"></p></div>
+    <div><label for="cod">Digite o código que aparece acima</label><input id="cod" inputmode="numeric" autocomplete="off" required maxlength="12"></div>
+    <p id="erE" class="sub" role="alert" style="color:var(--er)"></p>
+    <button class="pri" id="bEntrar">Entrar</button>
+  </form>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.res div{padding:10px 4px;border-radius:12px;font-size:15px;line-height:1.2}.res b{display:block;font-size:28px;line-height:1.1}
+.falta{background:var(--cl)}.andamento{background:var(--anb);color:var(--an)}.ok{background:var(--okb);color:var(--ok)}
+#salas{display:grid;gap:10px}
+#salas button{justify-content:space-between;text-align:left;gap:12px;border:1px solid var(--li);color:var(--ink);padding:14px 16px}
+#salas small{display:block;font-weight:400;font-size:15px;color:var(--sub)}
+.tag{flex:none;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700}
+</style>
+<section id="v-salas" class="pil" hidden>
+  <div class="res" id="res"></div>
+  <div><label for="fSala">Procurar sala</label><input id="fSala" type="search" autocomplete="off"></div>
+  <div id="salas"></div>
+  <button id="nova">Acrescentar outra sala</button>
+  <p class="sub" id="exTx">Controladoria e Dívida Ativa já aparecem marcadas como exemplo de salas feitas em outro celular.</p>
+  <button class="peq" id="limpa" style="justify-self:center">Apagar o teste e recomeçar</button>
+</section>
+
+<style>
+.dig{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.dig input{font-size:30px;font-weight:700;letter-spacing:.06em;min-height:68px}.dig button{width:auto;min-height:68px}
+.tot{background:var(--az);color:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tot b{font-size:38px;line-height:1}
+.its{display:grid}.its li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--li)}
+.its .n{font-size:20px;font-weight:800;color:var(--az2)}.its p{overflow-wrap:anywhere}.its small{display:block;font-size:15px;color:var(--sub)}
+.its .av{color:var(--an);font-weight:600}
+.msg{border-radius:12px;padding:12px 14px;font-size:17px}.msg:empty{display:none}
+.msg.e{background:var(--erb);color:var(--er)}.msg.o{background:var(--okb);color:var(--ok)}
+</style>
+<section id="v-placas" class="pil" hidden>
+  <form id="fPlaca"><label for="placa">Número da placa</label>
+    <div class="dig"><input id="placa" inputmode="numeric" autocomplete="off" maxlength="7"><button class="pri" id="bAdd">Incluir</button></div></form>
+  <div id="msg" class="msg" role="status"></div>
+  <div class="tot"><span>Total de bens nesta sala</span><b id="tot">0</b></div>
+  <ul class="its" id="lista"></ul>
+  <button class="pri" id="bRel">Gerar relatório</button>
+</section>
+
+<style>
+.gr{border:1px solid var(--li);border-radius:14px;padding:14px 16px}.gr+.gr{margin-top:12px}
+.gr>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.gr>div b{flex:none}
+.gr li:last-child{border:0;padding-bottom:0}
+.para{background:var(--cl);border-radius:16px;padding:18px 16px}
+.tipos{font-size:16px;color:var(--sub)}
+</style>
+<section id="v-conferir" class="pil" hidden>
+  <div class="tot"><span>Total de bens</span><b id="tot2">0</b></div>
+  <p class="tipos" id="tipos"></p>
+  <div id="grupos"></div>
+  <button id="cConf">Copiar este relatório</button>
+  <form id="fPara" class="para pil">
+    <h2>Transferir para</h2>
+    <div><label for="setor">Setor</label><select id="setor" required></select></div>
+    <div id="dSetor" hidden><label for="setorN">Nome do setor</label><input id="setorN" maxlength="60" autocomplete="off"></div>
+    <div id="dResp"><label>Responsável</label><p id="resp" style="font-size:20px"></p><button type="button" class="peq" id="bOutro" style="margin-top:8px">Digitar outro nome</button></div>
+    <div id="dNome" hidden><label for="respN">Nome do responsável</label><input id="respN" maxlength="80" autocomplete="off"></div>
+    <p id="erP" role="alert" style="color:var(--er)"></p>
+    <button class="pri" id="bTransf">Gerar transferência</button>
+  </form>
+</section>
+
+<style>
+.fol{border:1px solid var(--li);border-radius:14px;padding:18px 16px;display:grid;gap:14px}
+.fol dl{margin:0;display:grid;gap:8px}.fol dt{font-size:15px;color:var(--sub)}.fol dd{margin:0;font-weight:700}
+.ass{border-top:1px solid var(--ink);margin-top:44px;padding-top:6px;text-align:center;font-size:16px}
+</style>
+<section id="v-relatorio" class="pil" hidden>
+  <div class="msg o">Sala marcada como verificada.</div>
+  <button class="pri" id="cRel">Copiar para o WhatsApp</button>
+  <button id="bPdf">Gerar PDF para imprimir e assinar</button>
+  <div id="msgR" class="msg" role="status"></div>
+  <article class="fol" id="folha"></article>
+  <button id="outras">Ir para outra sala</button>
+</section>
+
+<style>
+#v-feita .gr button{margin-top:10px}
+footer{border-top:1px solid var(--li);margin-top:24px}footer p{font-size:15px;color:var(--sub);text-align:center}
+dialog{width:min(92vw,480px);border:0;border-radius:18px;padding:22px 18px;color:var(--ink);font-size:18px}
+dialog::backdrop{background:#0b2545b3}dialog form{display:grid;gap:14px}
+</style>
+<section id="v-feita" class="pil" hidden>
+  <div class="msg o" id="feitaTx"></div>
+  <div id="feitas"></div>
+  <button id="reabrir">Digitar mais placas nesta sala</button>
+</section>
+</main>
+<footer><p class="w">Departamento Administrativo / Controladoria do Coren-GO<span id="baseTx"></span></p></footer>
+<dialog id="dlg"><form method="dialog" id="dForm"></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js" defer></script>
+<script>
+{
+// ===== Configuração =====
+const API = 'https://script.google.com/macros/s/AKfycbxisLlAfrC4tm4OSvh5exCJIvDfz8dqneZF0U40PE559xvcI7MFJ_szJlLjKFxp9Dn6/exec'; // endereço do programa da planilha (Apps Script). Vazio = modo de teste
+const TESTE = !API, CODIGO = String(1000 + Math.floor(Math.random() * 9000)), // novo a cada abertura
+  CHAVE = 'transf-patrimonio-v2', MAX = 400;
+let SETORES = []; // [setor, responsável], vem da planilha
+
+// ===== Utilidades =====
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
+const liga = /^(da|de|do|das|dos|e|em|com|para|c\/|p\/|s\/)$/i, sigla = /^(ti|dgep|tv|led|cpu|hd|gps|dvd|hp|ii|mdf|jbl|go|rcj|fax)$/i;
+const tc = s => String(s || '').split(' ').map((w, i) => /\d/.test(w) || sigla.test(w) ? w.toUpperCase() : liga.test(w) && i ? w.toLowerCase() : w.toLowerCase().replace(/^\(?\p{L}|(?<=['’-])\p{L}/gu, c => c.toUpperCase())).join(' ');
+const sem = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const dh = t => new Date(t).toLocaleString('pt-BR', {day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).replace(',', ' às');
+const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const bens = n => pl(n, 'bem', 'bens');
+
+// ===== Dados =====
+// srv = o que a planilha já tem; fila = o que este celular ainda não enviou; listas = placas em digitação
+const exemplo = () => TESTE ? {'Controladoria':{st:'ok',op:'Exemplo',t:Date.now()-36e5,total:14}, 'Dívida Ativa':{st:'andamento',op:'Exemplo',t:Date.now()-6e5}} : {};
+const vazio = () => ({op:'', chave:'', srv:{salas:exemplo(), transf:[]}, fila:[], listas:{}, sala:'', rel:''});
+const le = c => { try { return JSON.parse(localStorage.getItem(c)) } catch {} };
+let semEspaco = false;
+const grava = (c, v) => { try { localStorage.setItem(c, JSON.stringify(v)); if (c === CHAVE) semEspaco = false } catch { if (c === CHAVE) semEspaco = true } };
+let S = le(CHAVE) || vazio();
+const salvar = () => grava(CHAVE, S);
+const mAc = location.hash.match(/^#acesso-(\w+)$/); // o link enviado às pessoas traz o acesso
+if (mAc) { if (S.chave !== mAc[1]) try { localStorage.removeItem(CHAVE + '-base') } catch {}
+  S.chave = mAc[1]; salvar(); history.replaceState(null, '', location.pathname) }
+
+const aplica = (e, o) => { // mesma regra no celular e na planilha
+  if (o.a === 'sala') e.salas[o.sala] = {st:'andamento', op:o.op, t:o.t};
+  if (o.a === 'transf' && !e.transf.some(x => x.n === o.r.n)) e.transf.push(o.r);
+  const R = e.transf.filter(x => x.sala === (o.sala || o.r?.sala)), u = R.at(-1);
+  if (o.a !== 'sala') { if (u) e.salas[u.sala] = {st:'ok', op:u.op, t:u.t, total:R.reduce((s, x) => s + x.itens.length, 0)}; else delete e.salas[o.sala] }
+  return e };
+let V; const vista = () => { V = [...(S.falhas || []), ...S.fila].reduce(aplica, structuredClone(S.srv)) }; vista();
+
+let ENTREGA = ''; // quem entrega os bens e também assina (vem da planilha, aba Comece aqui)
+const quemEntrega = r => ENTREGA && sem(ENTREGA) !== sem(r.resp) ? ENTREGA : '';
+let BENS = new Map(), porPlaca = new Map(), carregou = false;
+const usaBase = b => { BENS = new Map(); porPlaca = new Map(); SETORES = b.setores; ENTREGA = String(b.entrega || '').trim();
+  b.bens.forEach(x => { x[0] = String(x[0]).replace(/\D/g, '').padStart(4, '0'); // mesma regra da planilha: placa|bem, e #2, #3 se repetir
+    let k = x[0] + '|' + x[1], q = 1; while (BENS.has(k)) k = x[0] + '|' + x[1] + '#' + ++q; BENS.set(k, x); porPlaca.has(x[0]) ? porPlaca.get(x[0]).push(k) : porPlaca.set(x[0], [k]) }); carregou = true };
+
+let enviando = false, situacao = '', ocupado = false;
+const faixa = () => { if (TESTE) return; const n = S.fila.length, f = S.falhas || [];
+  const ruim = situacao || (f.length ? `A transferência ${f.map(o => o.r.n).join(', ')} não entrou na planilha. Guarde o PDF e avise o Glayson.` : semEspaco ? 'Este celular não está guardando os dados. Não feche a página.' : '');
+  $('faixa').textContent = ruim || (ocupado && n ? 'A planilha está ocupada. O envio continua sozinho.' : '') || (n ? `Sem sinal: ${pl(n, 'registro aguardando', 'registros aguardando')} envio. Pode continuar.` : 'Tudo salvo na planilha');
+  $('faixa').style.cssText = ruim ? 'background:var(--erb);color:var(--er)' : n ? '' : 'background:var(--okb);color:var(--ok)' };
+const chama = async corpo => { const r = await fetch(API, {method:'POST', body:JSON.stringify({chave:S.chave, ...corpo})}); return r.json() };
+const sincroniza = async () => { if (TESTE || enviando || !S.op) return; enviando = true;
+  try { const ops = S.fila.slice(0, 50), d = await chama({ops}); ocupado = !!d.ocupado;
+    if (ocupado) situacao = ''; else if (d.erro) situacao = d.erro; else { situacao = ''; S.srv = d.estado; S.fila = S.fila.slice(ops.length);
+      (d.recusados || []).forEach(n => { const o = ops.find(x => x.r?.n === n); if (o) (S.falhas ||= []).push(o) });
+      vista(); salvar(); ({salas:pSalas, feita:pFeita}[tela] || (() => {}))() }
+  } catch {} enviando = false; faixa(); if (S.fila.length && !situacao && navigator.onLine) setTimeout(sincroniza, 4000) };
+const faz = o => { if (TESTE) aplica(S.srv, o); else S.fila.push(o); vista(); salvar(); faixa(); sincroniza() };
+const novoNum = () => { const d = new Date(), z = n => String(n).padStart(2, '0'), L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let n; do n = z(d.getDate()) + z(d.getMonth() + 1) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(4)), x => L[x % 32]).join(''); while (V.transf.some(x => x.n === n)); return n };
+const lista = () => S.listas[S.sala] ||= [];
+
+// ===== Telas =====
+const T = {
+  entrar:['Transferência de patrimônio',() => 'Coren-GO'], salas:['Salas',() => 'Operador: ' + S.op],
+  placas:['Digitar placas',() => S.sala], conferir:['Conferir',() => S.sala],
+  relatorio:['Relatório de transferência',() => S.sala], feita:['Sala verificada',() => S.sala]};
+const volta = {placas:'salas', conferir:'placas', relatorio:'salas', feita:'salas'};
+let tela = '';
+const ir = v => { if (location.hash === '#' + v) mostra(); else location.hash = v };
+const mostra = () => {
+  let v = location.hash.slice(1);
+  if (!T[v]) v = S.op ? 'salas' : 'entrar';
+  if (!S.op) v = 'entrar';
+  if (/placas|conferir|relatorio|feita/.test(v) && !S.sala) v = 'salas';
+  if (v === 'conferir' && !lista().length) v = 'placas';
+  if (v === 'relatorio' && !V.transf.some(x => x.n === S.rel)) v = 'salas';
+  tela = v;
+  for (const k in T) $('v-' + k).hidden = k !== v;
+  $('tit').textContent = T[v][0]; $('subt').textContent = T[v][1](); $('volta').hidden = !volta[v];
+  ({salas:pSalas, placas:pPlacas, conferir:pConferir, relatorio:pRelatorio, feita:pFeita}[v] || (() => {}))();
+  scrollTo(0, 0);
+};
+$('volta').onclick = () => ir(volta[tela]);
+
+// Caixa de pergunta: devolve o valor do botão tocado e o texto digitado
+const pergunta = (tit, txt, bts, campo) => new Promise(ok => {
+  $('dForm').innerHTML = `<h2>${esc(tit)}</h2>${txt ? `<p>${esc(txt)}</p>` : ''}` +
+    (campo ? `<div><label for="dCampo">${esc(campo)}</label><input id="dCampo" maxlength="80" autocomplete="off"></div>` : '') +
+    bts.map(([v, r], i) => `<button value="${esc(v)}" class="${i ? '' : 'pri'}">${esc(r)}</button>`).join('');
+  const d = $('dlg'); d.returnValue = '';
+  d.onclose = () => ok([d.returnValue, $('dCampo')?.value.trim() || '']);
+  d.showModal();
+});
+
+// ===== Entrar =====
+$('nome').value = S.op; $('codG').textContent = CODIGO;
+$('fEntrar').onsubmit = e => { e.preventDefault();
+  if ($('cod').value.trim() !== CODIGO) return $('erE').textContent = 'Código errado. Confira e digite de novo.';
+  if (!$('nome').value.trim()) return $('erE').textContent = 'Digite o seu nome.';
+  $('erE').textContent = ''; S.op = $('nome').value.trim(); salvar(); sincroniza(); ir('salas') };
+
+// ===== Salas =====
+const ROT = {falta:'Falta', andamento:'Em andamento', ok:'Verificada'};
+const nomes = () => [...new Set([...SETORES.map(x => x[0]), ...Object.keys(V.salas), ...(S.extra || [])])];
+const pSalas = () => {
+  const st = n => V.salas[n]?.st || 'falta', c = {falta:0, andamento:0, ok:0};
+  nomes().forEach(n => c[st(n)]++);
+  $('res').innerHTML = `<div class="falta"><b>${c.falta}</b>faltam</div><div class="andamento"><b>${c.andamento}</b>em andamento</div><div class="ok"><b>${c.ok}</b>verificadas</div>`;
+  const q = sem($('fSala').value);
+  $('salas').innerHTML = nomes().filter(n => sem(n).includes(q)).map(n => { const s = V.salas[n], e = st(n);
+    const sub = e === 'ok' ? `${s.op}, ${dh(s.t)}, ${bens(s.total)}` : e === 'andamento' ? `Com ${s.op}, desde ${dh(s.t)}` : '';
+    return `<button data-s="${esc(n)}"><span>${esc(n)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="tag ${e}">${ROT[e]}</span></button>` }).join('') || '<p class="sub">Nenhuma sala com esse nome.</p>';
+};
+$('fSala').oninput = pSalas;
+$('salas').onclick = async e => {
+  const n = e.target.closest('button')?.dataset.s; if (!n) return;
+  const s = V.salas[n];
+  if (s?.st === 'ok') { S.sala = n; salvar(); return ir('feita') }
+  if (s?.st === 'andamento' && s.op !== S.op) {
+    const [r] = await pergunta('Sala em andamento', `${s.op} já está fazendo ${n}. Quer entrar mesmo assim?`, [['nao','Escolher outra sala'],['sim','Entrar mesmo assim']]);
+    if (r !== 'sim') return }
+  S.sala = n; salvar(); ir('placas') };
+$('nova').onclick = async () => {
+  let [r, t] = await pergunta('Outra sala', '', [['ok','Acrescentar'],['','Cancelar']], 'Nome da sala');
+  if (r !== 'ok' || !t) return; t = t.slice(0, 60);
+  if (!nomes().some(n => sem(n) === sem(t))) (S.extra ||= []).push(t);
+  salvar(); $('fSala').value = ''; pSalas() };
+$('limpa').onclick = async () => {
+  const [r] = await pergunta('Apagar o teste?', 'Apaga as placas e os relatórios digitados neste celular.', [['nao','Não apagar'],['sim','Apagar']]);
+  if (r === 'sim') { const op = S.op; S = vazio(); S.op = op; vista(); salvar(); pSalas() } };
+$('limpa').hidden = $('exTx').hidden = !TESTE;
+
+// ===== Placas =====
+const bem = k => { const b = BENS.get(k); return b ? {p:b[0], b:tc(b[1]), d:b[2], t:tc(b[3]), r:tc(b[4]), u:tc(b[5])} : null };
+const ver = x => x.k && bem(x.k) || {p:x.p || x.k.split('|')[0], b:x.b || tc((x.k || '').split('|')[1]?.replace(/#\d+$/, '')) || 'Sem descrição', d:'', t:'Fora da lista', r:'Não consta', u:'fora da lista do Implanta', fora:1};
+const msg = (t, c, id = 'msg') => { $(id).textContent = t; $(id).className = 'msg ' + (c || '') };
+const li = (x, rem, semDono) => { const v = ver(x);
+  return `<li><span class="n">${esc(v.p)}</span><p>${esc(v.b)}${v.d ? `<small>${esc(v.d)}</small>` : ''}${semDono ? '' : `<small class="${v.fora ? 'av' : ''}">${v.fora ? 'Fora da lista: verificar no Implanta' : esc(v.r + ' · ' + v.u)}</small>`}</p>` +
+    (rem != null ? `<button class="peq" data-r="${rem}" aria-label="Tirar a placa ${esc(v.p)}">Tirar</button>` : '') + '</li>' };
+const pPlacas = () => {
+  const L = lista(); $('tot').textContent = L.length; $('bRel').disabled = !L.length;
+  $('lista').innerHTML = carregou ? L.map((x, i) => li(x, i)).reverse().join('') : '<li>Carregando a lista de bens...</li>';
+  $('bAdd').disabled = !carregou };
+const comeca = () => { const s = V.salas[S.sala]; if (s?.st !== 'andamento' || s.op !== S.op) faz({a:'sala', sala:S.sala, op:S.op, t:Date.now()}) };
+$('fPlaca').onsubmit = async e => { e.preventDefault();
+  const n = $('placa').value.replace(/\D/g, ''); if (!n || !carregou) return $('placa').focus();
+  if (lista().length >= MAX) return msg(`Chegou a ${MAX} bens. Gere a transferência destes e depois continue na mesma sala.`, 'e');
+  const p = n.padStart(4, '0'), L = lista(); let c = porPlaca.get(p) || [], x;
+  $('placa').value = '';
+  if (c.length > 1) {
+    const [r] = await pergunta('Placa repetida', `A placa ${p} aparece em ${c.length} bens. Qual está na sala?`, [...c.map(i => [i, bem(i).b + (bem(i).d ? ': ' + bem(i).d : '') + ' (' + bem(i).u + ')']), ['','Cancelar']]);
+    if (r === '') return $('placa').focus(); c = [r] }
+  if (c.length) x = {k:c[0]}; else {
+    if (L.some(y => y.p === p)) { msg(`A placa ${p} já foi digitada nesta sala.`, 'e'); return $('placa').focus() }
+    const [r, t] = await pergunta(`Placa ${p} não encontrada`, 'Ela não está na lista do Implanta. Confira o número na plaqueta.', [['nao','Digitar de novo'],['sim','Anotar assim mesmo']], 'O que é este bem? (se for anotar)');
+    if (r !== 'sim') { msg('', ''); return $('placa').focus() }
+    if (!t) { msg(`Para anotar a placa ${p}, escreva o que é o bem.`, 'e'); return $('placa').focus() } x = {p, b:t} }
+  if (x.k && L.some(y => y.k === x.k || (!y.k && y.p === p))) { msg(`A placa ${p} já foi digitada nesta sala.`, 'e'); return $('placa').focus() }
+  const igual = y => y.k ? y.k === x.k : y.p === p;
+  const tr = V.transf.findLast(t => t.itens.some(igual)), ou = Object.keys(S.listas).find(s => s !== S.sala && S.listas[s].some(igual));
+  if (tr || ou) {
+    const [r] = await pergunta(`Placa ${p} já usada`, tr ? `Já foi transferida para ${tr.resp}, ${tr.setor}, em ${dh(tr.t)}.` : `Já foi digitada na sala ${ou}.`, [['nao','Não incluir'],['sim','Incluir assim mesmo']]);
+    if (r !== 'sim') { msg('', ''); return $('placa').focus() } }
+  comeca(); L.push(x); salvar(); pPlacas(); msg(`Placa ${p} incluída: ${ver(x).b}`, 'o'); $('placa').focus() };
+$('lista').onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return;
+  const [x] = lista().splice(+b.dataset.r, 1); if (!lista().length) faz({a:'livre', sala:S.sala});
+  salvar(); pPlacas(); msg(`Placa ${ver(x).p} retirada.`, 'o') };
+$('bRel').onclick = () => { msg('', ''); ir('conferir') };
+
+// ===== Conferir e transferir =====
+const agrupa = L => { const g = new Map(); L.forEach(x => { const v = ver(x), k = v.r + ' · ' + v.u; g.has(k) || g.set(k, []); g.get(k).push(x) }); return [...g] };
+const porTipo = L => { const c = {}; L.forEach(x => { const t = ver(x).t; c[t] = (c[t] || 0) + 1 }); return Object.entries(c).sort((a, b) => b[1] - a[1]).map(([t, n]) => `${t}: ${n}`).join(' · ') };
+let outro = false;
+const pConferir = () => {
+  const L = lista(); $('tot2').textContent = L.length; $('tipos').textContent = carregou ? porTipo(L) : '';
+  $('grupos').innerHTML = carregou ? agrupa(L).map(([k, xs]) => `<div class="gr"><div><h3>${esc(k)}</h3><b>${bens(xs.length)}</b></div><ul class="its">${xs.map(x => li(x, null, 1)).join('')}</ul></div>`).join('') : '<p>Carregando a lista de bens...</p>';
+  $('setor').innerHTML = '<option value="">Escolha o setor</option>' + nomes().map(n => `<option>${esc(n)}</option>`).join('') + '<option value="*">Outro setor</option>';
+  const D = S.dest?.sala === S.sala ? S.dest : {setor:S.sala};
+  $('setor').value = D.setor; outro = !!D.outro; $('respN').value = D.resp || ''; $('setorN').value = D.setorN || ''; $('erP').textContent = ''; $('cConf').textContent = 'Copiar este relatório'; pSetor() };
+const padrao = () => SETORES.find(x => x[0] === $('setor').value)?.[1] || '';
+const pSetor = () => { const v = $('setor').value, r = padrao();
+  $('dSetor').hidden = v !== '*'; $('dResp').hidden = !r || outro; $('resp').textContent = r; $('dNome').hidden = !v || (!!r && !outro) };
+$('setor').onchange = () => { outro = false; $('respN').value = ''; pSetor() };
+$('fPara').addEventListener('input', () => { S.dest = {sala:S.sala, setor:$('setor').value, setorN:$('setorN').value, outro, resp:$('respN').value}; salvar() });
+$('bOutro').onclick = () => { outro = true; pSetor(); $('respN').focus() };
+const linhas = L => L.map((x, i) => { const v = ver(x); return `${i + 1}. Placa ${v.p} - ${v.b}${v.fora ? ' (fora da lista, verificar)' : ''}` });
+const cab = TESTE ? '*VERSÃO DE TESTE, SEM VALOR*\n' : '';
+const txtConf = L => `${cab}*RELATÓRIO DE CONFERÊNCIA DE BENS*\nCoren-GO\n\n*Sala:* ${S.sala}\n*Conferido por:* ${S.op}\n*Data:* ${dh(Date.now())}\n\n` +
+  agrupa(L).map(([k, xs]) => `*${k}* (${bens(xs.length)})\n${linhas(xs).join('\n')}`).join('\n\n') + `\n\n*TOTAL: ${bens(L.length)}*`;
+const copia = async (t, bt) => {
+  let ok = false; try { await navigator.clipboard.writeText(t); ok = true } catch {
+    const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); try { ok = document.execCommand('copy') } catch {} a.remove() }
+  const o = bt.dataset.o ||= bt.textContent; bt.textContent = ok ? 'Copiado. Agora cole no WhatsApp' : 'Não consegui copiar. Tente de novo'; setTimeout(() => bt.textContent = o, 4000) };
+$('cConf').onclick = e => copia(txtConf(lista()), e.currentTarget);
+$('fPara').onsubmit = e => { e.preventDefault(); if (!carregou) return;
+  const setor = $('setor').value === '*' ? $('setorN').value.trim() : $('setor').value, resp = $('dNome').hidden ? padrao() : $('respN').value.trim();
+  if (!setor) return $('erP').textContent = 'Escolha o setor que vai receber os bens.';
+  if (!resp) return $('erP').textContent = 'Digite o nome do responsável.';
+  const n = novoNum(), t = Date.now(), itens = lista(); S.rel = n; delete S.listas[S.sala];
+  faz({a:'transf', r:{n, sala:S.sala, setor, resp, op:S.op, t, itens}}); ir('relatorio') };
+
+// ===== Relatório de transferência =====
+const DECL = 'Declaro que recebi e conferi os bens listados neste relatório e que passo a ser responsável por eles, com as ressalvas anotadas em Observações, se houver.';
+const num = r => r.n;
+const atual = () => V.transf.find(x => x.n === S.rel);
+const pRelatorio = () => { const r = atual(); msg('', '', 'msgR');
+  $('folha').innerHTML = `<h2>Transferência nº ${num(r)}</h2><dl><div><dt>Novo responsável e setor de destino</dt><dd>${esc(r.resp)}<br>${esc(r.setor)}</dd></div><div><dt>Sala verificada</dt><dd>${esc(r.sala)}</dd></div><div><dt>Verificado por, data da verificação</dt><dd>${esc(r.op)}, ${dh(r.t)}</dd></div><div><dt>Total</dt><dd>${bens(r.itens.length)}</dd></div></dl>` +
+    (carregou ? agrupa(r.itens).map(([k, xs]) => `<div class="gr" style="margin:0"><div><h3>Sai de: ${esc(k)}</h3><b>${bens(xs.length)}</b></div><ul class="its">${xs.map(x => li(x, null, 1)).join('')}</ul></div>`).join('') : '<p>Carregando a lista de bens...</p>') +
+    `<p>${DECL}</p><p class="ass">${esc(r.resp)}<br>Novo responsável</p>` + (quemEntrega(r) ? `<p class="ass">${esc(quemEntrega(r))}<br>Quem entrega os bens</p>` : '') };
+const txtRel = r => `${cab}*RELATÓRIO DE TRANSFERÊNCIA DE BENS Nº ${num(r)}*\nCoren-GO\n\n*Novo responsável:* ${r.resp}\n*Setor de destino:* ${r.setor}\n*Sala verificada:* ${r.sala}\n*Verificado por:* ${r.op}\n*Data da verificação:* ${dh(r.t)}\n\n` +
+  agrupa(r.itens).map(([k, xs]) => `*Sai de: ${k}* (${bens(xs.length)})\n${linhas(xs).join('\n')}`).join('\n\n') +
+  `\n\n*TOTAL: ${bens(r.itens.length)}*\n\n${DECL}\n\nObservações: ______________________________\n\nAssinatura: ______________________________\n${r.resp} (novo responsável)\nData: ____/____/______${quemEntrega(r) ? `\n\nAssinatura: ______________________________\n${quemEntrega(r)} (quem entrega os bens)\nData: ____/____/______` : ''}\n\n_Imprimir em 2 vias: uma fica com o novo responsável e a outra vai para o André atualizar no Implanta._`;
+$('cRel').onclick = e => carregou && copia(txtRel(atual()), e.currentTarget);
+const fazPdf = r => {
+  const doc = new jspdf.jsPDF({unit:'mm', format:'a4'}), vias = ['1ª via: novo responsável', '2ª via: patrimônio (André), para atualizar no Implanta'];
+  vias.forEach((via, k) => { if (k) doc.addPage();
+    doc.setFillColor(11, 37, 69); doc.rect(0, 0, 210, 26, 'F'); doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+    doc.text('Relatório de transferência de bens nº ' + num(r), 14, 12); doc.setFont('helvetica', 'normal'); doc.setFontSize(10.5);
+    doc.text('Conselho Regional de Enfermagem de Goiás (Coren-GO)', 14, 19); doc.setTextColor(20); let y = 34;
+    if (TESTE) { doc.setTextColor(163, 34, 27); doc.setFont('helvetica', 'bold'); doc.text('VERSÃO DE TESTE, SEM VALOR', 14, y); doc.setTextColor(20); y += 7 }
+    for (const [a, b] of [['Novo responsável:', r.resp], ['Setor de destino:', r.setor], ['Sala verificada:', r.sala], ['Verificado por:', r.op], ['Data da verificação:', dh(r.t)], ['Total:', bens(r.itens.length)]]) {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.text(a, 14, y); doc.setFont('helvetica', 'normal'); doc.text(b, 58, y); y += 6 }
+    doc.autoTable({startY:y + 2, margin:{left:14, right:14, bottom:18}, head:[['Item', 'Placa', 'Bem', 'Responsável e setor atuais']],
+      body:r.itens.map((x, i) => { const v = ver(x); return [i + 1, v.p, v.b + (v.d ? '\n' + v.d : ''), v.fora ? 'Fora da lista: verificar no Implanta' : v.r + '\n' + v.u] }),
+      styles:{fontSize:9.5, cellPadding:1.8, lineColor:[190, 203, 220], lineWidth:.1, textColor:20}, headStyles:{fillColor:[15, 61, 122], textColor:255},
+      columnStyles:{0:{cellWidth:12}, 1:{cellWidth:17, fontStyle:'bold'}, 3:{cellWidth:58}}, rowPageBreak:'avoid', theme:'grid'});
+    y = doc.lastAutoTable.finalY + 10; if (y > 196) { doc.addPage(); doc.setFontSize(10.5); doc.text(`Transferência nº ${num(r)}, continuação. Novo responsável: ${r.resp}. Total: ${bens(r.itens.length)}.`, 14, 18); y = 30 }
+    doc.setFontSize(11); doc.setFont('helvetica', 'normal'); doc.text('Observações (avarias, faltas ou outras ressalvas):', 14, y); doc.setDrawColor(150); doc.line(14, y + 8, 196, y + 8); doc.line(14, y + 16, 196, y + 16); y += 23;
+    doc.text(doc.splitTextToSize(DECL, 182), 14, y); y += 22; doc.setDrawColor(20);
+    const assina = (nome, papel, x) => { doc.line(x, y, x + 86, y); doc.setFontSize(10.5); const L = doc.splitTextToSize(nome, 86); doc.text(L, x, y + 5); const k = y + 5 + L.length * 4.6; doc.setFontSize(9.5); doc.text(papel, x, k); doc.text('Data: ____/____/______', x, k + 7) };
+    assina(r.resp, 'Novo responsável', 14); if (quemEntrega(r)) assina(quemEntrega(r), 'Quem entrega os bens', 110); y += 21;
+    doc.setFontSize(10); doc.setDrawColor(150); doc.rect(14, y, 182, 11); doc.text('Uso do patrimônio: atualizado no Implanta em ____/____/______  por ______________________________', 18, y + 7);
+    doc.setTextColor(80); doc.text(via, 14, y + 16.5) });
+  const tot = doc.getNumberOfPages(); for (let i = 1; i <= tot; i++) { doc.setPage(i); doc.setFontSize(8.5); doc.setTextColor(90); doc.text(`Departamento Administrativo / Controladoria do Coren-GO   |   página ${i} de ${tot}`, 14, 290) }
+  return doc };
+$('bPdf').onclick = async () => { const r = atual();
+  if (!carregou || !window.jspdf) return msg('O PDF ainda está carregando. Tente de novo em alguns segundos.', 'e', 'msgR');
+  const nome = `Transferencia ${num(r)} ${sem(r.setor).replace(/[^a-z0-9]+/g, ' ').trim()}.pdf`;
+  try { const doc = fazPdf(r), blob = doc.output('blob'), arq = new File([blob], nome, {type:'application/pdf'});
+    if (window.claude?.use) { const d = await claude.use('downloads'); if (!d) throw 0; await d.save({filename:nome, data:blob}) }
+    else if (navigator.canShare?.({files:[arq]}) && matchMedia('(pointer:coarse)').matches) await navigator.share({files:[arq], title:nome});
+    else doc.save(nome);
+    msg('PDF pronto, com as duas vias.', 'o', 'msgR')
+  } catch (e) { if (e?.name !== 'AbortError') msg('O PDF não foi salvo. Tente de novo.', 'e', 'msgR') } };
+$('outras').onclick = () => ir('salas');
+
+// ===== Sala já verificada =====
+const pFeita = () => { const s = V.salas[S.sala], R = V.transf.filter(x => x.sala === S.sala);
+  $('feitaTx').textContent = s ? `Verificada por ${s.op}, ${dh(s.t)}. ${bens(s.total)}.` : '';
+  $('feitas').innerHTML = R.map(r => `<div class="gr"><h3>Transferência nº ${num(r)}</h3><p>${esc(r.resp)}, ${esc(r.setor)}<br>${bens(r.itens.length)}, ${dh(r.t)}</p><button data-n="${r.n}">Abrir relatório</button></div>`).join('') || '<p class="sub">Sala sem relatório para mostrar.</p>' };
+$('feitas').onclick = e => { const n = e.target.dataset.n; if (n) { S.rel = n; salvar(); ir('relatorio') } };
+$('reabrir').onclick = () => ir('placas');
+
+// ===== Início =====
+const comBase = b => { usaBase(b); $('baseTx').innerHTML = b.data ? '<br>Lista de bens do Implanta de ' + esc(b.data) : ''; if (tela === 'salas') pSalas(); else if (tela !== 'entrar') mostra() };
+const cache = !TESTE && le(CHAVE + '-base'); if (cache) usaBase(cache);
+addEventListener('hashchange', mostra); mostra(); faixa(); if (cache) comBase(cache);
+const semLista = () => { if (!carregou) { situacao = 'Não consegui abrir a lista de bens. Confira a internet e abra o sistema de novo.'; TESTE ? $('faixa').textContent = situacao : faixa() } };
+if (TESTE) fetch('teste.json').then(r => r.json()).then(comBase).catch(semLista);
+else if (!S.chave) { situacao = 'Abra o sistema pelo link completo que você recebeu.'; faixa() }
+else { chama({a:'base'}).then(d => { if (d.erro) { situacao = d.erro; return faixa() } grava(CHAVE + '-base', d); comBase(d); sincroniza() }).catch(semLista);
+  addEventListener('online', sincroniza); setInterval(() => { if (!document.hidden && (tela === 'salas' || S.fila.length)) sincroniza() }, 30000);
+  navigator.serviceWorker?.register('sw.js').catch(() => {}) }
+}
+</script>
+</body>
+</html>
