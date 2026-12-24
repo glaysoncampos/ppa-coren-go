@@ -133,3 +133,12 @@ Arquivos:
 
 Como atualizar: envie a nova **BASE_OUVIDORIA.xlsx**, com o mesmo nome, para a pasta `ouvidoria` (Add file → Upload files → Commit changes).
 O filtro de ano abre sempre no ano mais recente.
+
+## Transferência de Patrimônio (pasta `patrimonio/`)
+
+Sistema para celular que transfere bens móveis entre setores: digita as placas da sala, confere, escolhe o novo responsável e gera o relatório para WhatsApp e PDF.
+
+- `index.html`: o sistema. `sw.js`, `manifest.json` e `icon-*.png`: abrir sem sinal e ícone no celular.
+- Os dados ficam em uma planilha do Google, fora deste repositório. O sistema só abre pelo link completo, que está na aba "Comece aqui" da planilha.
+- **Não envie para cá** a lista de bens, a planilha nem o link completo: este repositório é público.
+- Ao publicar versão nova, mude o número de `C` em `sw.js`.
