@@ -68,6 +68,7 @@ header button{background:transparent;color:#fff;border-color:#7f9abf}
 .tag{flex:none;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700}
 </style>
 <section id="v-salas" class="pil" hidden>
+  <div id="recus" class="pil" hidden></div>
   <button class="pri" id="bCons">Consultar placa</button>
   <div class="res" id="res"></div>
   <div><label for="fSala">Procurar sala</label><input id="fSala" type="search" autocomplete="off"></div>
@@ -199,7 +200,7 @@ const aplica = (e, o) => { // mesma regra no celular e na planilha
   const R = e.transf.filter(x => x.sala === (o.sala || o.r?.sala)), u = R.at(-1);
   if (o.a !== 'sala') { if (u) e.salas[u.sala] = {st:'ok', op:u.op, t:u.t, total:R.reduce((s, x) => s + x.itens.length, 0)}; else delete e.salas[o.sala] }
   return e };
-let V; const vista = () => { V = [...(S.falhas || []), ...S.fila].reduce(aplica, structuredClone(S.srv)) }; vista();
+let V; const vista = () => { V = S.fila.reduce(aplica, structuredClone(S.srv)) }; vista();
 
 let ENTREGA = ''; // quem entrega os bens e também assina (vem da planilha, aba Comece aqui)
 const quemEntrega = r => ENTREGA && sem(ENTREGA) !== sem(r.resp) ? ENTREGA : '';
@@ -212,15 +213,15 @@ let enviando = false, situacao = '', ocupado = false;
 const faixa = () => { if (TESTE) return; const semAcesso = !S.chave || /link não vale/.test(situacao);
   $('fLink').hidden = !semAcesso; $('fEntrar').hidden = semAcesso; if (semAcesso && tela && tela !== 'entrar') $('v-' + tela).prepend($('fLink')); else if (!semAcesso || tela === 'entrar') $('fEntrar').before($('fLink'));
   const n = S.fila.length, f = S.falhas || [];
-  const ruim = situacao || (f.length ? `A transferência ${f.map(o => o.r.n).join(', ')} não entrou na planilha. Guarde o PDF e avise o Glayson.` : semEspaco ? 'Este celular não está guardando os dados. Não feche a página.' : '');
+  const ruim = situacao || (f.length ? `A transferência ${f.map(o => o.r.n).join(', ')} não entrou na planilha. Toque em Voltar até a tela Salas para resolver.` : semEspaco ? 'Este celular não está guardando os dados. Não feche a página.' : '');
   $('faixa').textContent = ruim || (ocupado && n ? 'A planilha está ocupada. O envio continua sozinho.' : '') || (n ? `Sem sinal: ${pl(n, 'registro aguardando', 'registros aguardando')} envio. Pode continuar.` : 'Tudo salvo na planilha');
   $('faixa').style.cssText = ruim ? 'background:var(--erb);color:var(--er)' : n ? '' : 'background:var(--okb);color:var(--ok)' };
 const chama = async corpo => { const r = await fetch(API, {method:'POST', body:JSON.stringify({chave:S.chave, ...corpo})}); return r.json() };
 const sincroniza = async () => { if (TESTE || enviando || !S.op) return; enviando = true;
   try { const ops = S.fila.slice(0, 50), d = await chama({ops}); ocupado = !!d.ocupado;
     if (ocupado) situacao = ''; else if (d.erro) situacao = d.erro; else { situacao = ''; S.srv = d.estado; S.fila = S.fila.slice(ops.length);
-      (d.recusados || []).forEach(n => { const o = ops.find(x => x.r?.n === n); if (o) (S.falhas ||= []).push(o) });
-      vista(); salvar(); ({salas:pSalas, feita:pFeita}[tela] || (() => {}))() }
+      (d.recusados || []).forEach(n => { const o = ops.find(x => x.r?.n === n); if (o) (S.falhas ||= []).push(o) }); const caiu = tela === 'relatorio' && (S.falhas || []).some(o => o.r.n === S.rel);
+      vista(); salvar(); if (caiu) ir('salas'); else ({salas:pSalas, feita:pFeita}[tela] || (() => {}))() }
   } catch {} enviando = false; faixa(); if (S.fila.length && !situacao && navigator.onLine) setTimeout(sincroniza, 4000) };
 const faz = o => { if (TESTE) aplica(S.srv, o); else S.fila.push(o); vista(); salvar(); faixa(); sincroniza() };
 const novoNum = () => { const d = new Date(), z = n => String(n).padStart(2, '0'), L = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -256,6 +257,8 @@ const pergunta = (tit, txt, bts, campo) => new Promise(ok => {
     (campo ? `<div><label for="dCampo">${esc(campo)}</label><input id="dCampo" maxlength="80" autocomplete="off"></div>` : '') +
     bts.map(([v, r], i) => `<button value="${esc(v)}" class="${i ? '' : 'pri'}">${esc(r)}</button>`).join('');
   const d = $('dlg'); d.returnValue = '';
+  const c = $('dCampo'), sim = $('dForm').querySelector('button[value=sim],button[value=ok]'); // Enter com texto escrito confirma
+  if (c && sim) c.onkeydown = e => { if (e.key === 'Enter' && c.value.trim()) { e.preventDefault(); sim.click() } };
   d.onclose = () => ok([d.returnValue, $('dCampo')?.value.trim() || '']);
   d.showModal();
 });
@@ -289,7 +292,15 @@ $('fEntrar').onsubmit = e => { e.preventDefault();
 // ===== Salas =====
 const ROT = {falta:'Falta', andamento:'Em andamento', ok:'Verificada'};
 const nomes = () => [...new Set([...SETORES.map(x => x[0]), ...Object.keys(V.salas), ...(S.extra || [])])];
+const pRecus = () => { const f = S.falhas || []; $('recus').hidden = !f.length;
+  $('recus').innerHTML = f.map((o, i) => `<div style="background:var(--erb);color:var(--er);border-radius:14px;padding:16px;display:grid;gap:10px"><h3>A planilha não aceitou a transferência nº ${esc(o.r.n)}</h3><p>${esc(o.r.sala)}, ${bens(o.r.itens.length)}, para ${esc(o.r.resp)}. Se já imprimiu, não use esse papel.</p><button class="pri" data-de="${i}">Enviar de novo</button><button data-vo="${i}">Voltar as placas para a sala</button></div>`).join('') };
+$('recus').onclick = e => { const d = e.target.dataset, i = d.de ?? d.vo; if (i == null) return;
+  const [o] = S.falhas.splice(+i, 1);
+  if (d.de != null) { o.r.n = novoNum(); S.sala = o.r.sala; S.rel = o.r.n; faz(o); return ir('relatorio') } // vai com número novo
+  S.sala = o.r.sala; const L = lista(), id = x => x.k || x.p; o.r.itens.forEach(x => { if (!L.some(y => id(y) === id(x))) L.push(x) });
+  comeca(); salvar(); faixa(); ir('placas') };
 const pSalas = () => {
+  pRecus();
   const st = n => V.salas[n]?.st || 'falta', c = {falta:0, andamento:0, ok:0};
   nomes().forEach(n => c[st(n)]++);
   $('res').innerHTML = `<div class="falta"><b>${c.falta}</b>faltam</div><div class="andamento"><b>${c.andamento}</b>em andamento</div><div class="ok"><b>${c.ok}</b>verificadas</div>`;
@@ -425,11 +436,12 @@ const fazPdf = r => {
       body:r.itens.map((x, i) => { const v = ver(x); return [i + 1, v.p, v.b + (v.d ? '\n' + v.d : ''), v.fora ? 'Fora da lista: verificar no Implanta' : v.r + '\n' + v.u] }),
       styles:{fontSize:9.5, cellPadding:1.8, lineColor:[190, 203, 220], lineWidth:.1, textColor:20}, headStyles:{fillColor:[15, 61, 122], textColor:255},
       columnStyles:{0:{cellWidth:12}, 1:{cellWidth:17, fontStyle:'bold'}, 3:{cellWidth:58}}, rowPageBreak:'avoid', theme:'grid'});
-    y = doc.lastAutoTable.finalY + 10; if (y > 196) { doc.addPage(); doc.setFontSize(10.5); doc.text(`Transferência nº ${num(r)}, continuação. Novo responsável: ${r.resp}. Total: ${bens(r.itens.length)}.`, 14, 18); y = 30 }
+    doc.setFontSize(10.5); const mais = (Math.max(...[r.resp, quemEntrega(r)].map(n => doc.splitTextToSize(n || ' ', 86).length)) - 1) * 4.6; // nome em mais de uma linha
+    y = doc.lastAutoTable.finalY + 10; if (y > 196 - mais) { doc.addPage(); doc.setFontSize(10.5); doc.text(doc.splitTextToSize(`Transferência nº ${num(r)}, continuação. Novo responsável: ${r.resp}. Total: ${bens(r.itens.length)}.`, 182), 14, 18); y = 30 }
     doc.setFontSize(11); doc.setFont('helvetica', 'normal'); doc.text('Observações (avarias, faltas ou outras ressalvas):', 14, y); doc.setDrawColor(150); doc.line(14, y + 8, 196, y + 8); doc.line(14, y + 16, 196, y + 16); y += 23;
     doc.text(doc.splitTextToSize(DECL, 182), 14, y); y += 22; doc.setDrawColor(20);
     const assina = (nome, papel, x) => { doc.line(x, y, x + 86, y); doc.setFontSize(10.5); const L = doc.splitTextToSize(nome, 86); doc.text(L, x, y + 5); const k = y + 5 + L.length * 4.6; doc.setFontSize(9.5); doc.text(papel, x, k); doc.text('Data: ____/____/______', x, k + 7) };
-    assina(r.resp, 'Novo responsável', 14); if (quemEntrega(r)) assina(quemEntrega(r), 'Quem entrega os bens', 110); y += 21;
+    assina(r.resp, 'Novo responsável', 14); if (quemEntrega(r)) assina(quemEntrega(r), 'Quem entrega os bens', 110); y += 21 + mais;
     doc.setFontSize(10); doc.setDrawColor(150); doc.rect(14, y, 182, 11); doc.text('Uso do patrimônio: atualizado no Implanta em ____/____/______  por ______________________________', 18, y + 7);
     doc.setTextColor(80); doc.text(via, 14, y + 16.5) });
   const tot = doc.getNumberOfPages(); for (let i = 1; i <= tot; i++) { doc.setPage(i); doc.setFontSize(8.5); doc.setTextColor(90); doc.text(`Departamento Administrativo / Controladoria do Coren-GO   |   página ${i} de ${tot}`, 14, 290) }
