@@ -93,7 +93,7 @@ header button{background:transparent;color:#fff;border-color:#7f9abf}
 .cons p{overflow-wrap:anywhere}.cons .lug{font-size:26px;font-weight:800;line-height:1.15}
 </style>
 <section id="v-consultar" class="pil" hidden>
-  <p>Digite a placa para saber em que setor o bem deveria estar. A consulta não transfere nada.</p>
+  <p>Digite a placa para saber com quem o bem está e em que setor deveria estar. A consulta não transfere nada.</p>
   <form id="fCons"><label for="placaC">Número da placa</label>
     <div class="dig"><input id="placaC" inputmode="numeric" autocomplete="off" maxlength="7"><button class="pri" id="bC">Consultar</button></div></form>
   <div class="cons" id="cons" role="status"></div>
@@ -230,7 +230,7 @@ const lista = () => S.listas[S.sala] ||= [];
 // ===== Telas =====
 const T = {
   entrar:['Transferência de patrimônio',() => 'Coren-GO'], salas:['Salas',() => 'Operador: ' + S.op],
-  consultar:['Consultar placa',() => 'Onde o bem deveria estar'], placas:['Digitar placas',() => S.sala], conferir:['Conferir',() => S.sala],
+  consultar:['Consultar placa',() => 'Responsável e setor do bem'], placas:['Digitar placas',() => S.sala], conferir:['Conferir',() => S.sala],
   relatorio:['Relatório de transferência',() => S.sala], feita:['Sala verificada',() => S.sala]};
 const volta = {consultar:'salas', placas:'salas', conferir:'placas', relatorio:'salas', feita:'salas'};
 let tela = '';
@@ -359,8 +359,8 @@ $('bCons').onclick = () => { $('placaC').value = ''; $('cons').innerHTML = ''; i
 const lugar = igual => V.transf.filter(t => t.itens.some(igual)).sort((a, b) => a.t - b.t).at(-1); // vale a última transferência
 const cartao = x => { const v = ver(x), t = lugar(y => x.k ? y.k === x.k : !y.k && y.p === x.p);
   const nome = `<p><b>Placa ${esc(v.p)}</b>: ${esc(v.b)}</p>${v.d ? `<p style="font-size:16px">${esc(v.d)}</p>` : ''}`;
-  return t ? `<div class="ok">${nome}<p>Deveria estar em:</p><p class="lug">${esc(t.setor)}</p><p>Responsável: ${esc(t.resp)}</p><p style="font-size:16px">Transferência nº ${num(t)}, de ${dh(t.t)}</p></div>`
-    : `<div class="andamento">${nome}<p>Deveria estar em:</p><p class="lug">${esc(v.u || 'Setor não informado')}</p><p>Responsável: ${esc(v.r || 'não informado')}</p><p style="font-size:16px">Conforme o Implanta. Ainda não foi transferido pelo sistema.</p></div>` };
+  return t ? `<div class="ok">${nome}<p>Deveria estar em:</p><p class="lug">${esc(t.setor)}</p><p>Responsável:</p><p class="lug">${esc(t.resp)}</p><p style="font-size:16px">Transferência nº ${num(t)}, de ${dh(t.t)}</p></div>`
+    : `<div class="andamento">${nome}<p>Responsável:</p><p class="lug">${esc(v.r || 'Não informado')}</p><p>Setor: ${esc(v.u || 'não informado')}</p><p style="font-size:16px">Conforme o Implanta. Ainda não foi transferido pelo sistema.</p></div>` };
 $('fCons').onsubmit = e => { e.preventDefault(); const n = $('placaC').value.replace(/\D/g, ''); $('placaC').value = ''; $('placaC').focus(); if (!n) return;
   if (!carregou) return $('cons').innerHTML = '<div class="andamento">A lista de bens ainda está carregando. Tente de novo em instantes.</div>';
   const p = n.padStart(4, '0'), L = (porPlaca.get(p) || []).map(k => ({k})), a = V.transf.flatMap(t => t.itens).findLast(y => !y.k && y.p === p);
