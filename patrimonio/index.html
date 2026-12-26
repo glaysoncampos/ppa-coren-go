@@ -62,9 +62,9 @@ header button{background:transparent;color:#fff;border-color:#7f9abf}
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
 .res div{padding:10px 4px;border-radius:12px;font-size:15px;line-height:1.2}.res b{display:block;font-size:28px;line-height:1.1}
 .falta{background:var(--cl)}.andamento{background:var(--anb);color:var(--an)}.ok{background:var(--okb);color:var(--ok)}
-#salas{display:grid;gap:10px}
-#salas button{justify-content:space-between;text-align:left;gap:12px;border:1px solid var(--li);color:var(--ink);padding:14px 16px}
-#salas small{display:block;font-weight:400;font-size:15px;color:var(--sub)}
+#listaSalas{display:grid;gap:10px}
+#listaSalas button{justify-content:space-between;text-align:left;gap:12px;border:1px solid var(--li);color:var(--ink);padding:14px 16px}
+#listaSalas small{display:block;font-weight:400;font-size:15px;color:var(--sub)}
 .tag{flex:none;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700}
 </style>
 <section id="v-salas" class="pil" hidden>
@@ -72,7 +72,7 @@ header button{background:transparent;color:#fff;border-color:#7f9abf}
   <button class="pri" id="bCons">Consultar placa</button>
   <div class="res" id="res"></div>
   <div><label for="fSala">Procurar sala</label><input id="fSala" type="search" autocomplete="off"></div>
-  <div id="salas"></div>
+  <div id="listaSalas"></div>
   <button id="nova">Acrescentar outra sala</button>
   <p class="sub" id="exTx">Controladoria e Dívida Ativa já aparecem marcadas como exemplo de salas feitas em outro celular.</p>
   <button class="peq" id="limpa" style="justify-self:center">Apagar o teste e recomeçar</button>
@@ -305,12 +305,12 @@ const pSalas = () => {
   nomes().forEach(n => c[st(n)]++);
   $('res').innerHTML = `<div class="falta"><b>${c.falta}</b>faltam</div><div class="andamento"><b>${c.andamento}</b>em andamento</div><div class="ok"><b>${c.ok}</b>verificadas</div>`;
   const q = sem($('fSala').value);
-  $('salas').innerHTML = nomes().filter(n => sem(n).includes(q)).map(n => { const s = V.salas[n], e = st(n);
+  $('listaSalas').innerHTML = nomes().filter(n => sem(n).includes(q)).map(n => { const s = V.salas[n], e = st(n);
     const sub = e === 'ok' ? `${s.op}, ${dh(s.t)}, ${bens(s.total)}` : e === 'andamento' ? `Com ${s.op}, desde ${dh(s.t)}` : '';
     return `<button data-s="${esc(n)}"><span>${esc(n)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="tag ${e}">${ROT[e]}</span></button>` }).join('') || '<p class="sub">Nenhuma sala com esse nome.</p>';
 };
 $('fSala').oninput = pSalas;
-$('salas').onclick = async e => {
+$('listaSalas').onclick = async e => {
   const n = e.target.closest('button')?.dataset.s; if (!n) return;
   const s = V.salas[n];
   if (s?.st === 'ok') { S.sala = n; salvar(); return ir('feita') }
