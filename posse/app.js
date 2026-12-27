@@ -210,7 +210,7 @@ function entrada(){
   const entra=async(codigo,b)=>{const todos=document.querySelectorAll('#entrada button');todos.forEach(x=>x.disabled=true);erro.textContent='';
     try{const r=await fala({codigo,chave:chave(),ops:[]});if(r.ok){recebe(r);escolheNome(codigo,r.equipe.filter(n=>r.perfil!=='marca'||!NAO_MARCAM.includes(n)));return;}
       if(r.erro==='link'&&!window.TESTE&&!$('#colar'))erro.after(colaLink(()=>entra(codigo)));
-      erro.textContent=r.erro==='link'?'Falta a chave do link. Abra o app pelo link que o Glayson mandou ou cole o link abaixo.':r.erro==='codigo'?'Esta letra não está valendo. Fale com o Glayson.':'A planilha não respondeu. Tente de novo.';}
+      erro.textContent=r.erro==='link'?'Falta a chave do link. Abra o app pelo link que o Glayson mandou ou cole o link ou a chave abaixo.':r.erro==='codigo'?'Esta letra não está valendo. Fale com o Glayson.':'A planilha não respondeu. Tente de novo.';}
     catch(_){erro.textContent='Sem internet. A primeira entrada precisa de sinal.';}
     todos.forEach(x=>x.disabled=false);};
   const op=(l,t,d,q)=>h('button',{class:'letra','data-letra':l,onclick:()=>entra(l)},h('b',{},l),h('span',{},h('strong',{},t),h('span',{},d),h('em',{},q)));
