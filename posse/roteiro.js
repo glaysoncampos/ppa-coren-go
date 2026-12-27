@@ -58,6 +58,6 @@ function abreRoteiro(){
     h('ol',{},...passos.map(([x,q,com])=>h('li',{class:com?'com':null},h('div',{},h('div',{class:'nm'},x),h('div',{class:'sb'},q)))))));
   const vai=i=>{const e=$('#rot-'+i);v.scrollTop+=e.getBoundingClientRect().top-topo.getBoundingClientRect().bottom;};
   v.replaceChildren(topo,h('div',{class:'folhas'},h('div',{class:'filtro pula'},...ROTEIRO.map((f,i)=>h('button',{onclick:()=>vai(i)},f[0]))),
-    h('p',{class:'legenda'},h('i',{}),'Azul: nossa equipe',h('i',{class:'com'}),'Cinza: não é nosso, só acompanhar'),...corpo));
+    h('p',{class:'legenda'},h('i',{}),'Azul: equipe de apoio',h('i',{class:'com'}),'Cinza: Comissão Eleitoral e conselheiros'),...corpo));
   v.hidden=false;v.scrollTop=0;document.body.style.overflow='hidden';fecha.focus();
 }

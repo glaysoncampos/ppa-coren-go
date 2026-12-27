@@ -4,7 +4,10 @@ function h(tag,attr,...filhos){const e=document.createElement(tag);for(const k i
 const guarda={le(k,p){try{const v=localStorage.getItem('posse.'+k);return v==null?p:JSON.parse(v);}catch(_){return p;}},poe(k,v){try{localStorage.setItem('posse.'+k,JSON.stringify(v));return true;}catch(_){return false;}},tira(k){try{localStorage.removeItem('posse.'+k);}catch(_){}}};
 let sessao=guarda.le('sessao',null), base=guarda.le('base',null), fila=guarda.le('fila',[]), vistos=guarda.le('vistos',null), aba='presenca', filtroT='minhas', enviando=false, dePe=null, semRede=false, abertos=new Set(), form=null;
 const GRUPOS=[['COM','Comissão Eleitoral'],['Q1E','Quadro I – Efetivos'],['Q1S','Quadro I – Suplentes'],['Q2E','Quadro II/III – Efetivos'],['Q2S','Quadro II/III – Suplentes']];
-const NAO_MARCAM=['Ernandes','Dra. Daniela','Cleuzeni'];
+const NAO_MARCAM=['Ernandes','Dra. Daniela','Cleuzeni','Comissão'];
+const daComissao=()=>!!sessao&&sessao.nome==='Comissão';
+// a Comissão Eleitoral só acompanha e não vê o plano interno de imprevistos
+const partes=()=>Object.keys(NOMES).filter(k=>k!=='acontecer'||!daComissao());
 // a chave vem no link da equipe (depois do #) e fica guardada no celular
 function chave(){const m=/[#&]k=([\w-]+)/.exec(location.hash);if(m)guarda.poe('chave',m[1]);return guarda.le('chave','');}
 const novoId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2));
@@ -109,7 +112,7 @@ function desenha(){
   const nav=$('nav'),q=$('#quem');
   if(!sessao||!sessao.nome||!base){nav.hidden=true;q.hidden=true;$('#casa').hidden=true;$('#alerta').hidden=true;if(!$('#entrada'))entrada();return;}
   nav.hidden=false;q.hidden=false;$('#casa').hidden=false;q.textContent=sessao.nome+' – Sair';
-  $('#abas').replaceChildren(...Object.keys(NOMES).map(k=>h('button',{'data-aba':k,'aria-current':k===aba?'page':null,onclick:()=>{aba=k;desenha();scrollTo(0,0);}},icone(IC[k]),NOMES[k])));
+  $('#abas').replaceChildren(...partes().map(k=>h('button',{'data-aba':k,'aria-current':k===aba?'page':null,onclick:()=>{aba=k;desenha();scrollTo(0,0);}},icone(IC[k]),NOMES[k])));
   if(aba==='convidados'&&form&&$('[data-nao-refaz]')){const t=$('#total');if(t)t.textContent=estado().convidados;return;} // não apaga o que está sendo digitado
   const s=estado(),y=scrollY;
   $('#tela').replaceChildren(...({inicio:tInicio,presenca:tPresenca,convidados:tConvidados,tarefas:tTarefas,acontecer:tAcontecer,imprimir:tImprimir})[aba](s));
@@ -128,7 +131,7 @@ const SOBRE={presenca:'Quem já chegou',convidados:'Autoridades e contagem de co
 function vaiPara(k){form=null;aba=k;desenha();scrollTo(0,0);}
 function tInicio(){
   return [h('h2',{id:'inicio',style:'margin-top:4px'},'Olá, '+sessao.nome+'! O que você quer ver?'),botaoRoteiro(),botaoBaixar(),
-    ...Object.keys(NOMES).map(k=>h('button',{class:'menu','data-ir':k,onclick:()=>vaiPara(k)},icone(IC[k]),h('span',{},NOMES[k],h('small',{},SOBRE[k])))),
+    ...partes().map(k=>h('button',{class:'menu','data-ir':k,onclick:()=>vaiPara(k)},icone(IC[k]),h('span',{},NOMES[k],h('small',{},SOBRE[k])))),
     botaoConvite(),
     h('button',{class:'bt mini larga',id:'troca',style:'margin:6px 0 16px',onclick:()=>$('#quem').click()},'Sair e trocar de pessoa')].filter(Boolean);
 }
@@ -172,8 +175,8 @@ function tConvidados(s){
 function tTarefas(s){
   const minha=t=>t.quem.includes(sessao.nome)||/toda a equipe/i.test(t.quem),deles=t=>/^Comissão/.test(t.quem),l=s.tarefas.filter(t=>filtroT==='todas'||minha(t)),r=[];
   r.push(h('div',{class:'filtro'},...[['minhas','Minhas'],['todas','De todos']].map(([k,t])=>h('button',{'aria-pressed':String(filtroT===k),onclick:()=>{filtroT=k;desenha();}},t))));
-  r.push(h('p',{class:'sb',style:'margin:0 2px'},l.filter(t=>t.feito&&!deles(t)).length+' de '+l.filter(t=>!deles(t)).length+' feitas'));
-  let m='';l.forEach(t=>{if(t.momento!==m){m=t.momento;r.push(h('h2',{},m));if(deles(t))r.push(h('p',{class:'sb',style:'margin:0 2px 8px'},'Só para saber quem cuida. Ajudamos se pedirem.'));}
+  if(l.some(t=>!deles(t)))r.push(h('p',{class:'sb',style:'margin:0 2px'},l.filter(t=>t.feito&&!deles(t)).length+' de '+l.filter(t=>!deles(t)).length+' feitas'));
+  let m='';l.forEach(t=>{if(t.momento!==m){m=t.momento;r.push(h('h2',{},m.replace(/^Não é nosso: /,'')));if(deles(t))r.push(h('p',{class:'sb',style:'margin:0 2px 8px'},daComissao()?'A equipe de apoio ajuda no que vocês pedirem.':'Só para saber quem cuida. Ajudamos se pedirem.'));}
     if(deles(t)){r.push(h('div',{class:'card','data-id':t.id},h('div',{class:'t'},h('div',{class:'nm'},t.tarefa),h('div',{class:'sb'},t.quem))));return;}
     r.push(h('label',{class:'card'+(t.feito?' chegou feito':''),'data-id':t.id},h('input',{type:'checkbox',style:'width:30px;height:30px;flex:none;accent-color:#14733F',checked:t.feito,onchange:e=>faz({tipo:'tarefa',alvo:t.id,feito:e.target.checked})}),h('div',{class:'t'},h('div',{class:'nm'},t.tarefa),h('div',{class:'sb'},t.quem+(t.feito&&t.por?' – feito por '+t.por:'')))));});
   return r;
@@ -208,7 +211,7 @@ function entrada(){
   if(!window.ENDERECO){$('#tela').replaceChildren(h('div',{class:'caixa',id:'entrada'},h('b',{},'O app ainda não foi ligado à planilha.'),h('p',{},'Falta colar o endereço no arquivo config.js.')));return;}
   const erro=h('p',{role:'alert',style:'color:var(--er);font-weight:600;margin:0 0 12px'});
   const entra=async(codigo,b)=>{const todos=document.querySelectorAll('#entrada button');todos.forEach(x=>x.disabled=true);erro.textContent='';
-    try{const r=await fala({codigo,chave:chave(),ops:[]});if(r.ok){recebe(r);escolheNome(codigo,r.equipe.filter(n=>r.perfil!=='marca'||!NAO_MARCAM.includes(n)));return;}
+    try{const r=await fala({codigo,chave:chave(),ops:[]});if(r.ok){recebe(r);escolheNome(codigo,[...new Set([...r.equipe,'Comissão'])].filter(n=>r.perfil!=='marca'||!NAO_MARCAM.includes(n)));return;}
       if(r.erro==='link'&&!window.TESTE&&!$('#colar'))erro.after(colaLink(()=>entra(codigo)));
       erro.textContent=r.erro==='link'?'Falta a chave do link. Abra o app pelo link que o Glayson mandou ou cole o link ou a chave abaixo.':r.erro==='codigo'?'Esta letra não está valendo. Fale com o Glayson.':'A planilha não respondeu. Tente de novo.';}
     catch(_){erro.textContent='Sem internet. A primeira entrada precisa de sinal.';}
@@ -216,7 +219,7 @@ function entrada(){
   const op=(l,t,d,q)=>h('button',{class:'letra','data-letra':l,onclick:()=>entra(l)},h('b',{},l),h('span',{},h('strong',{},t),h('span',{},d),h('em',{},q)));
   $('#tela').replaceChildren(h('div',{id:'entrada',style:'margin-top:16px'},botaoRoteiro(),botaoBaixar(),h('h2',{},'Toque na sua letra'),
     op('R','Recepção','Marca quem chegou e inclui convidados.','Arildo, Glayson, Josane, Jonay, Rogério, Julia e Estefany'),
-    op('E','Equipe','Só acompanha as chegadas e marca as próprias tarefas.','Todos: Arildo, Glayson, Josane, Jonay, Rogério, Julia, Estefany, Ernandes, Dra. Daniela e Cleuzeni (só no dia 08/01/2027, para receber a declaração definitiva)'),erro));
+    op('E','Equipe','Só acompanha as chegadas e marca as próprias tarefas.','Todos: Arildo, Glayson, Josane, Jonay, Rogério, Julia, Estefany, Ernandes, Dra. Daniela, Comissão Eleitoral e Cleuzeni (só no dia 08/01/2027, para receber a declaração definitiva)'),erro));
 }
 function escolheNome(codigo,equipe){
   $('#tela').replaceChildren(h('div',{id:'entrada',style:'margin-top:16px'},h('h2',{},'Quem é você?'),...equipe.map(n=>h('button',{class:'bt leve larga',style:'margin-bottom:10px',onclick:()=>{sessao={codigo,nome:n};guarda.poe('sessao',sessao);aba='presenca';vistos=null;autoridades();$('#entrada').remove();desenha();sincroniza();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(_){}}},n,n==='Cleuzeni'&&h('span',{style:'display:block;font-weight:400;font-size:16px;padding-bottom:8px'},'Só no dia 08/01/2027: declaração definitiva')))));
