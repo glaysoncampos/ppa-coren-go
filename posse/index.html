@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B2545">
+<title>Posse Coren-GO 2027/2029</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+:root{--n:#0B2545;--n2:#0F3D7A;--ceu:#4FB3E8;--fundo:#EEF2F7;--card:#fff;--txt:#13233A;--sub:#52627A;--linha:#D5DDE8;--ok:#14733F;--okf:#E3F4EA;--al:#8A5200;--alf:#FFF3DC;--er:#A32020}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--txt);font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ceu);outline-offset:2px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--n);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.lin{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px}
+header h1{font-size:20px;margin:0;flex:1;line-height:1.2}
+header button{background:transparent;border:1px solid #5F7AA3;color:#fff;border-radius:10px;min-height:44px;padding:0 12px;font-size:16px}
+#sinal{max-width:760px;margin:6px auto 0;font-size:16px;color:#CFE0F5}
+#sinal.fora{color:#FFD98A;font-weight:600}
+main{max-width:760px;margin:auto;padding:14px 14px 0}
+h2{font-size:19px;margin:22px 2px 8px;color:var(--n2)}
+.conta{background:var(--n2);color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.conta b{font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.conta .g{flex:1 1 100%;font-size:20px}
+.conta span{font-size:17px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:14px;margin:0 0 8px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.card.chegou{background:var(--okf);border-color:#A9D8BC}
+.card .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.card .nm{font-weight:650;font-size:19px;line-height:1.25}
+.card .sb{color:var(--sub);font-size:16px}
+.card.chegou .sb.h{color:var(--ok);font-weight:600}
+#pergunta{position:fixed;inset:0;z-index:12;background:#0B2545B3;display:flex;align-items:flex-end;justify-content:center;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+#pergunta>div{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:480px;display:grid;gap:10px}
+#pergunta p{margin:0 0 6px;font-size:21px;font-weight:650}
+.letra{display:flex;gap:16px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--n2);border-radius:16px;padding:16px;margin-bottom:12px}
+.letra b{flex:none;width:64px;height:64px;border-radius:14px;background:var(--n2);color:#fff;font-size:38px;display:grid;place-items:center}
+.letra span{display:block}
+.letra strong{display:block;font-size:22px}
+.letra em{display:block;font-style:normal;color:var(--sub);font-size:16px;margin-top:4px}
+.letra:disabled{opacity:.55}
+.acoes{display:flex;flex-direction:column;gap:8px}
+.bt{border:0;border-radius:12px;min-height:52px;padding:0 16px;background:var(--n2);color:#fff;font-weight:650;white-space:nowrap}
+.bt.leve{background:#fff;color:var(--n2);border:2px solid var(--n2)}
+.bt.mini{min-height:44px;font-size:16px;padding:0 12px;background:transparent;color:var(--sub);border:1px solid #9AA8BB}
+.bt.larga{width:100%}
+.bt:disabled{opacity:.5}
+.campo{display:block;margin:0 0 14px;font-weight:600}
+.campo input,.campo select{display:block;width:100%;min-height:52px;margin-top:6px;border:2px solid #9AA8BB;border-radius:12px;padding:0 14px;background:#fff;font-weight:400;font-size:19px}
+.caixa{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px;margin-bottom:12px}
+.chk{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:400}
+.chk input{width:26px;height:26px;flex:none;accent-color:var(--n2)}
+.filtro{display:flex;gap:8px;margin:14px 0}
+.filtro button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--n2);background:#fff;color:var(--n2);font-weight:600}
+.filtro button[aria-pressed=true]{background:var(--n2);color:#fff}
+.feito .nm{text-decoration:line-through;color:var(--sub);font-weight:500}
+details{background:#fff;border:1px solid var(--linha);border-radius:14px;margin-bottom:8px}
+summary{padding:14px;font-weight:650;font-size:19px;min-height:52px;cursor:pointer}
+details div{padding:0 14px 14px}
+details p{margin:0 0 8px}
+.regra{background:var(--n);color:#fff;border-radius:14px;padding:16px;margin-bottom:8px;font-size:19px}
+.aviso{background:var(--alf);border:1px solid #E4BE76;color:#5E3900;border-radius:14px;padding:14px;margin:0 0 12px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--linha);padding-bottom:env(safe-area-inset-bottom)}
+nav div{max-width:760px;margin:auto;display:flex}
+nav button{flex:1;min-width:0;border:0;background:transparent;min-height:66px;padding:4px 0;font-size:14px;color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--n2);font-weight:700;box-shadow:inset 0 3px 0 var(--n2)}
+#alerta{position:fixed;left:12px;right:12px;top:calc(96px + env(safe-area-inset-top));z-index:8;max-width:736px;margin:auto;background:#FFCF5C;color:#2B1B00;border-radius:16px;padding:16px;box-shadow:0 8px 28px #0006}
+#alerta b{display:block;font-size:22px}
+.tot{display:flex;align-items:baseline;gap:12px}
+.tot b{font-size:56px;line-height:1;color:var(--n2);font-variant-numeric:tabular-nums}
+.tot span{font-size:20px}
+.soma{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.mais{min-height:84px;font-size:32px;padding:0}
+#visor{position:fixed;inset:0;z-index:8;background:#DDE4EE;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+.vtopo{position:sticky;top:0;background:var(--n);color:#fff;display:flex;gap:12px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;z-index:3}
+.vtopo b{flex:1;font-size:20px;line-height:1.2}
+.vfecha{background:#fff;color:var(--n);border:0;border-radius:10px;min-height:48px;padding:0 18px;font-weight:650}
+.vbot{max-width:760px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 0}
+.vbot .bt{flex:1}
+.vbot:empty{display:none}
+.folhas{max-width:760px;margin:auto;padding:0 14px}
+.folhas img{display:block;width:100%;height:auto;background:#fff;border:1px solid #B9C5D6;-webkit-touch-callout:default;user-select:auto}
+.vlin{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 8px;font-weight:600}
+.vlin .bt.mini{background:var(--n2);color:#fff;border:0;min-height:48px;font-size:17px}
+.vesp{text-align:center;padding:40px 0;font-size:20px}
+#faixa{padding:12px 16px;font-size:17px;text-align:center}
+#faixa.treino{background:var(--alf);color:#5E3900}
+#faixa.grava{background:var(--okf);color:#0E5A30}
+#faixa.pare{background:var(--er);color:#fff}
+#toast{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;max-width:732px;margin:auto;background:var(--n);color:#fff;border-radius:12px;padding:14px 16px}
+#casa{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:14px;min-width:56px;min-height:52px;padding:2px 8px}
+#casa svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;background:#fff;border:2px solid var(--n2);border-radius:14px;padding:10px 16px;margin-bottom:10px;text-align:left;font-size:20px;font-weight:650;color:var(--n2)}
+.menu svg{width:30px;height:30px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.menu small{display:block;font-size:16px;font-weight:400;color:var(--sub)}
+.rot ol{list-style:none;margin:0;padding:0;counter-reset:p}
+.rot h2{background:var(--n);color:#fff;border-radius:12px;padding:12px 14px;margin:18px 0 10px}
+.rot li{counter-increment:p;display:flex;gap:12px;align-items:flex-start;position:relative;padding:0 0 16px}
+.rot li::before{content:counter(p);flex:none;width:38px;height:38px;border-radius:50%;background:var(--n2);color:#fff;font-weight:700;display:grid;place-items:center;z-index:1}
+.rot li:not(:last-child)::after{content:"";position:absolute;left:18px;top:38px;bottom:0;width:2px;background:#9FB2CC}
+.rot li>div{flex:1;min-width:0;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:10px 14px}
+.rot .nm{font-weight:650;font-size:19px;line-height:1.25}
+.rot .sb{color:var(--sub);font-size:17px;margin-top:2px}
+.rot li.com::before,.legenda i.com{background:#66758A}
+.rot li.com>div{background:#F3F5F8}
+.pula button{min-width:0;padding:0 2px;font-size:16px}
+.legenda{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;margin:0 2px;font-size:16px}
+.legenda i{width:16px;height:16px;border-radius:50%;background:var(--n2)}
+@media(max-width:360px){nav button{font-size:12.5px}body{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="lin"><button id="casa" aria-label="Voltar para o início" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg>Início</button><h1 id="titulo">Posse Coren-GO</h1><button id="quem" hidden></button></div><div id="sinal" role="status"></div></header>
+<div id="faixa" role="status" hidden></div>
+<div id="alerta" role="alert" hidden></div>
+<main id="tela"></main>
+<nav hidden aria-label="Partes do app"><div id="abas"></div></nav>
+<div id="pergunta" hidden></div>
+<div id="visor" role="dialog" aria-label="PDF" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="logo.js"></script>
+<script src="jspdf.umd.min.js"></script>
+<script src="pdf.js"></script>
+<script src="visor.js"></script>
+<script src="roteiro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
