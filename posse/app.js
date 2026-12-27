@@ -173,10 +173,10 @@ function tConvidados(s){
   return r;
 }
 function tTarefas(s){
-  const minha=t=>t.quem.includes(sessao.nome)||/toda a equipe/i.test(t.quem),deles=t=>/^Comissão/.test(t.quem),l=s.tarefas.filter(t=>filtroT==='todas'||minha(t)),r=[];
+  const minha=t=>t.quem.includes(sessao.nome)||/toda a equipe/i.test(t.quem),deles=t=>/^(Comissão|Conselheiro)/.test(t.quem),l=s.tarefas.filter(t=>filtroT==='todas'||minha(t)),r=[];
   r.push(h('div',{class:'filtro'},...[['minhas','Minhas'],['todas','De todos']].map(([k,t])=>h('button',{'aria-pressed':String(filtroT===k),onclick:()=>{filtroT=k;desenha();}},t))));
   if(l.some(t=>!deles(t)))r.push(h('p',{class:'sb',style:'margin:0 2px'},l.filter(t=>t.feito&&!deles(t)).length+' de '+l.filter(t=>!deles(t)).length+' feitas'));
-  let m='';l.forEach(t=>{if(t.momento!==m){m=t.momento;r.push(h('h2',{},m.replace(/^Não é nosso: /,'')));if(deles(t))r.push(h('p',{class:'sb',style:'margin:0 2px 8px'},daComissao()?'A equipe de apoio ajuda no que vocês pedirem.':'Só para saber quem cuida. Ajudamos se pedirem.'));}
+  let m='';l.forEach(t=>{if(t.momento!==m){m=t.momento;r.push(h('h2',{},m.replace(/^Não é nosso: /,'')));if(deles(t))r.push(h('p',{class:'sb',style:'margin:0 2px 8px'},daComissao()&&/^Comissão/.test(t.quem)?'A equipe de apoio ajuda no que vocês pedirem.':/^Conselheiro/.test(t.quem)?'Só para saber quem cuida (Código Eleitoral, art. 56).':'Só para saber quem cuida. Ajudamos se pedirem.'));}
     if(deles(t)){r.push(h('div',{class:'card','data-id':t.id},h('div',{class:'t'},h('div',{class:'nm'},t.tarefa),h('div',{class:'sb'},t.quem))));return;}
     r.push(h('label',{class:'card'+(t.feito?' chegou feito':''),'data-id':t.id},h('input',{type:'checkbox',style:'width:30px;height:30px;flex:none;accent-color:#14733F',checked:t.feito,onchange:e=>faz({tipo:'tarefa',alvo:t.id,feito:e.target.checked})}),h('div',{class:'t'},h('div',{class:'nm'},t.tarefa),h('div',{class:'sb'},t.quem+(t.feito&&t.por?' – feito por '+t.por:'')))));});
   return r;
