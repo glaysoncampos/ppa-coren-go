@@ -127,9 +127,10 @@ function cartao(p,extra){
 const SOBRE={presenca:'Quem já chegou',convidados:'Autoridades e contagem de convidados',tarefas:'O que cada um tem que fazer',acontecer:'O que fazer nos imprevistos',imprimir:'Listas, cédula e declaração em PDF'};
 function vaiPara(k){form=null;aba=k;desenha();scrollTo(0,0);}
 function tInicio(){
-  return [h('h2',{id:'inicio',style:'margin-top:4px'},'Olá, '+sessao.nome+'! O que você quer ver?'),botaoRoteiro(),
+  return [h('h2',{id:'inicio',style:'margin-top:4px'},'Olá, '+sessao.nome+'! O que você quer ver?'),botaoRoteiro(),botaoBaixar(),
     ...Object.keys(NOMES).map(k=>h('button',{class:'menu','data-ir':k,onclick:()=>vaiPara(k)},icone(IC[k]),h('span',{},NOMES[k],h('small',{},SOBRE[k])))),
-    h('button',{class:'bt mini larga',id:'troca',style:'margin:6px 0 16px',onclick:()=>$('#quem').click()},'Sair e trocar de pessoa')];
+    botaoConvite(),
+    h('button',{class:'bt mini larga',id:'troca',style:'margin:6px 0 16px',onclick:()=>$('#quem').click()},'Sair e trocar de pessoa')].filter(Boolean);
 }
 function tPresenca(s){
   const cons=s.pessoas.filter(p=>/^Q/.test(p.grupo)),ef=cons.filter(p=>/E$/.test(p.grupo)),com=s.pessoas.filter(p=>p.grupo==='COM'),conv=s.pessoas.filter(p=>p.grupo==='CONV');
@@ -208,11 +209,12 @@ function entrada(){
   const erro=h('p',{role:'alert',style:'color:var(--er);font-weight:600;margin:0 0 12px'});
   const entra=async(codigo,b)=>{const todos=document.querySelectorAll('#entrada button');todos.forEach(x=>x.disabled=true);erro.textContent='';
     try{const r=await fala({codigo,chave:chave(),ops:[]});if(r.ok){recebe(r);escolheNome(codigo,r.equipe.filter(n=>r.perfil!=='marca'||!NAO_MARCAM.includes(n)));return;}
-      erro.textContent=r.erro==='link'?'Abra o app pelo link que o Glayson mandou.':r.erro==='codigo'?'Esta letra não está valendo. Fale com o Glayson.':'A planilha não respondeu. Tente de novo.';}
+      if(r.erro==='link'&&!window.TESTE&&!$('#colar'))erro.after(colaLink(()=>entra(codigo)));
+      erro.textContent=r.erro==='link'?'Falta a chave do link. Abra o app pelo link que o Glayson mandou ou cole o link abaixo.':r.erro==='codigo'?'Esta letra não está valendo. Fale com o Glayson.':'A planilha não respondeu. Tente de novo.';}
     catch(_){erro.textContent='Sem internet. A primeira entrada precisa de sinal.';}
     todos.forEach(x=>x.disabled=false);};
   const op=(l,t,d,q)=>h('button',{class:'letra','data-letra':l,onclick:()=>entra(l)},h('b',{},l),h('span',{},h('strong',{},t),h('span',{},d),h('em',{},q)));
-  $('#tela').replaceChildren(h('div',{id:'entrada',style:'margin-top:16px'},botaoRoteiro(),h('h2',{},'Toque na sua letra'),
+  $('#tela').replaceChildren(h('div',{id:'entrada',style:'margin-top:16px'},botaoRoteiro(),botaoBaixar(),h('h2',{},'Toque na sua letra'),
     op('R','Recepção','Marca quem chegou e inclui convidados.','Arildo, Glayson, Josane, Jonay, Rogério, Julia e Estefany'),
     op('E','Equipe','Só acompanha as chegadas e marca as próprias tarefas.','Todos: Arildo, Glayson, Josane, Jonay, Rogério, Julia, Estefany, Ernandes, Dra. Daniela e Cleuzeni (só no dia 08/01/2027, para receber a declaração definitiva)'),erro));
 }
@@ -228,5 +230,5 @@ $('#quem').addEventListener('click',()=>{
 addEventListener('online',sincroniza);
 addEventListener('offline',()=>{semRede=true;desenha();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sincroniza();});
-desenha();if(sessao)sincroniza();
+preparaIphone();desenha();if(sessao)sincroniza();
 if(!window.TESTE&&'serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
