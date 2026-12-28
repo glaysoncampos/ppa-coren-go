@@ -189,9 +189,7 @@ function tAcontecer(s){
 }
 const DOCS=[
 ['Antes da posse'],
-['bens','Declaração de bens e valores','Para o conselheiro que não trouxe a declaração pronta. Ele escreve os bens e valores e entrega no mesmo dia, antes da posse.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina, lacra no envelope e leva à Comissão.','Imprimir 21'],
-['renda','Autorização de acesso ao Imposto de Renda','Quem não quer entregar a declaração de bens pode autorizar o acesso à declaração do Imposto de Renda. É uma ou outra.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina, lacra no envelope e leva à Comissão.','Imprimir 21'],
-['envelopes','Lista de entrega dos envelopes','Prova que o conselheiro entregou o envelope lacrado. Marcar D (declaração de bens) ou I (acesso ao Imposto de Renda).','O conselheiro assina ao entregar. No fim, assina o membro da Comissão que recebeu.','Imprimir 1'],
+['envelopes','Lista de entrega dos envelopes','Prova que o conselheiro entregou a declaração do Imposto de Renda. A Comissão confere, os dois assinam e só depois o envelope é lacrado.','O conselheiro assina na linha dele. O membro da Comissão assina no fim da folha.','Imprimir 1'],
 ['Posse dos conselheiros'],
 [null,'Decisões do Cofen nº 570 e nº 576','A 570 homologa a eleição do Quadro I. A 576 designa os sete conselheiros do Quadro II/III.','A Comissão Eleitoral lê na abertura.','Imprimir 1 de cada'],
 ['presenca','Lista de presença','Mostra quem está no auditório. A Danielle usa na chamada nominal.','Comissão, conselheiros e autoridades assinam na chegada.','Imprimir 1'],
