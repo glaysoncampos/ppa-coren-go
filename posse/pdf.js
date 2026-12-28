@@ -37,21 +37,6 @@ function entrega(s){
   d.text('Cédulas entregues: ________    Cédulas não usadas: ________',15,z);d.line(55,z+28,155,z+28);cen(d,'Quem presidiu a eleição',z+34);
   rodape(d);return {doc:d,nome:'Lista de Entrega das Cedulas.pdf'};
 }
-// formulário em branco: o app não guarda nada do que for escrito nele
-function bens(){
-  const d=novo();topo(d,'DECLARAÇÃO DE BENS E VALORES');d.setFont('helvetica','normal');d.setFontSize(11.5);let y=50;
-  const L=(t,e=7.5)=>{const l=d.splitTextToSize(t,180);d.text(l,15,y);y+=(l.length-1)*5.6+e;},U=n=>'_'.repeat(n);
-  L('Eu, '+U(72)+',',8.5);L('CPF nº '+U(26)+', Coren-GO nº '+U(26)+',',8.5);
-  L('conselheiro(a) (   ) efetivo(a)  (   ) suplente do Coren-GO, triênio 2027/2029, declaro, para a posse, conforme o art. 51, § 1º, do Código Eleitoral (Resolução Cofen nº 791/2025) e o art. 13 da Lei nº 8.429/1992, que:',8.5);
-  L('(   ) entrego cópia da minha última declaração do Imposto de Renda, com o recibo da Receita Federal.');
-  L('(   ) sou isento(a) de apresentar a declaração do Imposto de Renda. Marque também uma das duas opções abaixo.');L('(   ) não possuo bens e valores a declarar.');L('(   ) possuo os bens e valores abaixo:',4);
-  y=tabela(d,y,[['Nº',10],['Bem ou valor (imóvel, veículo, conta, aplicação, outros)',115],['Valor aproximado (R$)',55]],[1,2,3,4,5,6,7,8].map(n=>[n,'','']),9,18)+8;
-  d.setFont('helvetica','normal');d.setFontSize(11.5);L('Declaro que as informações são verdadeiras.',6.5);L('Goiânia, 29 de dezembro de 2026.',13);
-  d.line(55,y,155,y);cen(d,'Assinatura do(a) conselheiro(a)',y+5);d.setFontSize(9.5);cen(d,'Entregar em envelope lacrado, com o nome do(a) conselheiro(a) por fora.',y+11);
-  y+=17;d.setLineDashPattern([2,1.5],0);d.line(15,y,195,y);d.setLineDashPattern([],0);y+=9;d.setFontSize(11.5);
-  L('PROTOCOLO. Recebi de '+U(46)+' um envelope lacrado, com a declaração de bens e valores.',8);L('Data: ____/____/______   Hora: ____:____   Quem recebeu: '+U(28));
-  rodape(d);return {doc:d,nome:'Declaracao de Bens e Valores.pdf'};
-}
 // monta os textos do modelos.js
 function monta(m){
   const d=novo(),x0=m.ata?22:15,larg=195-x0,fim=m.ata?272:280;let y=0,n=0,primeira=true;
@@ -74,5 +59,5 @@ function monta(m){
   return {doc:d,nome:m.nome+'.pdf'};
 }
 const doModelo=k=>s=>monta(window.MODELOS[k](s));
-window.PDFs={presenca,entrega,bens,renda:doModelo('renda'),envelopes:doModelo('envelopes'),atapose:doModelo('atapose'),cedula:doModelo('cedula'),ataeleicao:doModelo('ataeleicao'),diretoria:doModelo('diretoria')};
+window.PDFs={presenca,entrega,envelopes:doModelo('envelopes'),atapose:doModelo('atapose'),cedula:doModelo('cedula'),ataeleicao:doModelo('ataeleicao'),diretoria:doModelo('diretoria')};
 })();
