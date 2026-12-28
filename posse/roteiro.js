@@ -25,7 +25,8 @@ const ROTEIRO=[
  ['Fazer e servir o café e a água','Julia'],
  ['Receber os conselheiros e marcar a chegada no app','Jonay e Rogério'],
  ['Perguntar na porta: “É autoridade ou convidado?”','Glayson'],
- ['Conferir os documentos e receber as declarações de bens','Arildo'],
+ ['Entregar os formulários e o envelope a quem precisar','Arildo'],
+ ['Receber os envelopes lacrados e colher a assinatura na lista','Comissão Eleitoral',1],
  ['Levar os nomes das autoridades para a mesa','Glayson']]],
 ['Durante','Terça, 14 horas: a posse',[
  ['Abrir a reunião e conferir quem está presente','Comissão Eleitoral',1],
@@ -39,14 +40,14 @@ const ROTEIRO=[
  ['Levar a urna e entregar a quem preside a eleição','Josane'],
  ['Votação e contagem dos votos','Presidente da eleição',1],
  ['Anunciar o resultado, ler e assinar a ata da eleição','Presidente da eleição',1],
- ['Dar posse à nova Diretoria','Presidente eleito',1],
+ ['Dar posse à nova Diretoria e assinar o termo','Presidente eleito',1],
  ['Discurso de encerramento da nova Diretoria','Glayson combina antes'],
  ['Passar o vídeo da Dra. Thais Luane, Presidente','Ernandes'],
  ['Foto oficial','Estefany, com apoio da Josane']],
  'Durante toda a posse: Jonay cuida da entrada, Estefany tira as fotos e a Dra. Daniela apoia a Comissão. Arildo, Glayson e Josane anotam os problemas e levam a quem decide.'],
 ['Depois','Terça: depois da posse',[
  ['Entregar à Comissão a lista de presença assinada','Josane'],
- ['Passar para a Cleuzeni a lista de quem deixou a declaração provisória','Arildo'],
+ ['Pedir à Comissão os nomes de quem deixou a declaração provisória e passar para a Cleuzeni','Arildo'],
  ['Recolher placas e materiais','Glayson e Josane'],
  ['Limpar o auditório e a copa','Julia'],
  ['Sexta, 08/01/2027: receber as declarações definitivas','Cleuzeni']]]];
