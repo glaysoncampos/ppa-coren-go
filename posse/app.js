@@ -189,8 +189,8 @@ function tAcontecer(s){
 }
 const DOCS=[
 ['Antes da posse'],
-['bens','Declaração provisória de bens','Para o conselheiro que não trouxe a declaração definitiva. Ele escreve os bens e valores aproximados e entrega a definitiva até 08/01/2027.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina e lacra no envelope.','Imprimir 21'],
-['renda','Autorização de acesso ao Imposto de Renda','Quem não quer entregar a declaração de bens pode autorizar o acesso à declaração do Imposto de Renda. É uma ou outra.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina e lacra no envelope.','Imprimir 21'],
+['bens','Declaração provisória de bens','Para o conselheiro que não trouxe a declaração definitiva. Ele escreve os bens e valores aproximados e entrega a definitiva até 08/01/2027.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina, lacra no envelope e leva à Comissão.','Imprimir 21'],
+['renda','Autorização de acesso ao Imposto de Renda','Quem não quer entregar a declaração de bens pode autorizar o acesso à declaração do Imposto de Renda. É uma ou outra.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina, lacra no envelope e leva à Comissão.','Imprimir 21'],
 ['envelopes','Lista de entrega dos envelopes','Prova que o conselheiro entregou o envelope lacrado. Marcar D (definitiva), P (provisória) ou I (Imposto de Renda).','O conselheiro assina ao entregar. No fim, assina o membro da Comissão que recebeu.','Imprimir 1'],
 ['Posse dos conselheiros'],
 [null,'Decisões do Cofen nº 570 e nº 576','A 570 homologa a eleição do Quadro I. A 576 designa os sete conselheiros do Quadro II/III.','A Comissão Eleitoral lê na abertura.','Imprimir 1 de cada'],
@@ -202,17 +202,21 @@ const DOCS=[
 ['cedula','Cédula de votação','O voto secreto. Na frente, a pessoa escreve só o número da lista, de 1 a 11. No verso ficam as regras.','Ninguém assina.','Imprimir 11 e mais 4 de reserva, frente e verso'],
 ['ataeleicao','Ata da eleição da Diretoria','Registra o resultado: nomes, cargos, votos e mandato (art. 58).','Quem presidiu a eleição, o presidente eleito e os efetivos assinam.','Imprimir 1'],
 ['diretoria','Termo de posse da Diretoria','O presidente eleito assume e dá posse aos outros eleitos (art. 59). Vem logo depois da ata da eleição.','O presidente eleito e os empossados assinam.','Imprimir 1']];
-const DECISOES=[['Abrir a Decisão 570','https://www.cofen.gov.br/decisao-cofen-n-570-de-15-de-dezembro-de-2026/'],['Abrir a Decisão 576','https://www.cofen.gov.br/decisao-cofen-no-576-de-16-de-dezembro-de-2026/']];
+const DECISOES=[['570','https://www.cofen.gov.br/decisao-cofen-n-570-de-15-de-dezembro-de-2026/'],['576','https://www.cofen.gov.br/decisao-cofen-no-576-de-16-de-dezembro-de-2026/']];
 function tImprimir(s){
   const r=[h('p',{class:'sb',style:'margin:0 2px 4px'},'Os documentos estão na ordem em que serão usados na posse.')];let n=0;
   DOCS.forEach(([k,t,oque,quem,cop])=>{
     if(!t){r.push(h('h2',{},k));return;}n++;
     const lin=(a,b)=>h('p',{style:'margin:0 0 6px'},h('b',{},a),b);
     r.push(h('div',{class:'caixa'},h('div',{class:'nm',style:'font-weight:650;font-size:20px;margin-bottom:6px'},n+'. '+t),lin('O que é: ',oque),lin('Quem assina ou usa: ',quem),lin('Cópias: ',cop+'.'),
-      k?h('button',{class:'bt larga',id:'pdf-'+k,style:'margin-top:6px',onclick:()=>gera(k,s)},'Ver PDF'):h('div',{style:'display:grid;gap:8px;margin-top:6px'},...DECISOES.map(([a,u])=>h('a',{class:'bt leve larga',href:u,target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none'},a)))));
+      k?h('button',{class:'bt larga',id:'pdf-'+k,style:'margin-top:6px',onclick:()=>gera(k,s)},'Ver PDF'):h('div',{style:'display:grid;gap:8px;margin-top:6px'},...DECISOES.map(([n,u])=>h('button',{class:'bt larga',id:'dec-'+n,onclick:()=>decisao(n,u)},'Ver a Decisão '+n)))));
   });
   r.push(h('p',{class:'sb',style:'margin:4px 2px 20px'},'O PDF abre na tela. Para mandar no WhatsApp, toque em Copiar página e cole na conversa.'));
   return r;
+}
+async function decisao(n,u){ // o PDF vem junto com o app; se faltar, abre o site do Cofen
+  try{const r=await fetch('decisao-'+n+'.pdf');if(!r.ok)throw r.status;await mostraPdf('Decisão Cofen nº '+n+'/2026','Decisao Cofen '+n+'-2026.pdf',new Blob([await r.arrayBuffer()],{type:'application/pdf'}));}
+  catch(_){window.open(u,'_blank','noopener');}
 }
 async function gera(tipo,s){
   if(treinando())s={...s,convidados:0,pessoas:s.pessoas.map(p=>({...p,chegou:''}))}; // hora de treino não vai para o papel
