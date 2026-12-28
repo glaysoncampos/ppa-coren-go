@@ -195,7 +195,6 @@ const DOCS=[
 ['Posse dos conselheiros'],
 [null,'Decisões do Cofen nº 570 e nº 576','A 570 homologa a eleição do Quadro I. A 576 designa os sete conselheiros do Quadro II/III.','A Comissão Eleitoral lê na abertura.','Imprimir 1 de cada'],
 ['presenca','Lista de presença','Mostra quem está no auditório. A Danielle usa na chamada nominal.','Comissão, conselheiros e autoridades assinam na chegada.','Imprimir 1'],
-['termo','Termo individual de posse','Uma folha para cada conselheiro, já com o nome, e uma em branco. Acompanha a ata, mas não a substitui.','Cada conselheiro e a Danielle assinam, no púlpito.','Imprimir 1 jogo (22 folhas)'],
 ['atapose','Ata da posse','É o documento que registra a posse (Código Eleitoral, art. 52). Os espaços são preenchidos na hora.','A Comissão lê. A Danielle e os empossados assinam e rubricam.','Imprimir 1'],
 ['Eleição da Diretoria'],
 ['entrega','Lista de entrega das cédulas','Prova que cada conselheiro efetivo recebeu uma cédula. Não mostra em quem votou.','Os 11 efetivos assinam ao receber a cédula.','Imprimir 1'],
