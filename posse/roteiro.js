@@ -24,10 +24,10 @@ const ROTEIRO=[
  ['Deixar a lista de presença e a caneta na recepção','Josane'],
  ['Fazer e servir o café e a água','Julia'],
  ['Receber os conselheiros e marcar a chegada no app','Jonay e Rogério'],
- ['Perguntar na porta: “É autoridade ou convidado?”','Glayson'],
+ ['Perguntar na porta: “É autoridade ou convidado?”','Rogério'],
  ['Entregar os formulários e o envelope a quem precisar','Arildo'],
  ['Receber os envelopes lacrados e colher a assinatura na lista','Comissão Eleitoral',1],
- ['Levar os nomes das autoridades para a mesa','Glayson']]],
+ ['Levar os nomes das autoridades para a mesa','Rogério']]],
 ['Durante','Terça, 14 horas: a posse',[
  ['Antes de abrir a posse: passar o vídeo da Dra. Thaís Luane, Presidente','Ernandes'],
  ['Abrir a reunião e conferir quem está presente','Comissão Eleitoral',1],
