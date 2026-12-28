@@ -47,10 +47,9 @@ const ROTEIRO=[
  'Durante toda a posse: Jonay cuida da entrada, Estefany tira as fotos e a Dra. Daniela apoia a Comissão. Arildo, Glayson e Josane anotam os problemas e levam a quem decide.'],
 ['Depois','Terça: depois da posse',[
  ['Entregar à Comissão a lista de presença assinada','Josane'],
- ['Pedir à Comissão os nomes de quem deixou a declaração provisória e passar para a Cleuzeni','Arildo'],
+ ['Conferir com a Comissão se todos entregaram o envelope lacrado','Arildo'],
  ['Recolher placas e materiais','Glayson e Josane'],
- ['Limpar o auditório e a copa','Julia'],
- ['Sexta, 08/01/2027: receber as declarações definitivas','Cleuzeni']]]];
+ ['Limpar o auditório e a copa','Julia']]]];
 function botaoRoteiro(){return h('button',{class:'bt larga',id:'ver-roteiro',style:'margin:0 0 14px;min-height:60px;font-size:20px',onclick:abreRoteiro},'Ver o roteiro do dia');}
 function abreRoteiro(){
   fechaVisor();const v=$('#visor'),fecha=h('button',{class:'vfecha',onclick:()=>{fechaVisor();const b=$('#ver-roteiro');b&&b.focus({preventScroll:true});}},'Fechar');
