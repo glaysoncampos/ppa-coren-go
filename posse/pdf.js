@@ -52,29 +52,6 @@ function bens(){
   L('PROTOCOLO. Recebi de '+U(46)+' um envelope lacrado, com a declaração provisória. Entregar a definitiva até 08/01/2027, à Cleuzeni, no Financeiro.',8);L('Data: ____/____/______   Hora: ____:____   Quem recebeu: '+U(28));
   rodape(d);return {doc:d,nome:'Declaracao Provisoria de Bens.pdf'};
 }
-// um termo por conselheiro, já com o nome, e um em branco no fim
-function termo(s){
-  const d=novo(),com=s.pessoas.find(p=>p.id==='COM-1')||{nome:'________________________________',coren:'____________'};
-  const l=s.pessoas.filter(p=>/^Q/.test(p.grupo));l.push(null);
-  l.forEach((p,k)=>{
-    if(k)d.addPage();topo(d,'TERMO INDIVIDUAL DE POSSE');
-    const ef=p&&/E$/.test(p.grupo),q1=p&&/^Q1/.test(p.grupo),cargo=p?(ef?'Conselheiro(a) efetivo(a)':'Conselheiro(a) suplente'):'(   ) efetivo(a)     (   ) suplente';
-    let y=46;d.setDrawColor(150);d.setLineWidth(.2);
-    [['Conselheiro(a)',p?p.nome:''],['Coren-GO nº',p?p.coren:''],['Cargo',cargo],['Quadro',p?(q1?'Quadro I':'Quadro II/III'):'(   ) Quadro I     (   ) Quadro II/III'],['Mandato','1º de janeiro de 2027 a 31 de dezembro de 2029']].forEach(([a,b],i)=>{d.rect(15,y,50,10);d.rect(65,y,130,10);d.setFont('helvetica','bold');d.setFontSize(11);d.text(a,18,y+6.4);d.setFont('helvetica',i?'normal':'bold');d.text(cabe(d,b,124,12,8),68,y+6.4);y+=10;});
-    y+=11;const L=(t,e=4.5,b)=>{d.setFont('helvetica',b||'normal');d.setFontSize(11.5);const x=d.splitTextToSize(t,180);d.text(x,15,y,{lineHeightFactor:1.35});y+=x.length*5.5+e;};
-    L('Aos vinte e nove dias do mês de dezembro de dois mil e vinte e seis, no auditório da sede do Conselho Regional de Enfermagem de Goiás (Coren-GO), em Goiânia, Goiás, o(a) conselheiro(a) acima tomou posse no cargo indicado, para o mandato do triênio 2027/2029.');
-    L('A posse foi dada por '+com.nome+', Coren-GO nº '+com.coren+', presidente da Comissão Eleitoral, conforme os arts. 51 e 52 do Código Eleitoral do Sistema Cofen/Conselhos Regionais de Enfermagem (Resolução Cofen nº 791/2025 e alterações) e com base na Decisão Cofen nº '+(!p?'(   ) 570/2026, Quadro I   (   ) 576/2026, Quadro II/III.':q1?'570/2026, que homologou o resultado da eleição do Quadro I.':'576/2026, que designou os conselheiros do Quadro II/III.'));
-    L('Declaração de bens (art. 51, § 1º), entregue em envelope lacrado:',2,'bold');
-    L('(   ) definitiva     (   ) provisória     (   ) autorização de acesso ao Imposto de Renda');
-    L('Compromisso',.5,'bold');
-    L('Aceito o cargo e me comprometo a cumprir os deveres de conselheiro(a) previstos no art. 17 do Regimento Interno do Coren-GO (Decisão nº 1.544/2024) e as normas do Sistema Cofen/Conselhos Regionais de Enfermagem.');
-    L('Este termo acompanha a ata da posse e não a substitui.');
-    const ass=(a,b)=>{y+=17;d.setDrawColor(60);d.line(50,y,160,y);d.setFont('helvetica','bold');d.setFontSize(11.5);if(a)cen(d,a,y+5.5);d.setFont('helvetica','normal');cen(d,b,y+11);y+=13;};
-    ass(p?p.nome:'',p?cargo+' – empossado(a)':'Conselheiro(a) empossado(a)');ass(com.nome,'Presidente da Comissão Eleitoral – deu posse');
-  });
-  for(let i=1;i<=l.length;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(...CZ);cen(d,'Termo Individual de Posse – 29/12/2026',290);}
-  return {doc:d,nome:'Termo Individual de Posse.pdf'};
-}
 // monta os textos do modelos.js
 function monta(m){
   const d=novo(),x0=m.ata?22:15,larg=195-x0,fim=m.ata?272:280;let y=0,n=0,primeira=true;
@@ -97,5 +74,5 @@ function monta(m){
   return {doc:d,nome:m.nome+'.pdf'};
 }
 const doModelo=k=>s=>monta(window.MODELOS[k](s));
-window.PDFs={presenca,entrega,bens,termo,renda:doModelo('renda'),envelopes:doModelo('envelopes'),atapose:doModelo('atapose'),cedula:doModelo('cedula'),ataeleicao:doModelo('ataeleicao'),diretoria:doModelo('diretoria')};
+window.PDFs={presenca,entrega,bens,renda:doModelo('renda'),envelopes:doModelo('envelopes'),atapose:doModelo('atapose'),cedula:doModelo('cedula'),ataeleicao:doModelo('ataeleicao'),diretoria:doModelo('diretoria')};
 })();
