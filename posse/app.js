@@ -127,7 +127,7 @@ function cartao(p,extra){
     h('div',{class:'acoes'},marca()?(c?h('button',{class:'bt mini','aria-label':'Desmarcar chegada de '+p.nome,onclick:()=>pergunta('Desmarcar a chegada de '+p.nome+'?','Desmarcar',()=>faz({tipo:'desfaz',alvo:p.id}))},'Desmarcar')
       :h('button',{class:'bt','aria-label':'Marcar chegada de '+p.nome,onclick:()=>faz({tipo:'chegou',alvo:p.id})},'Chegou')):null,extra));
 }
-const SOBRE={presenca:'Quem já chegou',convidados:'Autoridades e contagem de convidados',tarefas:'O que cada um tem que fazer',acontecer:'O que fazer nos imprevistos',imprimir:'Listas, cédula e declaração em PDF'};
+const SOBRE={presenca:'Quem já chegou',convidados:'Autoridades e contagem de convidados',tarefas:'O que cada um tem que fazer',acontecer:'O que fazer nos imprevistos',imprimir:'Todos os documentos, na ordem de uso'};
 function vaiPara(k){form=null;aba=k;desenha();scrollTo(0,0);}
 function tInicio(){
   return [h('h2',{id:'inicio',style:'margin-top:4px'},'Olá, '+sessao.nome+'! O que você quer ver?'),botaoRoteiro(),botaoBaixar(),
@@ -187,16 +187,30 @@ function tAcontecer(s){
     const d=h('details',{},h('summary',{},a.situacao),h('div',{},h('p',{},a.fazer),h('p',{},h('b',{},'Quem decide: '),a.decide)));d.open=abertos.has(i);d.addEventListener('toggle',()=>d.open?abertos.add(i):abertos.delete(i));r.push(d);});
   return r;
 }
+const DOCS=[
+['Antes da posse'],
+['bens','Declaração provisória de bens','Para o conselheiro que não trouxe a declaração definitiva. Ele escreve os bens e valores aproximados e entrega a definitiva até 08/01/2027.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina e lacra no envelope.','Imprimir 21'],
+['renda','Autorização de acesso ao Imposto de Renda','Quem não quer entregar a declaração de bens pode autorizar o acesso à declaração do Imposto de Renda. É uma ou outra.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina e lacra no envelope.','Imprimir 21'],
+['envelopes','Lista de entrega dos envelopes','Prova que o conselheiro entregou o envelope lacrado. Marcar D (definitiva), P (provisória) ou I (Imposto de Renda).','O conselheiro assina ao entregar. No fim, assina o membro da Comissão que recebeu.','Imprimir 1'],
+['Posse dos conselheiros'],
+[null,'Decisões do Cofen nº 570 e nº 576','A 570 homologa a eleição do Quadro I. A 576 designa os sete conselheiros do Quadro II/III.','A Comissão Eleitoral lê na abertura.','Imprimir 1 de cada'],
+['presenca','Lista de presença','Mostra quem está no auditório. A Danielle usa na chamada nominal.','Comissão, conselheiros e autoridades assinam na chegada.','Imprimir 1'],
+['termo','Termo individual de posse','Uma folha para cada conselheiro, já com o nome, e uma em branco. Acompanha a ata, mas não a substitui.','Cada conselheiro e a Danielle assinam, no púlpito.','Imprimir 1 jogo (22 folhas)'],
+['atapose','Ata da posse','É o documento que registra a posse (Código Eleitoral, art. 52). Os espaços são preenchidos na hora.','A Comissão lê. A Danielle e os empossados assinam e rubricam.','Imprimir 1'],
+['Eleição da Diretoria'],
+['entrega','Lista de entrega das cédulas','Prova que cada conselheiro efetivo recebeu uma cédula. Não mostra em quem votou.','Os 11 efetivos assinam ao receber a cédula.','Imprimir 1'],
+['cedula','Cédula de votação','O voto secreto. Na frente, a pessoa escreve só o número da lista, de 1 a 11. No verso ficam as regras.','Ninguém assina.','Imprimir 11 e mais 4 de reserva, frente e verso'],
+['ataeleicao','Ata da eleição da Diretoria','Registra o resultado: nomes, cargos, votos e mandato (art. 58).','Quem presidiu a eleição, o presidente eleito e os efetivos assinam.','Imprimir 1'],
+['diretoria','Termo de posse da Diretoria','O presidente eleito assume e dá posse aos outros eleitos (art. 59). Vem logo depois da ata da eleição.','O presidente eleito e os empossados assinam.','Imprimir 1']];
+const DECISOES=[['Abrir a Decisão 570','https://www.cofen.gov.br/decisao-cofen-n-570-de-15-de-dezembro-de-2026/'],['Abrir a Decisão 576','https://www.cofen.gov.br/decisao-cofen-no-576-de-16-de-dezembro-de-2026/']];
 function tImprimir(s){
-  const bot=(t,sub,f,id)=>h('div',{class:'caixa'},h('div',{class:'nm',style:'font-weight:650;font-size:20px'},t),h('p',{style:'margin:4px 0 12px;color:var(--sub)'},sub),h('button',{class:'bt larga',id,onclick:f},'Ver PDF'));
-  const r=[];
-  if(!s.cofen)r.push(h('div',{class:'aviso'},h('b',{},'A cédula e a lista de entrega saem como MINUTA. '),'Falta a resposta do Cofen sobre o voto dos 4 conselheiros designados.'));
-  r.push(h('p',{class:'sb',style:'margin:0 2px 12px'},'Os documentos estão na ordem em que serão usados.'));
-  r.push(bot('1. Lista de presença','Na chegada. Comissão Eleitoral, conselheiros e autoridades assinam. Os convidados saem só no total.',()=>gera('presenca',s),'pdf-presenca'));
-  r.push(bot('2. Declaração provisória de bens','Na chegada, antes da posse. Em branco, para quem não trouxe o documento. A definitiva deve ser entregue até 08/01/2027. O Jurídico ainda precisa conferir o texto.',()=>gera('bens',s),'pdf-bens'));
-  r.push(bot('3. Termo individual de posse','Na posse, no púlpito. São 21 folhas, uma para cada conselheiro, já com o nome, e uma em branco no fim. É minuta: a Comissão Eleitoral precisa aprovar.',()=>gera('termo',s),'pdf-termo'));
-  r.push(bot('4. Cédula de votação','Na pausa, antes da votação. Ninguém assina: o voto é secreto. Imprima 11 cópias, mais 4 de reserva.',()=>gera('cedula',s),'pdf-cedula'));
-  r.push(bot('5. Lista de entrega das cédulas','Na hora de entregar a cédula. O conselheiro efetivo assina que recebeu.',()=>gera('entrega',s),'pdf-entrega'));
+  const r=[h('p',{class:'sb',style:'margin:0 2px 4px'},'Os documentos estão na ordem em que serão usados na posse.')];let n=0;
+  DOCS.forEach(([k,t,oque,quem,cop])=>{
+    if(!t){r.push(h('h2',{},k));return;}n++;
+    const lin=(a,b)=>h('p',{style:'margin:0 0 6px'},h('b',{},a),b);
+    r.push(h('div',{class:'caixa'},h('div',{class:'nm',style:'font-weight:650;font-size:20px;margin-bottom:6px'},n+'. '+t),lin('O que é: ',oque),lin('Quem assina ou usa: ',quem),lin('Cópias: ',cop+'.'),
+      k?h('button',{class:'bt larga',id:'pdf-'+k,style:'margin-top:6px',onclick:()=>gera(k,s)},'Ver PDF'):h('div',{style:'display:grid;gap:8px;margin-top:6px'},...DECISOES.map(([a,u])=>h('a',{class:'bt leve larga',href:u,target:'_blank',rel:'noopener',style:'display:grid;place-items:center;text-decoration:none'},a)))));
+  });
   r.push(h('p',{class:'sb',style:'margin:4px 2px 20px'},'O PDF abre na tela. Para mandar no WhatsApp, toque em Copiar página e cole na conversa.'));
   return r;
 }
@@ -204,7 +218,7 @@ async function gera(tipo,s){
   if(treinando())s={...s,convidados:0,pessoas:s.pessoas.map(p=>({...p,chegou:''}))}; // hora de treino não vai para o papel
   try{
     const {doc,nome}=window.PDFs[tipo](s);
-    await mostraPdf({presenca:'Lista de presença',entrega:'Lista de entrega das cédulas',cedula:'Cédula de votação',bens:'Declaração provisória de bens',termo:'Termo individual de posse'}[tipo],nome,doc.output('blob'));
+    await mostraPdf(DOCS.find(q=>q[0]===tipo&&q[1])[1],nome,doc.output('blob'));
   }catch(e){console.error(e);avisa('Não deu para gerar o PDF neste celular. Tente no computador.');}
 }
 function entrada(){
