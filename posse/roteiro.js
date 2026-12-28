@@ -42,7 +42,7 @@ const ROTEIRO=[
  ['Votação e contagem dos votos','Presidente da eleição',1],
  ['Anunciar o resultado, ler e assinar a ata da eleição','Presidente da eleição',1],
  ['Dar posse à nova Diretoria e assinar o termo','Presidente eleito',1],
- ['Palavra aos novos diretores e discurso de encerramento','Glayson combina antes'],
+ ['Palavra aos novos diretores e discurso de encerramento','Nova Diretoria; Glayson avisa antes'],
  ['Foto oficial','Estefany, com apoio da Josane']],
  'Durante toda a posse: Jonay cuida da entrada, Estefany tira as fotos e a Dra. Daniela apoia a Comissão. Arildo, Glayson e Josane anotam os problemas e levam a quem decide.'],
 ['Depois','Terça: depois da posse',[
