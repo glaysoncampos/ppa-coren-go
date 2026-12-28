@@ -200,7 +200,7 @@ const DOCS=[
 ['Eleição da Diretoria'],
 ['entrega','Lista de entrega das cédulas','Prova que cada conselheiro efetivo recebeu uma cédula. Não mostra em quem votou.','Os 11 efetivos assinam ao receber a cédula.','Imprimir 1'],
 ['cedula','Cédula de votação','O voto secreto. Na frente, a pessoa escreve só o número da lista, de 1 a 11. No verso ficam as regras e a rubrica de quem preside.','Ninguém assina.','Imprimir 11 e mais 4 de reserva, frente e verso'],
-['ataeleicao','Ata da eleição da Diretoria','Registra o resultado: nomes, cargos, votos e mandato (art. 58).','Quem presidiu a eleição, o presidente eleito e os efetivos assinam.','Imprimir 1'],
+['ataeleicao','Ata da eleição da Diretoria','Registra o resultado: nomes, cargos, votos e mandato (art. 58).','Os efetivos, quem presidiu a eleição e quem escreveu a ata assinam.','Imprimir 1'],
 ['diretoria','Termo de posse da Diretoria','O presidente eleito assume e dá posse aos outros eleitos (art. 59). Vem logo depois da ata da eleição.','O presidente eleito e os empossados assinam.','Imprimir 1']];
 const DECISOES=[['570','https://www.cofen.gov.br/decisao-cofen-n-570-de-15-de-dezembro-de-2026/'],['576','https://www.cofen.gov.br/decisao-cofen-no-576-de-16-de-dezembro-de-2026/']];
 function tImprimir(s){
