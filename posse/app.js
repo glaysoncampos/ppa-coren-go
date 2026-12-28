@@ -189,9 +189,9 @@ function tAcontecer(s){
 }
 const DOCS=[
 ['Antes da posse'],
-['bens','Declaração provisória de bens','Para o conselheiro que não trouxe a declaração definitiva. Ele escreve os bens e valores aproximados e entrega a definitiva até 08/01/2027.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina, lacra no envelope e leva à Comissão.','Imprimir 21'],
+['bens','Declaração de bens e valores','Para o conselheiro que não trouxe a declaração pronta. Ele escreve os bens e valores e entrega no mesmo dia, antes da posse.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina, lacra no envelope e leva à Comissão.','Imprimir 21'],
 ['renda','Autorização de acesso ao Imposto de Renda','Quem não quer entregar a declaração de bens pode autorizar o acesso à declaração do Imposto de Renda. É uma ou outra.','O Dr. Arildo entrega em branco. O conselheiro preenche, assina, lacra no envelope e leva à Comissão.','Imprimir 21'],
-['envelopes','Lista de entrega dos envelopes','Prova que o conselheiro entregou o envelope lacrado. Marcar D (definitiva), P (provisória) ou I (Imposto de Renda).','O conselheiro assina ao entregar. No fim, assina o membro da Comissão que recebeu.','Imprimir 1'],
+['envelopes','Lista de entrega dos envelopes','Prova que o conselheiro entregou o envelope lacrado. Marcar D (declaração de bens) ou I (acesso ao Imposto de Renda).','O conselheiro assina ao entregar. No fim, assina o membro da Comissão que recebeu.','Imprimir 1'],
 ['Posse dos conselheiros'],
 [null,'Decisões do Cofen nº 570 e nº 576','A 570 homologa a eleição do Quadro I. A 576 designa os sete conselheiros do Quadro II/III.','A Comissão Eleitoral lê na abertura.','Imprimir 1 de cada'],
 ['presenca','Lista de presença','Mostra quem está no auditório. A Danielle usa na chamada nominal.','Comissão, conselheiros e autoridades assinam na chegada.','Imprimir 1'],
@@ -228,7 +228,7 @@ function entrada(){
   if(!window.ENDERECO){$('#tela').replaceChildren(h('div',{class:'caixa',id:'entrada'},h('b',{},'O app ainda não foi ligado à planilha.'),h('p',{},'Falta colar o endereço no arquivo config.js.')));return;}
   const erro=h('p',{role:'alert',style:'color:var(--er);font-weight:600;margin:0 0 12px'});
   const entra=async(codigo,b)=>{const todos=document.querySelectorAll('#entrada button');todos.forEach(x=>x.disabled=true);erro.textContent='';
-    try{const r=await fala({codigo,chave:chave(),ops:[]});if(r.ok){recebe(r);escolheNome(codigo,[...new Set([...r.equipe,'Comissão'])].filter(n=>r.perfil!=='marca'||!NAO_MARCAM.includes(n)));return;}
+    try{const r=await fala({codigo,chave:chave(),ops:[]});if(r.ok){recebe(r);escolheNome(codigo,[...new Set([...r.equipe,'Comissão'])].filter(n=>n!=='Cleuzeni').filter(n=>r.perfil!=='marca'||!NAO_MARCAM.includes(n)));return;}
       if(r.erro==='link'&&!window.TESTE&&!$('#colar'))erro.after(colaLink(()=>entra(codigo)));
       erro.textContent=r.erro==='link'?'Falta a chave do link. Abra o app pelo link que o Glayson mandou ou cole o link ou a chave abaixo.':r.erro==='codigo'?'Esta letra não está valendo. Fale com o Glayson.':'A planilha não respondeu. Tente de novo.';}
     catch(_){erro.textContent='Sem internet. A primeira entrada precisa de sinal.';}
@@ -236,7 +236,7 @@ function entrada(){
   const op=(l,t,d,q)=>h('button',{class:'letra','data-letra':l,onclick:()=>entra(l)},h('b',{},l),h('span',{},h('strong',{},t),h('span',{},d),h('em',{},q)));
   $('#tela').replaceChildren(h('div',{id:'entrada',style:'margin-top:16px'},botaoRoteiro(),botaoBaixar(),h('h2',{},'Toque na sua letra'),
     op('R','Recepção','Marca quem chegou e inclui convidados.','Arildo, Glayson, Josane, Jonay, Rogério, Julia e Estefany'),
-    op('E','Equipe','Só acompanha as chegadas e marca as próprias tarefas.','Todos: Arildo, Glayson, Josane, Jonay, Rogério, Julia, Estefany, Ernandes, Dra. Daniela, Comissão Eleitoral e Cleuzeni (só no dia 08/01/2027, para receber a declaração definitiva)'),erro));
+    op('E','Equipe','Só acompanha as chegadas e marca as próprias tarefas.','Todos: Arildo, Glayson, Josane, Jonay, Rogério, Julia, Estefany, Ernandes, Dra. Daniela e Comissão Eleitoral'),erro));
 }
 function escolheNome(codigo,equipe){
   $('#tela').replaceChildren(h('div',{id:'entrada',style:'margin-top:16px'},h('h2',{},'Quem é você?'),...equipe.map(n=>h('button',{class:'bt leve larga',style:'margin-bottom:10px',onclick:()=>{sessao={codigo,nome:n};guarda.poe('sessao',sessao);aba='presenca';vistos=null;autoridades();$('#entrada').remove();desenha();sincroniza();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(_){}}},n,n==='Cleuzeni'&&h('span',{style:'display:block;font-weight:400;font-size:16px;padding-bottom:8px'},'Só no dia 08/01/2027: declaração definitiva')))));
