@@ -5,7 +5,7 @@ const U=n=>'_'.repeat(n),L=78,CE='Código Eleitoral do Sistema Cofen/Conselhos R
 const ord=l=>l.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
 const cons=s=>s.pessoas.filter(p=>/^Q/.test(p.grupo)),com=s=>s.pessoas.find(p=>p.id==='COM-1')||{nome:U(36),coren:U(12)};
 const quadro=p=>(/^Q1/.test(p.grupo)?'I':'II/III')+', '+(/E$/.test(p.grupo)?'efetivo':'suplente');
-const ABRE='Aos vinte e nove dias do mês de dezembro de dois mil e vinte e seis, às ____h____, no auditório do Conselho Regional de Enfermagem de Goiás (Coren-GO), no térreo da sede situada na '+U(50)+', em Goiânia, Goiás, na '+U(12)+' Reunião Extraordinária de Plenário, ';
+const ABRE='Aos vinte e nove dias do mês de dezembro de dois mil e vinte e seis, às ____h____, no auditório do Conselho Regional de Enfermagem de Goiás (Coren-GO), no térreo da sede situada na Quinta Avenida, esquina com a 11ª Avenida, Quadra 102, Lote 21/11, Setor Leste Universitário, em Goiânia, Goiás, na '+U(12)+' Reunião Extraordinária de Plenário, ';
 const M={
 renda:()=>({nome:'Autorizacao de Acesso ao Imposto de Renda',b:[
  ['t','AUTORIZAÇÃO DE ACESSO À DECLARAÇÃO DO IMPOSTO DE RENDA'],['e',4],
@@ -41,7 +41,7 @@ ataeleicao:s=>({nome:'Ata da Eleicao da Diretoria',ata:1,b:[
  ['p',ABRE+'reuniram-se os conselheiros efetivos empossados nesta data para eleger a Diretoria, o Delegado Regional e seu suplente, nos termos dos arts. 54 a 60 do Código Eleitoral, aprovado pela Resolução Cofen nº 791/2025 e suas alterações.'],
  ['p','**1. Presidência dos trabalhos.** Os conselheiros efetivos escolheram, entre seus pares, '+U(44)+' para presidir a eleição.'],
  ['p','**2. Presenças.** Participaram da votação ______ conselheiros efetivos, que assinam no fim desta ata. Orientação recebida sobre o voto dos conselheiros designados (documento, número e data): '+U(40)],
- ['p','**3. Votação.** A urna foi mostrada vazia aos presentes. Cada conselheiro efetivo recebeu uma cédula padronizada e votou em segredo, inclusive quem presidiu os trabalhos.'],
+ ['p','**3. Votação.** A urna foi mostrada vazia aos presentes. Cada conselheiro efetivo recebeu uma cédula padronizada, rubricada no verso por quem presidiu, e votou em segredo, inclusive quem presidiu os trabalhos.'],
  ['p','**4. Apuração.** Foram convidados como escrutinadores '+U(34)+' e '+U(34)+'. Cédulas entregues: ______. Cédulas recebidas na urna: ______. O número de cédulas foi conferido com o de votantes. Resultado:'],
  ['tb',[['Cargo',46],['Eleito(a)',60],['Coren-GO nº',26],['Votos',15],['Brancos',18],['Nulos',15]],['Presidente','Secretário(a)','Tesoureiro(a)','Delegado(a) Regional','Suplente de Delegado(a)'].map(c=>[c,'','','','','']),9],['e',4],
  ['p','Demais votados, por cargo, com o número de votos:'],['p',U(L)],['p',U(L)],['p',U(L)],
@@ -73,6 +73,7 @@ cedula:s=>({nome:'Cedula de Votacao',b:[
  ['h','2. Quem pode ocupar cada cargo'],['tb',[['Cargo',90],['Quem pode ser votado',90]],[['Presidente','Só enfermeiro(a)'],['Secretário(a)','Só enfermeiro(a)'],['Tesoureiro(a)','Técnico(a) ou auxiliar de enfermagem*'],['Delegado(a) Regional','Só enfermeiro(a)'],['Suplente de Delegado(a) Regional','Só enfermeiro(a)']],9],['e',4],
  ['p','* Só se elege enfermeiro(a) para Tesoureiro se não houver candidato de nível médio (art. 55, §§ 1º e 2º).',10],
  ['h','3. O voto é secreto'],['p','Escreva apenas os números. Não assine, não escreva nomes e não faça marcas na cédula. Dobre a cédula antes de colocar na urna.'],['e',4],
+ ['p','Rubrica de quem preside a eleição: '+U(36)],['e',4],
  ['p','**Base:** '+CE+', Resolução Cofen nº 791/2025, arts. 55 e 56.',9.5]]})
 };
 if(typeof window!=='undefined')window.MODELOS=M;else module.exports=M;
