@@ -29,6 +29,7 @@ const ROTEIRO=[
  ['Receber os envelopes lacrados e colher a assinatura na lista','Comissão Eleitoral',1],
  ['Levar os nomes das autoridades para a mesa','Glayson']]],
 ['Durante','Terça, 14 horas: a posse',[
+ ['Antes de abrir a posse: passar o vídeo da Dra. Thaís Luane, Presidente','Ernandes'],
  ['Abrir a reunião e conferir quem está presente','Comissão Eleitoral',1],
  ['Ler as Decisões do Cofen','Comissão Eleitoral',1],
  ['Fazer a chamada nominal e dar a posse','Danielle',1],
@@ -42,7 +43,6 @@ const ROTEIRO=[
  ['Anunciar o resultado, ler e assinar a ata da eleição','Presidente da eleição',1],
  ['Dar posse à nova Diretoria e assinar o termo','Presidente eleito',1],
  ['Palavra aos novos diretores e discurso de encerramento','Glayson combina antes'],
- ['Passar o vídeo da Dra. Thais Luane, Presidente','Ernandes'],
  ['Foto oficial','Estefany, com apoio da Josane']],
  'Durante toda a posse: Jonay cuida da entrada, Estefany tira as fotos e a Dra. Daniela apoia a Comissão. Arildo, Glayson e Josane anotam os problemas e levam a quem decide.'],
 ['Depois','Terça: depois da posse',[
